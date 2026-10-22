@@ -1,0 +1,11 @@
+[project]
+name = "pac-man"
+version = "0.1.0"
+description = "Pac-man project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pygame>=2.6.1",
+]
+
+
