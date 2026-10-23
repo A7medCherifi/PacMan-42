@@ -6,3 +6,4 @@ class State(Enum):
     HELP_HOVER = "help_hover"
     SCORES_HOVER = "scores_hover"
     MAZEWINDOW = "maze_window"
+    EXIT_HOVER = "exit_hover"
