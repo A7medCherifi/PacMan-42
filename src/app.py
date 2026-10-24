@@ -1,8 +1,10 @@
+import pygame
+
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState 
-from src.ui.mazeui import MazeUi
-import pygame
+from src.ui import MazeUI
+
 
 class GameEngine:
     def __init__(self):
@@ -15,7 +17,7 @@ class GameEngine:
         self.screenstate = ScreenState.MENU_WINDOW
         self.main_menu = MainMenu()
         self.buttons = Buttons()
-        self.maze_menu = MazeUi()    
+        self.maze_menu = MazeUI(20, 20)
 
     def menu_mouse_hover_events(self, event_type):
         """
@@ -40,7 +42,6 @@ class GameEngine:
         self.main_menu.bliting_background(self.screen)
         self.buttons.blitting_buttoms(self.hover_state, self.screen, 288)
 
-
     def mouse_click_events(self, event_type):
       """
       switching state/window according to mouse clicks
@@ -49,7 +50,7 @@ class GameEngine:
       if self.hover_state == HoverState.START_HOVER:
           if event_type == pygame.MOUSEBUTTONDOWN:
               self.screenstate = ScreenState.MAZE_WINDOW
-              self.screen.blit(background_image, (0 ,0))
+              self.maze_menu.run_maze()
       elif self.hover_state == HoverState.SCORES_HOVER:
           if event_type == pygame.MOUSEBUTTONDOWN:
             self.screenstate =  ScreenState.SCORES_WINDOW
@@ -106,6 +107,8 @@ class GameEngine:
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
                 if self.screenstate == ScreenState.MAZE_WINDOW:
+                    # wach men be3d ma maze atrsem, hna fin ghadi twli t3iyt
+                    # lfunction li ghadi tkhdm biha pac-man ?
                     pass
             pygame.display.update()
             clock.tick(60)

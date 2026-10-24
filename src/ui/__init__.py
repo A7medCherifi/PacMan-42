@@ -10,3 +10,7 @@ What goes here:
 Rule: no game rules here. ui/ only draws what core/ says
 and passes the keys / clicks to it.
 """
+
+from src.ui.maze.maze_ui import MazeUI
+
+__all__ = ['MazeUI']

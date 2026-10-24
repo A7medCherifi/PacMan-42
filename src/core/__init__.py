@@ -13,3 +13,7 @@ What goes here:
 Rule: never import pygame or anything from ui/ in this folder.
 ui/ reads the values from here and draws them.
 """
+
+from src.core.maze.maze_core import MazeCore
+
+__all__ = ['MazeCore']
