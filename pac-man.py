@@ -1,4 +1,6 @@
 from src.app import GameEngine
 
-game = GameEngine()
-game.running_loop()
+
+if __name__ == "__main__":
+    game = GameEngine()
+    game.running_loop()
