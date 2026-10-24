@@ -1,13 +1,113 @@
-"""Main loop of the game.
+from src.ui.menu import MainMenu
+from src.ui.buttons import Buttons
+from src.states import HoverState, ScreenState 
+from src.ui.mazeui import MazeUi
+import pygame
 
-What goes here:
-- start pygame, open the window, load the images (using ui/renderer.py)
-- the `while running` loop
-- the `state` variable: which screen we are on right now
-  ("background_menu", "menu_hover", "score_hover", "maze_window", ...)
-- for each state, call the right function from ui/
+class GameEngine:
+    def __init__(self):
+        pygame.init()
+        self.screen = pygame.display.set_mode((1920, 1080))
+        self.running = True
+        # self.background_state= True
+        # self.maze_state = False
+        self.hover_state = None
+        self.screenstate = ScreenState.MENU_WINDOW
+        self.main_menu = MainMenu()
+        self.buttons = Buttons()
+        self.maze_menu = MazeUi()    
 
-What does NOT go here:
-- drawing details (they go in ui/)
-- game rules: movement, score, ghosts... (they go in core/)
-"""
+    def menu_mouse_hover_events(self, event_type):
+        """
+        check if the mouse on the buttoms to hover so i blit the photo
+        """
+        if self.screenstate == ScreenState.MENU_WINDOW:
+            if event_type == pygame.MOUSEMOTION:
+                x, y = pygame.mouse.get_pos()
+                if 403 <= y <= 460 and  820 <= x <= 1100:
+                    self.hover_state = HoverState.START_HOVER
+                elif 497 <= y <= 554 and 820 <= x <= 1100:
+                    self.hover_state = HoverState.SCORES_HOVER
+                elif 586 <= y <= 635 and 820 <= x <= 1100:
+                    self.hover_state = HoverState.HELP_HOVER
+                elif 678 <= y <= 733 and 820 <= x <= 1100:
+                    self.hover_state = HoverState.EXIT_HOVER
+                else:
+                    self.hover_state = HoverState.NO_HOVER
+
+    def blitting_background_images(self):
+        """blitting all images needed for main menu"""
+        self.main_menu.bliting_background(self.screen)
+        self.buttons.blitting_buttoms(self.hover_state, self.screen, 288)
+
+
+    def mouse_click_events(self, event_type):
+      """
+      switching state/window according to mouse clicks
+      """
+      background_image = self.main_menu.background
+      if self.hover_state == HoverState.START_HOVER:
+          if event_type == pygame.MOUSEBUTTONDOWN:
+              self.screenstate = ScreenState.MAZE_WINDOW
+              self.screen.blit(background_image, (0 ,0))
+      elif self.hover_state == HoverState.SCORES_HOVER:
+          if event_type == pygame.MOUSEBUTTONDOWN:
+            self.screenstate =  ScreenState.SCORES_WINDOW
+            self.screen.blit(background_image, (0, 0))
+      elif self.hover_state == HoverState.HELP_HOVER:
+          if event_type == pygame.MOUSEBUTTONDOWN:
+            self.screenstate = ScreenState.HELP_WINDOW
+            self.screen.blit(background_image, (0 ,0))
+
+    def close_window(self, event_type):
+        """
+        quitting the game by clicking exit or close window
+        """
+        if event_type == pygame.QUIT:
+            pygame.quit()
+        if self.hover_state == HoverState.EXIT_HOVER:
+            if event_type == pygame.MOUSEBUTTONDOWN:
+                pygame.quit()
+
+    def background_events(self, event_type):
+        """
+        all events happening in main menu blitting/hovering/clicks
+        """
+        self.blitting_background_images()
+        self.menu_mouse_hover_events(event_type)
+        self.mouse_click_events(event_type)
+
+    def return_to_main_menu(self, event_type, event_key):
+        """
+        return to main menu by clicking escape in other state window
+        """
+        if self.screenstate != ScreenState.MENU_WINDOW:
+            if event_type == pygame.KEYDOWN:
+                if event_key == pygame.K_ESCAPE:
+                    self.screenstate = ScreenState.MENU_WINDOW
+                    self.maze_state = False
+
+    def maze_events(self, event_type):
+        """
+        maze_event
+        """
+        pass
+
+    def running_loop(self):
+        """
+        game loop
+        """
+        clock = pygame.time.Clock()
+        while self.running:
+            for event in pygame.event.get():
+                self.close_window(event.type)
+                if self.screenstate == ScreenState.MENU_WINDOW:
+                    self.background_events(event.type)
+                if event.type == pygame.KEYDOWN:
+                    self.return_to_main_menu(event.type, event.key)
+                if self.screenstate == ScreenState.MAZE_WINDOW:
+                    pass
+            pygame.display.update()
+            clock.tick(60)
+
+    
