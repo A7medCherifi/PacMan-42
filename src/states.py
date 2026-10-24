@@ -1,9 +1,14 @@
 from enum import Enum
 
-class State(Enum):
-    BACKGROUND = "background_menu"
+class HoverState(Enum):
+    NO_HOVER = "nothing_hovered"
     START_HOVER = "start_hover"
     HELP_HOVER = "help_hover"
     SCORES_HOVER = "scores_hover"
-    MAZEWINDOW = "maze_window"
     EXIT_HOVER = "exit_hover"
+
+class ScreenState(Enum):
+    MENU_WINDOW = "main_menu"
+    MAZE_WINDOW = "maze_window"
+    HELP_WINDOW = "help_window"
+    SCORES_WINDOW = "scores_window"

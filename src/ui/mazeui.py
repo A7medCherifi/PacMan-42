@@ -1,5 +1,5 @@
 import pygame
-from src.states import State
+from src.states import ScreenState
 
 
 class MazeUi:
@@ -8,5 +8,5 @@ class MazeUi:
 
 
     def blit_maze_background(self, screen: pygame.Surface, state):
-        if state == State.MAZEWINDOW:
+        if state == ScreenState.MAZE_WINDOW:
             screen.blit(self.maze_background, (0, 0))

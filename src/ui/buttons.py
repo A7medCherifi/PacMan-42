@@ -1,5 +1,5 @@
 import pygame
-from src.states import State
+from src.states import HoverState
 class Buttons:
         background_x = 1920
         def __init__(self):    
@@ -11,12 +11,11 @@ class Buttons:
             self.scores_hover = pygame.image.load("assets/menu/scores_hover.png")
             self.exit = pygame.image.load("assets/menu/exit.png")
             self.exit_hover = pygame.image.load("assets/menu/exit_hover.png")
-            self.menu_states = [State.SCORES_HOVER, State.HELP_HOVER, State.BACKGROUND, State.START_HOVER]
 
 
         def __start_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
-            if state != State.START_HOVER:
+            if state != HoverState.START_HOVER:
                 screen.blit(self.start, (center_x, 400))
             else:
                  screen.blit(self.start_hover, (center_x, 400))
@@ -24,7 +23,7 @@ class Buttons:
 
         def __score_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
-            if state != State.SCORES_HOVER:
+            if state != HoverState.SCORES_HOVER:
                 screen.blit(self.scores, (center_x, 490))
             else:
                  screen.blit(self.scores_hover, (center_x, 490))
@@ -32,14 +31,14 @@ class Buttons:
 
         def __help_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
-            if state != State.HELP_HOVER:
+            if state != HoverState.HELP_HOVER:
                 screen.blit(self.help, (center_x, 580))
             else:
                  screen.blit(self.help_hover, (center_x, 580))
 
         def __exit_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
-            if state != State.EXIT_HOVER:
+            if state != HoverState.EXIT_HOVER:
                 screen.blit(self.exit, (center_x, 670))
             else:
                  screen.blit(self.exit_hover, (center_x, 670))
