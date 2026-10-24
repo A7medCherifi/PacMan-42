@@ -4,6 +4,7 @@ from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState 
 from src.ui import MazeUI
+from src.core import Parsing
 
 
 class GameEngine:
@@ -17,7 +18,7 @@ class GameEngine:
         self.screenstate = ScreenState.MENU_WINDOW
         self.main_menu = MainMenu()
         self.buttons = Buttons()
-        self.maze_menu = MazeUI(20, 20)
+        self.maze_menu = MazeUI
 
     def menu_mouse_hover_events(self, event_type):
         """
@@ -99,6 +100,9 @@ class GameEngine:
         game loop
         """
         clock = pygame.time.Clock()
+        parsing = Parsing()
+
+        self.maze_menu = MazeUI(parsing.width, parsing.height)
         while self.running:
             for event in pygame.event.get():
                 self.close_window(event.type)
