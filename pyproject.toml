@@ -5,6 +5,7 @@ description = "Pac-man project"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "pydantic>=2.14.1",
     "pygame>=2.6.1",
 ]
 
