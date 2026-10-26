@@ -5,17 +5,18 @@ from src.errors import MazeError
 
 
 class MazeUI(MazeCore):
-    def __init__(self, width, height):
+    def __init__(self, width, height, screen):
         super().__init__(width, height)
         self.width, self.height = self._get_maze_size()
-        self.px_x, self.px_y = self._get_start_maze_position(
+        self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel
             self.width,
             self.height
         )
         self.pac_size = self._get_pacman_size() 
         self.offset = self._get_pacman_offset(self.pac_size) 
         self.background = self._load_game_background()
-        self.window = self._load_game_window()
+        self.screen = screen
+        #self.window = self._load_game_window()
         self.wall_color = (108, 76, 113)
 
     def run_maze(self):
@@ -23,9 +24,9 @@ class MazeUI(MazeCore):
         The main function who runs the maze and call 
         all other functions to draw the maze
         """
-        self.window.fill((0, 0, 0))
-        self.window.blit(self.background, (0, 0))
-        with pygame.PixelArray(self.window) as px:
+        self.screen.fill((0, 0, 0))
+        self.screen.blit(self.background, (0, 0))
+        with pygame.PixelArray(self.screen) as px:
             self.__draw_background(px)   # Color the background of the maze
 
             for y in range(len(self.maze)):
@@ -34,8 +35,8 @@ class MazeUI(MazeCore):
                     cell = self.maze[y][x]
                     self.__draw_cell_walls(px, cell, x, y)
 
-        pygame.display.flip()
-        pygame.time.delay(60)
+        # pygame.display.flip()
+        # pygame.time.delay(60)
     
     # =========== Private Methods ===========
 

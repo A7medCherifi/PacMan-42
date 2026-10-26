@@ -8,17 +8,19 @@ from src.core import Parsing
 
 
 class GameEngine:
-    def __init__(self):
+    def __init__(self, screen):
         pygame.init()
-        self.screen = pygame.display.set_mode((1920, 1080))
+        self.screen = screen
         self.running = True
-        # self.background_state= True
-        # self.maze_state = False
+
         self.hover_state = None
         self.screenstate = ScreenState.MENU_WINDOW
         self.main_menu = MainMenu()
         self.buttons = Buttons()
-        self.maze_menu = MazeUI
+        self.parsing = Parsing()
+        self.maze_menu = MazeUI(self.parsing.width, self.parsing.height, screen)
+        
+
 
     def menu_mouse_hover_events(self, event_type):
         """
@@ -100,9 +102,9 @@ class GameEngine:
         game loop
         """
         clock = pygame.time.Clock()
-        parsing = Parsing()
+        
 
-        self.maze_menu = MazeUI(parsing.width, parsing.height)
+
         while self.running:
             for event in pygame.event.get():
                 self.close_window(event.type)
@@ -111,10 +113,10 @@ class GameEngine:
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
                 if self.screenstate == ScreenState.MAZE_WINDOW:
-                    # wach men be3d ma maze atrsem, hna fin ghadi twli t3iyt
-                    # lfunction li ghadi tkhdm biha pac-man ?
-                    pass
-            pygame.display.update()
+                    self.maze_menu.run_maze()
+
+                    
+            pygame.display.flip()
             clock.tick(60)
 
     

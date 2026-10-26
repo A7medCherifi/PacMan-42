@@ -41,11 +41,7 @@ class MazeCore:
         offset = self.wall_size + (self.cell_space - pac_size) // 2   # Offeset of the pacman between walls
         return offset
 
-    def _load_game_window(self):
-        """Load the window of maze with its fixed size"""
-        window = pygame.display.set_mode((1920, 1080))
-        pygame.display.set_caption('maze_window')
-        return window
+
 
     def _load_game_background(self):
         """Load the game background of the maze"""
