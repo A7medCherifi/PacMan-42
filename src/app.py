@@ -8,17 +8,19 @@ from src.core import Parsing
 
 
 class GameEngine:
-    def __init__(self, screen):
+    def __init__(self, screen, config_file):
         pygame.init()
         self.screen = screen
         self.running = True
+        self.width = 15
+        self.height = 15
 
         self.hover_state = None
         self.screenstate = ScreenState.MENU_WINDOW
         self.main_menu = MainMenu()
         self.buttons = Buttons()
-        self.parsing = Parsing()
-        self.maze_menu = MazeUI(self.parsing.width, self.parsing.height, screen)
+        self.parsing = Parsing(config_file)
+        self.maze_menu = MazeUI(self.width, self.height, screen)
         
 
 
@@ -53,7 +55,6 @@ class GameEngine:
       if self.hover_state == HoverState.START_HOVER:
           if event_type == pygame.MOUSEBUTTONDOWN:
               self.screenstate = ScreenState.MAZE_WINDOW
-              self.maze_menu.run_maze()
       elif self.hover_state == HoverState.SCORES_HOVER:
           if event_type == pygame.MOUSEBUTTONDOWN:
             self.screenstate =  ScreenState.SCORES_WINDOW
@@ -102,9 +103,6 @@ class GameEngine:
         game loop
         """
         clock = pygame.time.Clock()
-        
-
-
         while self.running:
             for event in pygame.event.get():
                 self.close_window(event.type)
@@ -115,7 +113,6 @@ class GameEngine:
                 if self.screenstate == ScreenState.MAZE_WINDOW:
                     self.maze_menu.run_maze()
 
-                    
             pygame.display.flip()
             clock.tick(60)
 

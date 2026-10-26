@@ -68,8 +68,6 @@ class ValidConfig(BaseModel):
 class Parsing:
     def __init__(self, config):
         self.config = config
-        self.width = 15
-        self.height = 15
 
     def parse_config(self):
         """Parse the config file using pydantic"""
