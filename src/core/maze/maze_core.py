@@ -3,18 +3,18 @@ import pygame
 
 from mazegenerator import MazeGenerator
 from src.errors import MazeError
+from src.core.maze.cell import Cell
 
 
-class MazeCore:
+class MazeCore(Cell):
     def __init__(self, width, height):
+        super().__init__()
+
         self.h = height
         self.w = width
         self.background_img = 'assets/maze/maze_background.png'
         self.maze = MazeGenerator(size=(width, height)).maze
-        self.cell_size = 50      # size of the whole cell
-        self.cell_space = 45     # Size of the inside cell
-        self.wall_size = 5       # size of the wall
-    
+
     def _get_maze_size(self):
         """Get the maze size in pixels"""
         width = self.w * self.cell_size    # Width of the whole maze in pixels
@@ -24,7 +24,7 @@ class MazeCore:
     def _get_start_maze_position(self, width, height):
         """Get the start pixel of the maze"""
         try:
-            px_x = (1920 - width) // 2             # Start of the maze (Prosition X)
+            px_x = (1920 // 2 ) - (width// 2)             # Start of the maze (Prosition X)
             px_y = (1080 - height) // 2            # Start of the maze (Prosition Y)
         except ValueError:
             raise MazeError('Invalid width or height numbers!')
@@ -40,8 +40,6 @@ class MazeCore:
         """Get the offset of Pac-man inside the cell"""
         offset = self.wall_size + (self.cell_space - pac_size) // 2   # Offeset of the pacman between walls
         return offset
-
-
 
     def _load_game_background(self):
         """Load the game background of the maze"""

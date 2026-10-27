@@ -12,5 +12,6 @@ and passes the keys / clicks to it.
 """
 
 from src.ui.maze.maze_ui import MazeUI
+from src.ui.ghosts.ghost_ui import GhostUI
 
-__all__ = ['MazeUI']
+__all__ = ['MazeUI', 'GhostUI']

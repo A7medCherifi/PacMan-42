@@ -21,8 +21,6 @@ class GameEngine:
         self.buttons = Buttons()
         self.parsing = Parsing(config_file)
         self.maze_menu = MazeUI(self.width, self.height, screen)
-        
-
 
     def menu_mouse_hover_events(self, event_type):
         """
@@ -115,5 +113,3 @@ class GameEngine:
 
             pygame.display.flip()
             clock.tick(60)
-
-    
