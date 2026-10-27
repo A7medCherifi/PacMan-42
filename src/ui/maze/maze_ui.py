@@ -5,7 +5,7 @@ from src.errors import MazeError
 
 
 class MazeUI(MazeCore):
-    def __init__(self, width, height, screen):
+    def __init__(self, width, height, screen:pygame.Surface):
         super().__init__(width, height)
         self.width, self.height = self._get_maze_size()
         self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel

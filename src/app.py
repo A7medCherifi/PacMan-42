@@ -5,6 +5,7 @@ from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState 
 from src.ui import MazeUI
 from src.core import Parsing
+from src.ui.maze.player_ui import PlayerUI
 
 
 class GameEngine:
@@ -21,6 +22,7 @@ class GameEngine:
         self.buttons = Buttons()
         self.parsing = Parsing(config_file)
         self.maze_menu = MazeUI(self.width, self.height, screen)
+        self.player =  PlayerUI(self.width, self.height, screen)
         
 
 
@@ -103,15 +105,30 @@ class GameEngine:
         game loop
         """
         clock = pygame.time.Clock()
+        moved = False
+        run = False
         while self.running:
             for event in pygame.event.get():
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    x, y = pygame.mouse.get_pos()
+                    print(x, y)
                 self.close_window(event.type)
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     self.background_events(event.type)
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
                 if self.screenstate == ScreenState.MAZE_WINDOW:
-                    self.maze_menu.run_maze()
+                    # self.maze_menu.run_maze()
+                    if event.type == pygame.KEYDOWN:
+                        self.player.moving_pacman(event.type, event.key)
+                    else:
+                        self.player.moving_pacman(None, None)
+
+                    # if not moved:
+                    #     self.player.centering_pac_man()
+                    # if event.type == pygame.KEYDOWN:
+                    #     moved = True
+                    #     self.player.moving_pacman(event.type, event.key)
 
             pygame.display.flip()
             clock.tick(60)
