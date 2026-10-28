@@ -21,8 +21,8 @@ class MazeUI(MazeCore):
             self.height
         )
         self.wall_color = (108, 76, 113)
-        self.ghosts = GhostUI(self.width, self.height, self.px_x, self.px_y)
         self.grid = List[List[Cell]]
+        self.ghosts = GhostUI
 
     def run_maze(self):
         """
@@ -30,6 +30,16 @@ class MazeUI(MazeCore):
         all other functions to draw the maze
         """
         self.screen.blit(self.background, (0, 0))
+
+        self.build_maze()
+        self.ghosts = GhostUI(self.width, self.height, self.grid)
+
+        self.ghosts.add_ghosts(self.screen)
+        self.screen.blit(self.background, (0, 0))
+        self.build_maze()
+        self.ghosts.add_ghosts(self.screen)
+
+    def build_maze(self):
         self.grid = []
         with pygame.PixelArray(self.screen) as px:
             self.__draw_background(px)   # Color the background of the maze
@@ -42,8 +52,6 @@ class MazeUI(MazeCore):
                     cell_obj = self.__draw_cell_walls(px, cell_hex, x, y)
                     grid_row.append(cell_obj)
                 self.grid.append(grid_row)
-
-        # self.ghosts.add_ghosts_to_maze(self.screen, self.grid)
 
     # =========== Private Methods ===========
 
@@ -65,6 +73,9 @@ class MazeUI(MazeCore):
         x_end = x_start + self.cell_size              # End X position of Wall
         y_end = y_start + self.cell_size              # End y position of Wall
 
+
+        cell_obj.y = y
+        cell_obj.x = x
         cell_obj.start_x = x_start
         cell_obj.start_y = y_start
         if cell == 15:

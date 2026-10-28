@@ -3,7 +3,7 @@ import pygame
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState 
-from src.ui import MazeUI
+from src.ui import MazeUI, GhostUI
 from src.core import Parsing
 
 
@@ -67,9 +67,11 @@ class GameEngine:
         quitting the game by clicking exit or close window
         """
         if event_type == pygame.QUIT:
+            self.running = False
             pygame.quit()
         if self.hover_state == HoverState.EXIT_HOVER:
             if event_type == pygame.MOUSEBUTTONDOWN:
+                self.running = False
                 pygame.quit()
 
     def background_events(self, event_type):
@@ -103,7 +105,7 @@ class GameEngine:
         clock = pygame.time.Clock()
         while self.running:
             for event in pygame.event.get():
-                self.close_window(event.type)
+                self.running = self.close_window(event.type, self.running)
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     self.background_events(event.type)
                 if event.type == pygame.KEYDOWN:

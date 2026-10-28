@@ -18,5 +18,12 @@ from src.core.maze.maze_core import MazeCore
 from src.core.maze.cell import Cell
 from src.core.config.parsing import Parsing
 from src.core.ghosts.ghost_core import GhostCore
+from src.core.ghosts.ghost import Ghost
 
-__all__ = ['MazeCore', 'Parsing', 'GhostCore', 'Cell']
+__all__ = [
+    'Parsing',
+    'Cell',
+    'MazeCore',
+    'GhostCore',
+    'Ghost'
+]
