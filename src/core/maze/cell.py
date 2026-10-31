@@ -9,7 +9,6 @@ class Cell:
         self.y = int             # The number of the row in the original grid
 
         self.direction = ""
-        self.speed = self.cell_space // 25
 
         self.walls = {
             'top': True,      # True = M7lola

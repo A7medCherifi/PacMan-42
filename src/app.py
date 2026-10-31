@@ -1,4 +1,5 @@
 import pygame
+from datetime import datetime
 
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
@@ -98,6 +99,13 @@ class GameEngine:
         """
         pass
 
+    def get_ghost_image_id(self):
+        now = datetime.now()
+        seconds = now.second
+        if seconds % 2 == 0:
+            return 0
+        return 1
+
     def running_loop(self):
         """
         game loop
@@ -112,11 +120,13 @@ class GameEngine:
                     self.return_to_main_menu(event.type, event.key)
 
             if self.screenstate == ScreenState.MAZE_WINDOW:
-                self.maze_menu.run_maze()
+                self.maze_menu.build_maze()
                 self.screenstate = ScreenState.MAZE_ON
 
             if self.screenstate == ScreenState.MAZE_ON:
-                self.maze_menu.run_ghosts()
+                image_id = self.get_ghost_image_id()
+                print(image_id)
+                self.maze_menu.run_maze(image_id)
 
             pygame.display.flip()
             clock.tick(60)

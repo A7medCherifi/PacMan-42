@@ -5,8 +5,11 @@ from src.core.maze.cell import Cell
 
 class Ghost:
     def __init__(self):
-        img = pygame.image.load('assets/ghosts/pinky/pinky_right_1.png')
-        self.ghost_img = pygame.transform.scale(img, (36, 36))
+        img1 = pygame.image.load('assets/ghosts/pinky/pinky_right_1.png')
+        img2 = pygame.image.load('assets/ghosts/pinky/pinky_left_0.png')
+        image1 = pygame.transform.scale(img1, (36, 36))
+        image2 = pygame.transform.scale(img2, (36, 36))
+        self.ghost_img = [image1, image2]
         self.start_position = Cell
         self.current_position = Cell
         self.next_position = Cell

@@ -22,27 +22,28 @@ class MazeUI(MazeCore):
         )
         self.wall_color = (108, 76, 113)
         self.grid: List[List[Cell]] = []
-        self.ghosts = GhostUI()
-
-    def run_maze(self):
-        """
-        The main function who runs the maze and call 
-        all other functions to draw the maze
-        """
-        self.screen.blit(self.background, (0, 0))
-        self.build_maze()
-        # self.ghosts = GhostUI(self.width, self.height, self.grid)
-
-        self.ghosts.add_ghosts(self.screen, self.grid)
-        # self.screen.blit(self.background, (0, 0))
-        # self.build_maze()
-        # self.ghosts.add_ghosts(self.screen)
-    def run_ghosts(self):
-        self.screen.blit(self.background, (0, 0))
-        self.build_maze()
-        self.ghosts.move_ghosts()
+        self.ghosts = GhostUI(self.cell_space)
 
     def build_maze(self):
+        """
+            The function who builds the maze and create ghosts
+            so the maze after that can be run with its ghosts
+        """
+        self.screen.blit(self.background, (0, 0))
+        self.draw_maze()
+        self.ghosts.add_ghosts(self.screen, self.grid)
+
+    def run_maze(self, image_id):
+        """
+            This is the finall function that runs the maze logic
+            with the ghosts
+        """
+        self.screen.blit(self.background, (0, 0))
+        self.draw_maze()
+        self.ghosts.move_ghosts(image_id)
+
+    def draw_maze(self):
+        """Draw the maze"""
         self.grid = []
         with pygame.PixelArray(self.screen) as px:
             self.__draw_background(px)   # Color the background of the maze
