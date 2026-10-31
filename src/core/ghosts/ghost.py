@@ -10,3 +10,6 @@ class Ghost:
         self.start_position = Cell
         self.current_position = Cell
         self.next_position = Cell
+        self.direction = ""
+        self.next_frame = tuple()
+        self.target_frame = tuple()

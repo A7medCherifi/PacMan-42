@@ -27,10 +27,14 @@ class GhostUI(GhostCore):
     def add_ghosts_to_maze(self):
         for ghost in self.ghosts:
             position_x, position_y = ghost.current_position.center_item(36)
+            ghost.next_frame = (position_x, position_y)
             self.screen.blit(ghost.ghost_img, (position_x, position_y))
 
     def move_ghosts(self):
-        self.add_ghosts_to_maze()
+        for ghost in self.ghosts:
+            self.screen.blit(ghost.ghost_img, ghost.next_frame)
         self.assign_move(self.ghosts)
 
-    
+    # def move_ghost(self, ghost):
+    #     self.screen.blit(ghost.ghost_img, ghost.next_frame)
+        
