@@ -12,4 +12,5 @@ class ScreenState(Enum):
     MAZE_WINDOW = "maze_window"
     HELP_WINDOW = "help_window"
     SCORES_WINDOW = "scores_window"
+    MAZE_ON = "maze_on"
     

@@ -105,13 +105,18 @@ class GameEngine:
         clock = pygame.time.Clock()
         while self.running:
             for event in pygame.event.get():
-                self.running = self.close_window(event.type, self.running)
+                self.close_window(event.type)
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     self.background_events(event.type)
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
-                if self.screenstate == ScreenState.MAZE_WINDOW:
-                    self.maze_menu.run_maze()
+
+            if self.screenstate == ScreenState.MAZE_WINDOW:
+                self.maze_menu.run_maze()
+                self.screenstate = ScreenState.MAZE_ON
+
+            if self.screenstate == ScreenState.MAZE_ON:
+                self.maze_menu.run_ghosts()
 
             pygame.display.flip()
             clock.tick(60)

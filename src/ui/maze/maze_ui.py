@@ -21,8 +21,8 @@ class MazeUI(MazeCore):
             self.height
         )
         self.wall_color = (108, 76, 113)
-        self.grid = List[List[Cell]]
-        self.ghosts = GhostUI
+        self.grid: List[List[Cell]] = []
+        self.ghosts = GhostUI()
 
     def run_maze(self):
         """
@@ -30,14 +30,17 @@ class MazeUI(MazeCore):
         all other functions to draw the maze
         """
         self.screen.blit(self.background, (0, 0))
-
         self.build_maze()
-        self.ghosts = GhostUI(self.width, self.height, self.grid)
+        # self.ghosts = GhostUI(self.width, self.height, self.grid)
 
-        self.ghosts.add_ghosts(self.screen)
+        self.ghosts.add_ghosts(self.screen, self.grid)
+        # self.screen.blit(self.background, (0, 0))
+        # self.build_maze()
+        # self.ghosts.add_ghosts(self.screen)
+    def run_ghosts(self):
         self.screen.blit(self.background, (0, 0))
         self.build_maze()
-        self.ghosts.add_ghosts(self.screen)
+        self.ghosts.move_ghosts()
 
     def build_maze(self):
         self.grid = []
@@ -72,7 +75,6 @@ class MazeUI(MazeCore):
         y_start = (y * self.cell_size) + self.px_y    # Start Y position of Wall
         x_end = x_start + self.cell_size              # End X position of Wall
         y_end = y_start + self.cell_size              # End y position of Wall
-
 
         cell_obj.y = y
         cell_obj.x = x
