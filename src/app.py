@@ -125,7 +125,6 @@ class GameEngine:
 
             if self.screenstate == ScreenState.MAZE_ON:
                 image_id = self.get_ghost_image_id()
-                print(image_id)
                 self.maze_menu.run_maze(image_id)
 
             pygame.display.flip()

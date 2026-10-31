@@ -24,9 +24,21 @@ class GhostUI(GhostCore):
             position_x, position_y = ghost.current_position.center_item(36)
             ghost.next_frame = (position_x, position_y)
             ghost.start_position = (position_x, position_y)
-            self.screen.blit(ghost.ghost_img[0], (position_x, position_y))
+            self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
 
     def move_ghosts(self, image_id):
         for ghost in self.ghosts:
-            self.screen.blit(ghost.ghost_img[image_id], ghost.next_frame)
+            direction = ghost.direction
+            if direction == 'top':
+                self.screen.blit(ghost.ghost_img['top'][image_id], ghost.next_frame)
+
+            elif direction == 'right':
+                self.screen.blit(ghost.ghost_img['right'][image_id], ghost.next_frame)
+
+            elif direction == 'bottom':
+                self.screen.blit(ghost.ghost_img['bottom'][image_id], ghost.next_frame)
+
+            elif direction == 'left':
+                self.screen.blit(ghost.ghost_img['left'][image_id], ghost.next_frame)
+
         self.assign_move(self.ghosts)
