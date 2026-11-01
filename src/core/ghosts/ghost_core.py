@@ -2,12 +2,14 @@ import random
 from typing import List
 
 from src.core.ghosts.ghost import Ghost
+from src.core.ghosts.pathfinder import PathFinder
 
 
 class GhostCore(Ghost):
     def __init__(self, cell_space):
-        self.grid = []
         self.speed = cell_space // 16
+        self.path_finder = PathFinder()
+        self.grid = []
 
     def assign_move(self, ghosts: List[Ghost]):
         """
@@ -16,22 +18,27 @@ class GhostCore(Ghost):
         """
         for ghost in ghosts:
             if not ghost.target_frame:
-                neightbors = self._get_ghost_neighbors(ghost.current_position)
-                if neightbors:
-                    next_cell = random.choice(neightbors)
+                pacman_position = self.get_pacman_position()
+                path = self.path_finder.get_shortest_path(ghost, pacman_position, self.grid)
+                if not path:  # if the ghost in the target position
+                    # self.respown_ghost(ghost)
+                    continue
 
-                    ghost.direction = next_cell.direction
-                    ghost.current_position = next_cell
-                    ghost.target_frame = self.__get_target_frame(next_cell)
+                next_cell = path[0]
+                ghost.direction = self._get_direction(ghost.current_position, next_cell)
+                ghost.current_position = next_cell
+                ghost.target_frame = self.__get_target_frame(next_cell)
 
             elif ghost.next_frame == ghost.target_frame:
+                # So it can searach for the next target
                 ghost.target_frame = tuple()
                 continue
 
+            # This so the ghost can move by frames, Adds animation 
             ghost.next_frame = self.__get_next_frame(ghost)
 
     def create_ghosts(self, grid) -> List[Ghost]:
-        """Create 4 Ghosts on """
+        """Create 4 Ghosts on the corners of the maze"""
         self.grid = grid
         ghost1 = Ghost()
         ghost2 = Ghost()
@@ -44,49 +51,40 @@ class GhostCore(Ghost):
         ghost4.start_position = ghost4.current_position = self.grid[-1][-1]
 
         return [ghost1, ghost2, ghost3, ghost4]
-    def respown_ghost(self, ghosts: List[Ghost]):
+
+    def get_pacman_position(self):
+        """Keep getting the position of pacman here"""
+        return self.grid[7][7]
+
+    def respown_ghost(self, ghost: Ghost):
         """If ghost died, it goes back the start position"""
-        for ghost in ghosts:
-            ghost.current_position = ghost.start_position
+        ghost.current_position = ghost.start_position
+        ghost.next_frame = ghost.start_position.center_item(45)
+        ghost.target_frame = tuple()
+        # ghost.direction = 'bottom'
 
     def get_current_position(self, ghost):
         """Function to track the ghost when following the pacman"""
-        position_x, position_y = ghost.current_position.center_item(36)
+        position_x, position_y = ghost.current_position.center_item(45)
         return (position_x, position_y)
 
-    def _get_ghost_neighbors(self, current_cell):
-        x, y = current_cell.x, current_cell.y
+    def _get_direction(self, current_position, next_position):
+        """Get the direction of next move of the ghost"""
+        start_x, start_y = current_position.coordinates
+        next_x, next_y = next_position.coordinates
 
-        neighbors = []
-        if y + 1 < len(self.grid):
-            cell = self.grid[y+1][x]
-            if cell.walls['top']:
-                cell.direction = 'bottom'
-                neighbors.append(cell)
-
-        if x + 1 < len(self.grid[y]):
-            cell = self.grid[y][x+1]
-            if cell.walls['left']:
-                cell.direction = 'right'
-                neighbors.append(cell)
-
-        if x - 1 >= 0:
-            cell = self.grid[y][x-1]
-            if cell.walls['right']:
-                cell.direction = 'left'
-                neighbors.append(cell)
-        
-        if y - 1 >= 0:
-            cell = self.grid[y-1][x]
-            if cell.walls['bottom']:
-                cell.direction = 'top'
-                neighbors.append(cell)
-                
-        return neighbors
+        if start_x > next_x:
+            return 'left'
+        if start_x < next_x:
+            return 'right'
+        if start_y > next_y:
+            return 'top'
+        if start_y < next_y:
+            return 'bottom'
 
     def __get_target_frame(self, cell):
-        """Get the target cell position on the maze"""
-        position_x, position_y = cell.center_item(36)
+        """Get the target cell position on the maze as Pixel"""
+        position_x, position_y = cell.center_item(45)
         return (position_x, position_y)
 
     def __get_next_frame(self, ghost):

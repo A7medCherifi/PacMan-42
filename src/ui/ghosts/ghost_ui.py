@@ -1,18 +1,14 @@
-import pygame
-from typing import List
-
-from src.core import GhostCore, Ghost
+from src.core import GhostCore
 
 
 class GhostUI(GhostCore):
     def __init__(self, cell_spcae):
         super().__init__(cell_spcae)
-        # self.width = 15
-        # self.height = 15
         self.ghosts = []
         self.screen = None
 
     def add_ghosts(self, screen, grid):
+        """This function creates Ghost and add them to corners of the maze, called only once"""
         self.screen = screen
         self.ghosts = self.create_ghosts(grid)
 
@@ -20,13 +16,14 @@ class GhostUI(GhostCore):
         self.assign_move(self.ghosts)
 
     def add_ghosts_to_maze(self):
+        """Draw the ghosts on the corners of the maze"""
         for ghost in self.ghosts:
-            position_x, position_y = ghost.current_position.center_item(36)
+            position_x, position_y = ghost.current_position.center_item(45)
             ghost.next_frame = (position_x, position_y)
-            ghost.start_position = (position_x, position_y)
             self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
 
     def move_ghosts(self, image_id):
+        """This is function who keeps moving the ghosts each time"""
         for ghost in self.ghosts:
             direction = ghost.direction
             if direction == 'top':

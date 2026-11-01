@@ -3,12 +3,13 @@ class Cell:
         self.cell_size = 60      # size of the whole cell
         self.cell_space = 55     # Size of the inside cell
         self.wall_size = 5       # size of the wall
-        self.start_x = int
-        self.start_y = int
-        self.x = int             # THe numerb or the cell in the original row
-        self.y = int             # The number of the row in the original grid
+        self.start_x = int()
+        self.start_y = int()
+        self.x = int()           # THe numerb or the cell in the original row
+        self.y = int()           # The number of the row in the original grid
 
         self.direction = ""
+        self.coordinates = tuple()
 
         self.walls = {
             'top': True,      # True = M7lola

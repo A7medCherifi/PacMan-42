@@ -81,6 +81,7 @@ class MazeUI(MazeCore):
         cell_obj.x = x
         cell_obj.start_x = x_start
         cell_obj.start_y = y_start
+        cell_obj.coordinates = (x, y)
         if cell == 15:
             px[x_start+thick:x_end+thick, y_start+thick:y_end+thick] = (61, 28, 55)
             cell_obj.walls = {
@@ -93,7 +94,7 @@ class MazeUI(MazeCore):
             return cell_obj
 
         if cell & 1:
-            px[x_start:x_end, y_start:y_start+thick] = self.wall_color        # North Wall
+            px[x_start:x_end, y_start:y_start+thick] = self.wall_color        # Top Wall
             cell_obj.walls['top'] = False
 
         if cell & 2:
