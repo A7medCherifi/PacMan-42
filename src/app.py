@@ -2,10 +2,10 @@ import pygame
 
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
-from src.states import HoverState, ScreenState 
-from src.ui import MazeUI
+from src.states import HoverState, ScreenState, KeyState
+from src.core.game import Game
 from src.core import Parsing
-from src.ui.maze.player_ui import PlayerUI
+
 
 
 class GameEngine:
@@ -18,14 +18,14 @@ class GameEngine:
 
         self.hover_state = None
         self.screenstate = ScreenState.MENU_WINDOW
+        self.key_state = None
         self.main_menu = MainMenu()
         self.buttons = Buttons()
         self.parsing = Parsing(config_file)
-        self.maze_menu = MazeUI(self.width, self.height, screen)
-        self.player =  PlayerUI(self.width, self.height, screen)
+        self.game = Game(self.width, self.height, self.screen)
+    
+        # self.player =  PlayerUI(self.width, self.height, screen)
         
-
-
     def menu_mouse_hover_events(self, event_type):
         """
         check if the mouse on the buttoms to hover so i blit the photo
@@ -107,6 +107,7 @@ class GameEngine:
         clock = pygame.time.Clock()
         moved = False
         run = False
+
         while self.running:
             for event in pygame.event.get():
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -118,19 +119,29 @@ class GameEngine:
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
                 if self.screenstate == ScreenState.MAZE_WINDOW:
-                    # self.maze_menu.run_maze()
                     if event.type == pygame.KEYDOWN:
-                        self.player.moving_pacman(event.type, event.key)
-                    else:
-                        self.player.moving_pacman(None, None)
+                        if event.key == pygame.K_UP:
+                            self.key_state = KeyState.UP_KEY
+                        elif event.key == pygame.K_DOWN:
+                            self.key_state =  KeyState.DOWN_KEY
+                        elif event.key == pygame.K_LEFT:
+                            self.key_state = KeyState.LEFT_KEY
+                        elif event.key == pygame.K_RIGHT:
+                            self.key_state = KeyState.RIGHT_KEY
+                    
+
+            
+                    # if event.type == pygame.KEYDOWN:
+                    #     self.player.moving_pacman(event.type, event.key)
+                    # else:
+                    #     self.player.moving_pacman(None, None)
 
                     # if not moved:
                     #     self.player.centering_pac_man()
                     # if event.type == pygame.KEYDOWN:
                     #     moved = True
                     #     self.player.moving_pacman(event.type, event.key)
-
+            if self.screenstate == ScreenState.MAZE_WINDOW:
+                self.game.pac_man(self.key_state)
             pygame.display.flip()
-            clock.tick(60)
-
-    
+            clock.tick(70)

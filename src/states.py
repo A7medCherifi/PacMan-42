@@ -12,4 +12,10 @@ class ScreenState(Enum):
     MAZE_WINDOW = "maze_window"
     HELP_WINDOW = "help_window"
     SCORES_WINDOW = "scores_window"
-    
+
+
+class KeyState(Enum):
+    UP_KEY = "up_key"
+    LEFT_KEY = "left_key"
+    RIGHT_KEY = "right_key"
+    DOWN_KEY = "down_key"

@@ -15,6 +15,8 @@ ui/ reads the values from here and draws them.
 """
 
 from src.core.maze.maze_core import MazeCore
+from src.core.maze.cell import Cell
 from src.core.config.parsing import Parsing
+# from src.core.ghosts.ghost_core import GhostCore
 
-__all__ = ['MazeCore', 'Parsing']
+__all__ = ['MazeCore', 'Parsing', 'GhostCore', 'Cell']
