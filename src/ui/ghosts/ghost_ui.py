@@ -26,16 +26,20 @@ class GhostUI(GhostCore):
         """This is function who keeps moving the ghosts each time"""
         for ghost in self.ghosts:
             direction = ghost.direction
-            if direction == 'top':
-                self.screen.blit(ghost.ghost_img['top'][image_id], ghost.next_frame)
+            if ghost.died:
+                self.screen.blit(ghost.died1, ghost.next_frame)
 
-            elif direction == 'right':
-                self.screen.blit(ghost.ghost_img['right'][image_id], ghost.next_frame)
+            else:
+                if direction == 'top':
+                    self.screen.blit(ghost.ghost_img['top'][image_id], ghost.next_frame)
 
-            elif direction == 'bottom':
-                self.screen.blit(ghost.ghost_img['bottom'][image_id], ghost.next_frame)
+                elif direction == 'right':
+                    self.screen.blit(ghost.ghost_img['right'][image_id], ghost.next_frame)
 
-            elif direction == 'left':
-                self.screen.blit(ghost.ghost_img['left'][image_id], ghost.next_frame)
+                elif direction == 'bottom':
+                    self.screen.blit(ghost.ghost_img['bottom'][image_id], ghost.next_frame)
+
+                elif direction == 'left':
+                    self.screen.blit(ghost.ghost_img['left'][image_id], ghost.next_frame)
 
         self.assign_move(self.ghosts)

@@ -1,5 +1,4 @@
 import pygame
-
 from typing import List
 
 from src.core import MazeCore, Cell

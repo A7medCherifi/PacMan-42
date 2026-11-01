@@ -14,6 +14,9 @@ class GhostImages:
         self.top0 = pygame.image.load('assets/ghosts/pinky/pinky_up_0.png')
         self.top1 = pygame.image.load('assets/ghosts/pinky/pinky_up_1.png')
 
+        self.died0 = pygame.image.load('assets/ghosts/died/died1_0.png')
+        self.died1 = pygame.image.load('assets/ghosts/died/died1_1.png')
+
 
 class Ghost:
     def __init__(self):
@@ -24,6 +27,12 @@ class Ghost:
         self.direction = ""
         self.next_frame = tuple()
         self.target_frame = tuple()
+
+        self.died0 = image.died0
+        self.died1 = image.died1
+        self.died = False
+        self.died_time = None
+
         self.ghost_img = {
             'top': [
                 image.top0,

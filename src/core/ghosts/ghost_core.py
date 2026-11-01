@@ -1,4 +1,4 @@
-import random
+from datetime import datetime
 from typing import List
 
 from src.core.ghosts.ghost import Ghost
@@ -11,17 +11,31 @@ class GhostCore(Ghost):
         self.path_finder = PathFinder()
         self.grid = []
 
+    def ghost_died_time(self, ghost):
+        now = datetime.now()
+        seconds = now.second
+        died_time = ghost.died_time.second
+        if died_time + 1 <= seconds:
+            return 1
+        return 0
+
     def assign_move(self, ghosts: List[Ghost]):
         """
             Assign next cell or next frame to ghosts each time you called 
             this function
         """
         for ghost in ghosts:
+            if ghost.died:
+                done = self.ghost_died_time(ghost)
+                if done:
+                    self.respown_ghost(ghost)
             if not ghost.target_frame:
                 pacman_position = self.get_pacman_position()
                 path = self.path_finder.get_shortest_path(ghost, pacman_position, self.grid)
                 if not path:  # if the ghost in the target position
                     # self.respown_ghost(ghost)
+                    ghost.died = True
+                    ghost.died_time = datetime.now()
                     continue
 
                 next_cell = path[0]
@@ -58,6 +72,7 @@ class GhostCore(Ghost):
 
     def respown_ghost(self, ghost: Ghost):
         """If ghost died, it goes back the start position"""
+        ghost.died = False
         ghost.current_position = ghost.start_position
         ghost.next_frame = ghost.start_position.center_item(45)
         ghost.target_frame = tuple()
