@@ -1,4 +1,3 @@
-
 from src.ui.player.player_ui import Player
 from src.ui.maze.maze_ui import MazeUI
 from src.ui.ghosts.ghost_ui import GhostUI
@@ -23,5 +22,7 @@ class Game:
     def pac_man(self, key_state, image_id):
         self.maze.run_maze()
         self.gum.putting_gums(self.grid)
-        self.ghosts.move_ghosts(image_id)
         self.player.play_pac_man(key_state)
+        pacman_position = self.player.get_pacman_position()
+        pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
+        self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel)

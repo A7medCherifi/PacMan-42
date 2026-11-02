@@ -69,7 +69,10 @@ class MazeUI(MazeCore):
         cell_obj.x = x
         cell_obj.start_x = x_start
         cell_obj.start_y = y_start
+        cell_obj.end_x = x_end
+        cell_obj.end_y = y_end
         cell_obj.coordinates = (x, y)
+
         if cell == 15:
             px[x_start+thick:x_end+thick, y_start+thick:y_end+thick] = (61, 28, 55)
             cell_obj.is_42 = True

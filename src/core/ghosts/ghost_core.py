@@ -7,35 +7,42 @@ from src.core.ghosts.pathfinder import PathFinder
 
 class GhostCore(Ghost):
     def __init__(self, cell_space):
-        self.speed = cell_space // 14
+        self.cell_space = cell_space
         self.path_finder = PathFinder()
         self.grid = []
 
     def ghost_died_time(self, ghost):
         now = datetime.now()
         seconds = now.second
-        died_time = ghost.died_time.second
-        if died_time + 1 <= seconds:
+        died_time = ghost.died_time
+        if (now - died_time).total_seconds() >= 1:
             return 1
         return 0
 
-    def assign_move(self, ghosts: List[Ghost]):
+    def assign_move(self, ghosts: List[Ghost], pacman_position, pacman_pixels):
         """
             Assign next cell or next frame to ghosts each time you called 
             this function
         """
         for ghost in ghosts:
             if ghost.died:
-                done = self.ghost_died_time(ghost)
-                if done:
+                if self.ghost_died_time(ghost):
                     self.respown_ghost(ghost)
-            if not ghost.target_frame:
-                pacman_position = self.get_pacman_position()
-                path = self.path_finder.get_shortest_path(ghost, pacman_position, self.grid)
-                if not path:  # if the ghost in the target position
-                    # self.respown_ghost(ghost)
-                    ghost.died = True
-                    ghost.died_time = datetime.now()
+                continue
+
+            elif self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
+                ghost.died = True
+                ghost.died_time = datetime.now()
+                continue
+
+            if not ghost.target_frame :
+                if ghost.id in [1, 4]:
+                    path = self.path_finder.get_shortest_path(ghost, pacman_position, self.grid)
+
+                elif ghost.id in [2, 3]:
+                    path = self.path_finder.get_random_path(ghost, pacman_position)
+
+                if not path:
                     continue
 
                 next_cell = path[0]
@@ -44,8 +51,7 @@ class GhostCore(Ghost):
                 ghost.target_frame = self.__get_target_frame(next_cell)
 
             elif ghost.next_frame == ghost.target_frame:
-                # So it can searach for the next target
-                ghost.target_frame = tuple()
+                ghost.target_frame = tuple()    # So it can searach for the next target
                 continue
 
             # This so the ghost can move by frames, Adds animation 
@@ -60,15 +66,52 @@ class GhostCore(Ghost):
         ghost4 = Ghost()
 
         ghost1.start_position = ghost1.current_position = self.grid[0][0]
+        ghost1.id = 1
+        ghost1.speed = self.cell_space // 18
         ghost2.start_position = ghost2.current_position = self.grid[0][-1]
+        ghost2.id = 2
+        ghost2.speed = self.cell_space // 16
         ghost3.start_position = ghost3.current_position = self.grid[-1][0]
+        ghost3.id = 3
+        ghost3.speed = self.cell_space // 18
         ghost4.start_position = ghost4.current_position = self.grid[-1][-1]
+        ghost4.id = 4
+        ghost4.speed = self.cell_space // 14
 
         return [ghost1, ghost2, ghost3, ghost4]
 
     def get_pacman_position(self):
         """Keep getting the position of pacman here"""
         return self.grid[7][7]
+
+    def check_if_died(self, ghost, pacman_pixels):
+        # current_x, current_y = ghost.next_frame
+        # pacman_x, pacman_y = pacman_pixels
+        # size = 10   # ghost and pacman images are both 36x36
+
+        # touch_x = current_x < pacman_x + size and pacman_x < current_x + size
+        # touch_y = current_y < pacman_y + size and pacman_y < current_y + size
+        # if touch_x and touch_y:
+        # if next_y < current_y < end_y - ghost.size and next_x < current_x < end_x - ghost.size:
+        
+        current_x, current_y = ghost.next_frame
+        pacman_x, pacman_y = pacman_pixels
+        pacman_end_x = pacman_x + 36
+        pacman_end_y = pacman_y + 36
+        offset = 10
+
+        start_x = pacman_x - 36 + 10
+        end_x = pacman_x + 36 - 10
+        start_y = pacman_y - 36 + 10
+        end_y = pacman_y + 36 - 10
+
+        touch_x = start_x < current_x < end_x
+        touch_y = start_y < current_y < end_y
+
+        if touch_x and touch_y:
+            return 1
+
+        return 0
 
     def respown_ghost(self, ghost: Ghost):
         """If ghost died, it goes back the start position"""
@@ -111,33 +154,33 @@ class GhostCore(Ghost):
         target_x, target_y = ghost.target_frame
 
         if ghost.direction == 'top':
-            position_y = self.__move_negative_frames(position_y, target_y)
+            position_y = self.__move_negative_frames(ghost, position_y, target_y)
             return (position_x, position_y)
 
         if ghost.direction == 'right':
-            position_x = self.__move_positive_frames(position_x, target_x)
+            position_x = self.__move_positive_frames(ghost, position_x, target_x)
             return (position_x, position_y)
 
         if ghost.direction == 'bottom':
-            position_y = self.__move_positive_frames(position_y, target_y)
+            position_y = self.__move_positive_frames(ghost, position_y, target_y)
             return (position_x, position_y)
 
         if ghost.direction == 'left':
-            position_x = self.__move_negative_frames(position_x, target_x)
+            position_x = self.__move_negative_frames(ghost, position_x, target_x)
             return (position_x, position_y)
 
-    def __move_positive_frames(self, position, target):
+    def __move_positive_frames(self, ghost, position, target):
         """Move from cell by adding (speed frames) to forward cell"""
-        if position + self.speed > target:
+        if position + ghost.speed > target:
             position = target
         else:
-            position += self.speed
+            position += ghost.speed
         return position
 
-    def __move_negative_frames(self, position, target):
+    def __move_negative_frames(self, ghost, position, target):
         """Move from cell by minus (speed frames) to backward cell"""
-        if position - self.speed < target:
+        if position - ghost.speed < target:
             position = target
         else:
-            position -= self.speed
+            position -= ghost.speed
         return position

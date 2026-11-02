@@ -5,6 +5,8 @@ class Cell:
         self.wall_size = 5       # size of the wall
         self.start_x = int()
         self.start_y = int()
+        self.end_x = int()
+        self.end_y = int()
         self.x = int()           # THe numerb or the cell in the original row
         self.y = int()           # The number of the row in the original grid
 

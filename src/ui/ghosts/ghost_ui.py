@@ -11,9 +11,8 @@ class GhostUI(GhostCore):
         """This function creates Ghost and add them to corners of the maze, called only once"""
         self.screen = screen
         self.ghosts = self.create_ghosts(grid)
-
         self.add_ghosts_to_maze()
-        self.assign_move(self.ghosts)
+        # self.assign_move(self.ghosts, pacman_position)
 
     def add_ghosts_to_maze(self):
         """Draw the ghosts on the corners of the maze"""
@@ -22,7 +21,7 @@ class GhostUI(GhostCore):
             ghost.next_frame = (position_x, position_y)
             self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
 
-    def move_ghosts(self, image_id):
+    def move_ghosts(self, image_id, pacman_position, pacman_pixels):
         """This is function who keeps moving the ghosts each time"""
         for ghost in self.ghosts:
             direction = ghost.direction
@@ -42,4 +41,4 @@ class GhostUI(GhostCore):
                 elif direction == 'left':
                     self.screen.blit(ghost.ghost_img['left'][image_id], ghost.next_frame)
 
-        self.assign_move(self.ghosts)
+        self.assign_move(self.ghosts, pacman_position, pacman_pixels)

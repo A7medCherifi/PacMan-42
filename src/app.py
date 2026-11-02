@@ -4,7 +4,7 @@ from datetime import datetime
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState, KeyState
-from src.core.game import Game
+from src.game import Game
 from src.core import Parsing
 
 
@@ -162,4 +162,4 @@ class GameEngine:
                 self.game.pac_man(self.key_state, image_id)
 
             pygame.display.flip()
-            clock.tick(70)
+            clock.tick(60)
