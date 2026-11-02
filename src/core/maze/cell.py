@@ -11,7 +11,7 @@ class Cell:
         self.direction = ""
         self.coordinates = tuple()
         self.is_42 = False
-
+        self.has_gum = True
         self.walls = {
             'top': True,      # True = M7lola
             'right': True,

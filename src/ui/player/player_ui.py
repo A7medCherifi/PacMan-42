@@ -1,11 +1,12 @@
 from src.ui.maze.maze_ui import MazeUI
 from src.states import KeyState
+from src.core.maze.gum import Gum
 import pygame
 
 
 
 class Player():
-    def __init__(self, maze:MazeUI):
+    def __init__(self, maze:MazeUI, gum:Gum):
             self.player_up_close = pygame.image.load("assets/player/pacman_eyes_up_closed.png")
             self.player_up_small = pygame.image.load("assets/player/pacman_eyes_up_small.png")
             self.player_up_half = pygame.image.load("assets/player/pacman_eyes_up_half.png")
@@ -27,6 +28,7 @@ class Player():
             self.player_right_wide = pygame.image.load("assets/player/pacman_eyes_right_wide.png")
 
             self.maze = maze
+            self.gum = Gum
             self.pacman_x = (self.maze.w // 2)
             self.pacman_y = (self.maze.h // 2)
             self.pacman_px_x = self.pacman_x * self.maze.cell_size + self.maze.px_x
@@ -128,6 +130,8 @@ class Player():
     def play_pac_man(self, key_state):
         # self.run_maze()
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
+        if current_cell.has_gum:
+            current_cell.has_gum = False
         self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
         
         if self.target == 0 :
