@@ -21,6 +21,9 @@ class GhostImages:
 class Ghost:
     def __init__(self):
         image = GhostImages()
+        self.id = int()
+        self.size = 36
+        self.speed = int()
         self.start_position = Cell
         self.current_position = Cell
         self.next_position = Cell
@@ -28,8 +31,8 @@ class Ghost:
         self.next_frame = tuple()
         self.target_frame = tuple()
 
-        self.died0 = pygame.transform.scale(image.died0, (36, 36))
-        self.died1 = pygame.transform.scale(image.died1, (36, 36))
+        self.died0 = image.died0
+        self.died1 = image.died1
         self.died = False
         self.died_time = None
 

@@ -1,9 +1,18 @@
 from collections import deque
+import random
 
 
 class PathFinder:
     def __init__(self):
         self.grid = []
+
+    def get_random_path(self, ghost, target):
+        if target.coordinates == ghost.current_position.coordinates:
+            return []
+        
+        neighbors = self.__get_neighbors(ghost.current_position)
+        next_position = random.choice(neighbors)
+        return [next_position]
 
     def get_shortest_path(self, ghost, target, grid):
         self.grid = grid

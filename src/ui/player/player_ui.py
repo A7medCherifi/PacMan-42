@@ -123,7 +123,10 @@ class Player():
         else:
             self.current_photo = self.player_right_close
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
-   
+
+    def get_pacman_position(self):
+        position = self.maze.grid[self.pacman_y][self.pacman_x]
+        return position
 
     def play_pac_man(self, key_state):
         # self.run_maze()
