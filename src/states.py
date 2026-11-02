@@ -7,10 +7,17 @@ class HoverState(Enum):
     SCORES_HOVER = "scores_hover"
     EXIT_HOVER = "exit_hover"
 
+
 class ScreenState(Enum):
     MENU_WINDOW = "main_menu"
     MAZE_WINDOW = "maze_window"
     HELP_WINDOW = "help_window"
     SCORES_WINDOW = "scores_window"
     MAZE_ON = "maze_on"
-    
+
+
+class KeyState(Enum):
+    UP_KEY = "up_key"
+    LEFT_KEY = "left_key"
+    RIGHT_KEY = "right_key"
+    DOWN_KEY = "down_key"

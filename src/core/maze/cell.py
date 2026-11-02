@@ -1,7 +1,7 @@
 class Cell:
     def __init__(self):
-        self.cell_size = 60      # size of the whole cell
-        self.cell_space = 55     # Size of the inside cell
+        self.cell_size = 50      # size of the whole cell
+        self.cell_space = 45     # Size of the inside cell
         self.wall_size = 5       # size of the wall
         self.start_x = int()
         self.start_y = int()
@@ -10,6 +10,7 @@ class Cell:
 
         self.direction = ""
         self.coordinates = tuple()
+        self.is_42 = False
 
         self.walls = {
             'top': True,      # True = M7lola

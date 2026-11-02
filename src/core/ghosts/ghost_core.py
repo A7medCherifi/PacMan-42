@@ -7,7 +7,7 @@ from src.core.ghosts.pathfinder import PathFinder
 
 class GhostCore(Ghost):
     def __init__(self, cell_space):
-        self.speed = cell_space // 16
+        self.speed = cell_space // 14
         self.path_finder = PathFinder()
         self.grid = []
 
@@ -74,13 +74,13 @@ class GhostCore(Ghost):
         """If ghost died, it goes back the start position"""
         ghost.died = False
         ghost.current_position = ghost.start_position
-        ghost.next_frame = ghost.start_position.center_item(45)
+        ghost.next_frame = ghost.start_position.center_item(36)
         ghost.target_frame = tuple()
         # ghost.direction = 'bottom'
 
     def get_current_position(self, ghost):
         """Function to track the ghost when following the pacman"""
-        position_x, position_y = ghost.current_position.center_item(45)
+        position_x, position_y = ghost.current_position.center_item(36)
         return (position_x, position_y)
 
     def _get_direction(self, current_position, next_position):
@@ -99,7 +99,7 @@ class GhostCore(Ghost):
 
     def __get_target_frame(self, cell):
         """Get the target cell position on the maze as Pixel"""
-        position_x, position_y = cell.center_item(45)
+        position_x, position_y = cell.center_item(36)
         return (position_x, position_y)
 
     def __get_next_frame(self, ghost):

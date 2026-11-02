@@ -24,13 +24,13 @@ class MazeCore(Cell):
     def _get_start_maze_position(self, width, height):
         """Get the start pixel of the maze"""
         try:
-            px_x = (1920 // 2 ) - (width// 2)             # Start of the maze (Prosition X)
-            px_y = (1080 - height) // 2            # Start of the maze (Prosition Y)
+            px_x = (1920 // 2) - width //2            # Start of the maze (Prosition X)
+            px_y = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
         except ValueError:
             raise MazeError('Invalid width or height numbers!')
 
         return (px_x, px_y)
-    
+
     def _get_pacman_size(self):
         """Get Pac-man size in Pixels"""
         pac_size = int(self.cell_space * 0.7)  # Pac-Man size to match the cell size
@@ -38,7 +38,7 @@ class MazeCore(Cell):
 
     def _get_pacman_offset(self, pac_size):
         """Get the offset of Pac-man inside the cell"""
-        offset = self.wall_size + (self.cell_space - pac_size) // 2   # Offeset of the pacman between walls
+        offset: int = self.wall_size + (self.cell_space - pac_size) // 2   # Offeset of the pacman between walls
         return offset
 
     def _load_game_background(self):

@@ -18,7 +18,7 @@ class GhostUI(GhostCore):
     def add_ghosts_to_maze(self):
         """Draw the ghosts on the corners of the maze"""
         for ghost in self.ghosts:
-            position_x, position_y = ghost.current_position.center_item(45)
+            position_x, position_y = ghost.current_position.center_item(36)
             ghost.next_frame = (position_x, position_y)
             self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
 

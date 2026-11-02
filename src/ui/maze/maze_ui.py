@@ -3,11 +3,10 @@ from typing import List
 
 from src.core import MazeCore, Cell
 from src.errors import MazeError
-from src.ui.ghosts.ghost_ui import GhostUI
 
 
 class MazeUI(MazeCore):
-    def __init__(self, width, height, screen):
+    def __init__(self, width, height, screen:pygame.Surface):
         super().__init__(width, height)
 
         self.screen = screen
@@ -21,29 +20,17 @@ class MazeUI(MazeCore):
         )
         self.wall_color = (108, 76, 113)
         self.grid: List[List[Cell]] = []
-        self.ghosts = GhostUI(self.cell_space)
 
-    def build_maze(self):
-        """
-            The function who builds the maze and create ghosts
-            so the maze after that can be run with its ghosts
-        """
+    def run_maze(self, with_grid=False):
+        """The function who builds the maze"""
         self.screen.blit(self.background, (0, 0))
-        self.draw_maze()
-        self.ghosts.add_ghosts(self.screen, self.grid)
+        self.draw_maze(with_grid)
 
-    def run_maze(self, image_id):
-        """
-            This is the finall function that runs the maze logic
-            with the ghosts
-        """
-        self.screen.blit(self.background, (0, 0))
-        self.draw_maze()
-        self.ghosts.move_ghosts(image_id)
-
-    def draw_maze(self):
+    def draw_maze(self, with_grid):
         """Draw the maze"""
-        self.grid = []
+        if with_grid:
+            self.grid = []
+
         with pygame.PixelArray(self.screen) as px:
             self.__draw_background(px)   # Color the background of the maze
 
@@ -52,12 +39,14 @@ class MazeUI(MazeCore):
                 grid_row = []
                 for x in range(len(row)):
                     cell_hex = self.maze[y][x]
-                    cell_obj = self.__draw_cell_walls(px, cell_hex, x, y)
-                    grid_row.append(cell_obj)
-                self.grid.append(grid_row)
+                    cell_obj = self.__draw_cell_walls(px, cell_hex, x, y, with_grid)
+                    if cell_obj:
+                        grid_row.append(cell_obj)
+
+                if with_grid:
+                    self.grid.append(grid_row)
 
     # =========== Private Methods ===========
-
     def __draw_background(self, px):
         """Draw the background of the maze only"""
         dark_background_color = (31, 18, 35)
@@ -66,10 +55,10 @@ class MazeUI(MazeCore):
             self.px_y:self.height + self.px_y
         ] = dark_background_color
 
-    def __draw_cell_walls(self, px, cell, x, y):
+    def __draw_cell_walls(self, px, cell, x, y, with_grid):
         """Draw walls of each Cell"""
         cell_obj = Cell()
-        
+
         thick = self.wall_size
         x_start = (x * self.cell_size) + self.px_x    # Start X position of Wall
         y_start = (y * self.cell_size) + self.px_y    # Start Y position of Wall
@@ -83,14 +72,17 @@ class MazeUI(MazeCore):
         cell_obj.coordinates = (x, y)
         if cell == 15:
             px[x_start+thick:x_end+thick, y_start+thick:y_end+thick] = (61, 28, 55)
+            cell_obj.is_42 = True
             cell_obj.walls = {
                 'top': False,
                 'right': False,
                 'bottom': False,
                 'left': False
             }
-            
-            return cell_obj
+
+            if with_grid:
+                return cell_obj
+            return None
 
         if cell & 1:
             px[x_start:x_end, y_start:y_start+thick] = self.wall_color        # Top Wall
@@ -108,7 +100,9 @@ class MazeUI(MazeCore):
             px[x_start:x_start+thick, y_start:y_end+thick] = self.wall_color  # Left Wall
             cell_obj.walls['left'] = False
 
-        return cell_obj
+        if with_grid:
+            return cell_obj
+        return None
 
     def _packman_positions(self, x_start, y_start):
         """
