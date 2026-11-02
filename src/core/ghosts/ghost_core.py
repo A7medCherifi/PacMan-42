@@ -119,7 +119,7 @@ class GhostCore(Ghost):
         ghost.current_position = ghost.start_position
         ghost.next_frame = ghost.start_position.center_item(36)
         ghost.target_frame = tuple()
-        # ghost.direction = 'bottom'
+        ghost.direction = 'bottom'
 
     def get_current_position(self, ghost):
         """Function to track the ghost when following the pacman"""
