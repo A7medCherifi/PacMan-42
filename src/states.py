@@ -21,3 +21,5 @@ class KeyState(Enum):
     LEFT_KEY = "left_key"
     RIGHT_KEY = "right_key"
     DOWN_KEY = "down_key"
+    LEVEL_UP = "level_up"
+    NOTING = "noting"

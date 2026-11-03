@@ -15,6 +15,11 @@ class MazeCore(Cell):
         self.background_img = 'assets/maze/maze_background.png'
         self.maze = MazeGenerator(size=(width, height)).maze
 
+    def maze_resize(self, width, height):
+        self.h = height
+        self.w = width
+        self.maze = MazeGenerator(size=(width, height)).maze
+
     def _get_maze_size(self):
         """Get the maze size in pixels"""
         width = self.w * self.cell_size    # Width of the whole maze in pixels

@@ -139,16 +139,8 @@ class GameEngine:
                         elif event.key == pygame.K_RIGHT:
                             self.key_state = KeyState.RIGHT_KEY
 
-                    # if event.type == pygame.KEYDOWN:
-                    #     self.player.moving_pacman(event.type, event.key)
-                    # else:
-                    #     self.player.moving_pacman(None, None)
-
-                    # if not moved:
-                    #     self.player.centering_pac_man()
-                    # if event.type == pygame.KEYDOWN:
-                    #     moved = True
-                    #     self.player.moving_pacman(event.type, event.key)
+                        elif event.key == pygame.K_g:
+                            self.key_state = KeyState.LEVEL_UP
 
             if self.screenstate == ScreenState.MAZE_WINDOW:
                 self.game.build_maze()
@@ -160,6 +152,8 @@ class GameEngine:
                     break
 
                 self.game.pac_man(self.key_state, image_id)
+                if self.key_state == KeyState.LEVEL_UP:
+                    self.key_state = KeyState.NOTING
 
             pygame.display.flip()
             clock.tick(60)
