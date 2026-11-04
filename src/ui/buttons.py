@@ -11,43 +11,61 @@ class Buttons:
             self.scores_hover = pygame.image.load("assets/menu/scores_hover.png")
             self.exit = pygame.image.load("assets/menu/exit.png")
             self.exit_hover = pygame.image.load("assets/menu/exit_hover.png")
-
+            self.pause = pygame.image.load('assets/menu/pause.png')
+            self.pause_hover = pygame.image.load('assets/menu/pause_hover.png')
+            self.resume = pygame.image.load('assets/menu/resume.png')
+            self.resume_hover = pygame.image.load('assets/menu/resume_hover.png')
 
         def __start_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.START_HOVER:
                 screen.blit(self.start, (center_x, 400))
             else:
-                 screen.blit(self.start_hover, (center_x, 400))
-
+                screen.blit(self.start_hover, (center_x, 400))
 
         def __score_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.SCORES_HOVER:
                 screen.blit(self.scores, (center_x, 490))
             else:
-                 screen.blit(self.scores_hover, (center_x, 490))
-
+                screen.blit(self.scores_hover, (center_x, 490))
 
         def __help_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.HELP_HOVER:
                 screen.blit(self.help, (center_x, 580))
             else:
-                 screen.blit(self.help_hover, (center_x, 580))
+                screen.blit(self.help_hover, (center_x, 580))
 
         def __exit_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.EXIT_HOVER:
                 screen.blit(self.exit, (center_x, 670))
             else:
-                 screen.blit(self.exit_hover, (center_x, 670))
+                screen.blit(self.exit_hover, (center_x, 670))
 
         def blitting_buttoms(self, state, screen: pygame.Surface, start_x):
-             self.__start_buttoms(state, screen, start_x)
-             self.__score_buttoms(state, screen, start_x)
-             self.__help_buttoms(state, screen, start_x)
-             self.__exit_buttoms(state, screen, start_x)
+            self.__start_buttoms(state, screen, start_x)
+            self.__score_buttoms(state, screen, start_x)
+            self.__help_buttoms(state, screen, start_x)
+            self.__exit_buttoms(state, screen, start_x)
 
-
-                
+        def pause_button(self, state, screen):
+            if state == HoverState.PAUSE_HOVER:
+                screen.blit(self.pause_hover, (56, 56))
+            else:
+                screen.blit(self.pause, (56, 56))
+        
+        def add_pause_popup_buttons(self, state, screen):
+            start_x = 816
+            start_y_resume = 572
+            start_y_exit = 676
+            if state == HoverState.RESUME_HOVER:
+                screen.blit(self.resume_hover, (start_x, start_y_resume))
+            else:
+                screen.blit(self.resume, (start_x, start_y_resume))
+            
+            if state == HoverState.EXIT_HOVER:
+                screen.blit(self.exit_hover, (start_x, start_y_exit))
+            else:
+                screen.blit(self.exit, (start_x, start_y_exit))

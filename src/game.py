@@ -20,11 +20,13 @@ class Game:
         if self.current_level == 1:
             self.maze.maze_resize(15, 15)
             self.player = Player(self.maze, self.gum)
+            self.gum = Gum(self.screen, self.maze)
             count_gums = 50
 
         elif self.current_level == 2:
             self.maze.maze_resize(17, 17)
             self.player = Player(self.maze, self.gum)
+            self.gum = Gum(self.screen, self.maze)
             count_gums = 70
 
         elif self.current_level >= 3:
@@ -64,9 +66,11 @@ class Game:
 
             else:
                 print("YOU WIN YaaaY!")
-                exit()
+                self.current_level = 1
+                return 1
 
         self.player.play_pac_man(key_state)
         pacman_position = self.player.get_pacman_position()
         pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
         self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel)
+        return 0

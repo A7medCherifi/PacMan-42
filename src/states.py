@@ -6,6 +6,8 @@ class HoverState(Enum):
     HELP_HOVER = "help_hover"
     SCORES_HOVER = "scores_hover"
     EXIT_HOVER = "exit_hover"
+    PAUSE_HOVER = "hover"
+    RESUME_HOVER = "resume_hover"
 
 
 class ScreenState(Enum):
@@ -22,4 +24,5 @@ class KeyState(Enum):
     RIGHT_KEY = "right_key"
     DOWN_KEY = "down_key"
     LEVEL_UP = "level_up"
-    NOTING = "noting"
+    NOTHING = "noting"
+    PAUSE = "pause"
