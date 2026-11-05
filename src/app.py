@@ -215,6 +215,10 @@ class GameEngine:
                             elif event.key == pygame.K_p:            # Also you can pause by clicking 'P'
                                 self.key_state = KeyState.PAUSE
                                 self.hover_state = HoverState.PAUSE_HOVER
+                            elif event.key == pygame.K_f and self.key_state == KeyState.FREEZ:
+                                self.key_state = KeyState.NO_FREEZ
+                            elif event.key == pygame.K_f:
+                                self.key_state = KeyState.FREEZ
 
                         else:
                             if event.key == pygame.K_p:

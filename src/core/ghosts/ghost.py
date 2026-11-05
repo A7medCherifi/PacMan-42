@@ -35,6 +35,7 @@ class Ghost:
         self.died1 = image.died1
         self.died = False
         self.died_time = None
+        self.freez = False
 
         self.ghost_img = {
             'top': [

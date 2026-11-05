@@ -21,9 +21,14 @@ class GhostUI(GhostCore):
             ghost.next_frame = (position_x, position_y)
             self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
 
-    def move_ghosts(self, image_id, pacman_position, pacman_pixels):
+    def move_ghosts(self, image_id, pacman_position, pacman_pixels, freez):
         """This is function who keeps moving the ghosts each time"""
         for ghost in self.ghosts:
+            if freez == True:
+                ghost.freez = True
+            elif freez == False:
+                ghost.freez = False
+
             direction = ghost.direction
             if ghost.died:
                 self.screen.blit(ghost.died1, ghost.next_frame)

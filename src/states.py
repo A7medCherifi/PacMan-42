@@ -19,10 +19,12 @@ class ScreenState(Enum):
 
 
 class KeyState(Enum):
+    NOTHING = "noting"
     UP_KEY = "up_key"
     LEFT_KEY = "left_key"
     RIGHT_KEY = "right_key"
     DOWN_KEY = "down_key"
     LEVEL_UP = "level_up"
-    NOTHING = "noting"
     PAUSE = "pause"
+    FREEZ = "freez"
+    NO_FREEZ = "no_freez"

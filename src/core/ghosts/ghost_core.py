@@ -30,6 +30,9 @@ class GhostCore(Ghost):
                     self.respown_ghost(ghost)
                 continue
 
+            if ghost.freez:
+                continue
+
             elif self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
                 ghost.died = True
                 ghost.died_time = datetime.now()
