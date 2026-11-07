@@ -72,10 +72,6 @@ class Game:
         self.player.play_pac_man(key_state)
         pacman_position = self.player.get_pacman_position()
         pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
-        if key_state == KeyState.FREEZ:
-            self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel, freez=True)
-        elif key_state == KeyState.NO_FREEZ:    
-            self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel, freez=False)
-        else:
-            self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel, freez=None)
+
+        self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel)
         return 0

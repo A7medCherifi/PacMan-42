@@ -93,6 +93,7 @@ class GameEngine:
         if self.screenstate != ScreenState.MENU_WINDOW:
             if event_type == pygame.KEYDOWN:
                 if event_key == pygame.K_ESCAPE:
+                    self.key_state = KeyState.NOTHING
                     self.screenstate = ScreenState.MENU_WINDOW
                     self.maze_state = False
 
@@ -193,6 +194,7 @@ class GameEngine:
                         self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
+                    self.key_state = KeyState.NOTHING
                     self.return_to_main_menu(event.type, event.key)
 
                 if self.screenstate == ScreenState.MAZE_ON:
@@ -215,10 +217,14 @@ class GameEngine:
                             elif event.key == pygame.K_p:            # Also you can pause by clicking 'P'
                                 self.key_state = KeyState.PAUSE
                                 self.hover_state = HoverState.PAUSE_HOVER
-                            elif event.key == pygame.K_f and self.key_state == KeyState.FREEZ:
-                                self.key_state = KeyState.NO_FREEZ
+
                             elif event.key == pygame.K_f:
-                                self.key_state = KeyState.FREEZ
+                                for ghost in self.game.ghosts.ghosts:
+                                    ghost.freez = False if ghost.freez else True
+
+                            elif event.key == pygame.K_r:
+                                for ghost in self.game.ghosts.ghosts:
+                                    ghost.runaway = False if ghost.runaway else True
 
                         else:
                             if event.key == pygame.K_p:

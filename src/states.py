@@ -26,5 +26,4 @@ class KeyState(Enum):
     DOWN_KEY = "down_key"
     LEVEL_UP = "level_up"
     PAUSE = "pause"
-    FREEZ = "freez"
-    NO_FREEZ = "no_freez"
+
