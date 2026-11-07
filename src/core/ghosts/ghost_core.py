@@ -39,7 +39,10 @@ class GhostCore(Ghost):
                 continue
 
             if not ghost.target_frame :
-                if ghost.id in [1, 4]:
+                if ghost.runaway:
+                    path = self.path_finder.get_longest_path(ghost, pacman_position, self.grid)
+
+                elif ghost.id in [1, 4]:
                     path = self.path_finder.get_shortest_path(ghost, pacman_position, self.grid)
 
                 elif ghost.id in [2, 3]:
@@ -88,28 +91,12 @@ class GhostCore(Ghost):
         return self.grid[7][7]
 
     def check_if_died(self, ghost, pacman_pixels):
-        # current_x, current_y = ghost.next_frame
-        # pacman_x, pacman_y = pacman_pixels
-        # size = 10   # ghost and pacman images are both 36x36
-
-        # touch_x = current_x < pacman_x + size and pacman_x < current_x + size
-        # touch_y = current_y < pacman_y + size and pacman_y < current_y + size
-        # if touch_x and touch_y:
-        # if next_y < current_y < end_y - ghost.size and next_x < current_x < end_x - ghost.size:
-        
         current_x, current_y = ghost.next_frame
         pacman_x, pacman_y = pacman_pixels
-        pacman_end_x = pacman_x + 36
-        pacman_end_y = pacman_y + 36
-        offset = 10
+        hit = 36 - 10    # Ghost size - 10 bach tsawer ibano fo9 b3diyathom 3ad t7seb rah 9aso 
 
-        start_x = pacman_x - 36 + 10
-        end_x = pacman_x + 36 - 10
-        start_y = pacman_y - 36 + 10
-        end_y = pacman_y + 36 - 10
-
-        touch_x = start_x < current_x < end_x
-        touch_y = start_y < current_y < end_y
+        touch_x = pacman_x - hit < current_x < pacman_x + hit
+        touch_y = pacman_y - hit < current_y < pacman_y + hit
 
         if touch_x and touch_y:
             return 1
