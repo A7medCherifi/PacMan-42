@@ -6,7 +6,7 @@ class HoverState(Enum):
     HELP_HOVER = "help_hover"
     SCORES_HOVER = "scores_hover"
     EXIT_HOVER = "exit_hover"
-    PAUSE_HOVER = "hover"
+    PAUSE_HOVER = "pause_hover"
     RESUME_HOVER = "resume_hover"
 
 
@@ -16,10 +16,11 @@ class ScreenState(Enum):
     HELP_WINDOW = "help_window"
     SCORES_WINDOW = "scores_window"
     MAZE_ON = "maze_on"
+    WIN = "win"
 
 
 class KeyState(Enum):
-    NOTHING = "noting"
+    NOTHING = "nothing"
     UP_KEY = "up_key"
     LEFT_KEY = "left_key"
     RIGHT_KEY = "right_key"
