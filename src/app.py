@@ -191,7 +191,7 @@ class GameEngine:
             for event in pygame.event.get():
                 self.close_window(event.type)
                 if self.screenstate == ScreenState.MENU_WINDOW:
-                        self.background_events(event.type)
+                    self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
                     self.key_state = KeyState.NOTHING
@@ -232,6 +232,7 @@ class GameEngine:
                                 self.hover_state = HoverState.NO_HOVER
 
             if self.screenstate == ScreenState.MAZE_WINDOW:
+                self.game.current_level = 1
                 self.game.build_maze()
                 self.screenstate = ScreenState.MAZE_ON
 
