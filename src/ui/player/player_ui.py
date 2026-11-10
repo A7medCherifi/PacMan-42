@@ -1,12 +1,12 @@
 from src.ui.maze.maze_ui import MazeUI
 from src.states import KeyState
 from src.core.maze.gum import Gum
+from src.core.ghosts.ghost_core import GhostCore
 import pygame
+import time
 
-
-
-class Player():
-    def __init__(self, maze:MazeUI, gum:Gum):
+class PayerImage():
+    def __init__(self):
             self.player_up_close = pygame.image.load("assets/player/pacman_eyes_up_closed.png")
             self.player_up_small = pygame.image.load("assets/player/pacman_eyes_up_small.png")
             self.player_up_half = pygame.image.load("assets/player/pacman_eyes_up_half.png")
@@ -27,18 +27,36 @@ class Player():
             self.player_right_half = pygame.image.load("assets/player/pacman_eyes_right_half.png")
             self.player_right_wide = pygame.image.load("assets/player/pacman_eyes_right_wide.png")
 
+            self.player_death1 = pygame.image.load("assets/player_death/death_1.png")
+            self.player_death2 = pygame.image.load("assets/player_death/death_2.png")
+            self.player_death3 = pygame.image.load("assets/player_death/death_3.png")
+            self.player_death4 = pygame.image.load("assets/player_death/death_4.png")
+            self.player_death5 = pygame.image.load("assets/player_death/death_5.png")
+
+class Player():
+    def __init__(self, maze:MazeUI, gum:Gum):
+
+            self.photos = PayerImage()
+            
             self.maze = maze
-            self.gum = Gum
+            self.gum = gum
+            self.ghost_core = GhostCore(45)
             self.pacman_x = (self.maze.w // 2)
             self.pacman_y = (self.maze.h // 2)
             self.pacman_px_x = self.pacman_x * self.maze.cell_size + self.maze.px_x
             self.pacman_px_y = self.pacman_y * self.maze.cell_size + self.maze.px_y
-            self.is_key_pressed = False
-            self.current_photo = self.player_up_close
+
+            self.current_photo = self.photos.player_up_close
             self.direction = None
-            self.next_direction = None
+            self.pacman_has_supergum = False
             self.target = 0
-            self.last_pressed =[]
+            self.score = 0
+            self.is_pacman_death = False
+    
+            self.pacgum_time  = 0
+            self.death_time = 0
+            self.time_seted = False
+    
 
 
 
@@ -48,21 +66,21 @@ class Player():
     def checking_target(self, position, x_or_y, photos):
         if self.target == 0:
             self.current_photo = photos[0]
-            self.target += 3
+            self.target += 4
         elif 0 < self.target <= 15:
             self.current_photo =  photos[1]
             if x_or_y == "y":
                 self.pacman_px_y += self.target * position
             else:
                  self.pacman_px_x += self.target * position
-            self.target += 3
+            self.target += 4
         elif 15 <= self.target < 30:
             self.current_photo = photos[2]
             if x_or_y == "y":
                 self.pacman_px_y += self.target * position
             else:
                 self.pacman_px_x += self.target * position
-            self.target += 3
+            self.target += 4
 
         elif 30 <= self.target < 50:
             self.current_photo = photos[3]
@@ -70,7 +88,7 @@ class Player():
                 self.pacman_px_y += self.target * position
             else:
                 self.pacman_px_x += self.target * position
-            self.target += 3
+            self.target += 4
 
         elif self.target >= 50:
             if x_or_y == "y":
@@ -85,22 +103,22 @@ class Player():
          
     def changing_position(self):
         if self.direction == KeyState.RIGHT_KEY:
-            self.checking_target(1, 'x', [self.player_right_close, self.player_right_small, self.player_right_half, self.player_right_wide])
+            self.checking_target(1, 'x', [self.photos.player_right_close, self.photos.player_right_small, self.photos.player_right_half, self.photos.player_right_wide])
             
         elif self.direction == KeyState.LEFT_KEY:
-            self.checking_target(-1, 'x', [self.player_left_close, self.player_left_small, self.player_left_half, self.player_left_wide])
+            self.checking_target(-1, 'x', [self.photos.player_left_close, self.photos.player_left_small, self.photos.player_left_half, self.photos.player_left_wide])
             
         elif self.direction == KeyState.UP_KEY:
-            self.checking_target(-1, 'y', [self.player_up_close, self.player_up_small, self.player_up_half, self.player_up_wide])
+            self.checking_target(-1, 'y', [self.photos.player_up_close, self.photos.player_up_small, self.photos.player_up_half, self.photos.player_up_wide])
         elif self.direction == KeyState.DOWN_KEY:
-             self.checking_target(1, 'y', [self.player_down_close, self.player_down_small, self.player_down_half, self.player_down_wide])
+             self.checking_target(1, 'y', [self.photos.player_down_close, self.photos.player_down_small, self.photos.player_down_half, self.photos.player_down_wide])
          
     def moving_up(self, current_cell):
 
             if current_cell.check_is_wall_open("top"):
                 self.changing_position()
             else:
-                self.current_photo = self.player_up_close
+                self.current_photo = self.photos.player_up_close
                 self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
                # self.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
         
@@ -108,7 +126,7 @@ class Player():
             if current_cell.check_is_wall_open("bottom"):
                 self.changing_position()
             else:
-                self.current_photo = self.player_down_close
+                self.current_photo = self.photos.player_down_close
                 self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
 
@@ -116,36 +134,100 @@ class Player():
         if current_cell.check_is_wall_open("left"):
             self.changing_position()
         else:
-            self.current_photo = self.player_left_close
+            self.current_photo = self.photos.player_left_close
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
     def moving_right(self, current_cell):
         if current_cell.check_is_wall_open("right"):
             self.changing_position()
         else:
-            self.current_photo = self.player_right_close
+            self.current_photo = self.photos.player_right_close
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
     def get_pacman_position(self):
         position = self.maze.grid[self.pacman_y][self.pacman_x]
         return position
 
-    def play_pac_man(self, key_state):
+    def check_if_pacman_died(self, ghosts):
+        for ghost in ghosts:
+            # print("h")
+            pacman_pixels = self.pacman_px_x , self.pacman_px_y
+            if not ghost.runaway:   
+                if not self.is_pacman_death:
+                    if self.ghost_core.check_if_died(ghost, pacman_pixels):
+                        self.death_time = time.time()
+                        self.is_pacman_death =  True
+                        return 1
+        #self.is_pacman_death = False
+
+    def death_animation(self):
+        if self.is_pacman_death:
+            if time.time() - self.death_time <= 0.4:
+                self.current_photo = self.photos.player_death1
+            elif 0.4 < time.time() - self.death_time <=0.8:
+                self.current_photo = self.photos.player_death2
+            elif 0.8 < time.time() - self.death_time <=1.2:
+                self.current_photo = self.photos.player_death3
+            elif 1.2 < time.time() - self.death_time <=1.6:
+                self.current_photo = self.photos.player_death4
+            elif  1.6 < time.time() - self.death_time <=2:
+                self.current_photo = self.photos.player_death5
+
+            #self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
+        if time.time() - self.death_time > 2:
+            self.is_pacman_death = False
+    def play_pac_man(self, key_state, ghosts):
         # self.run_maze()
+        self.check_if_pacman_died(ghosts)
+
+       # self.death_animation()
+        #self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
+        end_time = 0
+        for ghost in ghosts:
+            if self.pacman_has_supergum:
+                ghost.runaway = True
+                end_time = time.time()
+            if end_time - self.pacgum_time >= 10:
+                self.pacman_has_supergum = False
+                ghost.runaway = False
+                self.time_seted = False
+            if not ghost.runaway:
+                if self.is_pacman_death:
+                    self.death_animation() 
+                    ghost.freez = True
+                    if not self.is_pacman_death:
+                        for g in ghosts:
+                            g.freez = False
+                            self.ghost_core.respown_ghost(g)
+                        
+                        self.pacman_y = (self.maze.h // 2)
+                        self.pacman_x = self.maze.w // 2
+                        self.target = 0
+                        # for g in ghosts:
+                    # break
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
             current_cell.has_gum = False
-        self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
-        
-        if self.target == 0 :
-            self.direction =  key_state
-        if self.direction == KeyState.UP_KEY:
+            self.score += 10
+        if current_cell.has_superpacgum:
+            current_cell.has_superpacgum = False
+            self.pacman_has_supergum = True
+            
+            self.pacgum_time = time.time()
+            self.time_seted = True
+            self.score += 50
 
-            self.moving_up(current_cell)
-        elif self.direction == KeyState.DOWN_KEY:
-             self.moving_down(current_cell)
-        elif self.direction == KeyState.LEFT_KEY:
-             self.moving_left(current_cell)
-        elif self.direction == KeyState.RIGHT_KEY:
-             self.moving_right(current_cell)
+        self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
+        if not self.is_pacman_death:
+            if self.target == 0 :
+                self.direction =  key_state
+            if self.direction == KeyState.UP_KEY:
+
+                self.moving_up(current_cell)
+            elif self.direction == KeyState.DOWN_KEY:
+                self.moving_down(current_cell)
+            elif self.direction == KeyState.LEFT_KEY:
+                self.moving_left(current_cell)
+            elif self.direction == KeyState.RIGHT_KEY:
+                self.moving_right(current_cell)
         self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))

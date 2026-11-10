@@ -14,6 +14,7 @@ class Cell:
         self.coordinates = tuple()
         self.is_42 = False
         self.has_gum = True
+        self.has_superpacgum = False
         self.walls = {
             'top': True,      # True = M7lola
             'right': True,
