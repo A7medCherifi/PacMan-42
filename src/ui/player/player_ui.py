@@ -176,6 +176,7 @@ class Player():
             #self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
         if time.time() - self.death_time > 2:
             self.is_pacman_death = False
+    
     def play_pac_man(self, key_state, ghosts):
         # self.run_maze()
         self.check_if_pacman_died(ghosts)
@@ -196,6 +197,7 @@ class Player():
                     self.death_animation() 
                     ghost.freez = True
                     if not self.is_pacman_death:
+                        self.direction = None
                         for g in ghosts:
                             g.freez = False
                             self.ghost_core.respown_ghost(g)
