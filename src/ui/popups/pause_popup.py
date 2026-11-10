@@ -7,6 +7,7 @@ class PausePOP:
     def __init__(self, screen):
         self.screen = screen
         self.buttons = Buttons()
+        self.backgrounnd = pygame.image.load('assets/popups/popup_bg.jpg')
         self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
 
     def draw_pause_popup(self, key_state, hover_state):
@@ -16,11 +17,12 @@ class PausePOP:
         start_x = (1920 - 688) // 2
         start_y = (1080 - 560) // 2
 
-        self.screen.fill((0, 0, 0))
+        self.screen.blit(self.backgrounnd, (0, 0))
         self.screen.blit(self.popup_pause, (start_x, start_y))
         self.buttons.add_pause_popup_buttons(hover_state, self.screen)
 
-    def check_pause_popup_buttons(self, key_state, hover_state, running, event):
+    def check_pause_popup_buttons(self, key_state, hover_state, event):
+        running = True
         if key_state != KeyState.PAUSE:
             return (key_state, hover_state, running)
 
@@ -47,6 +49,9 @@ class PausePOP:
     @staticmethod
     def check_pause_button(key_state, hover_state, event):
         """Check if you clicked on the button to pause the game"""
+        if key_state == KeyState.PAUSE:
+            return (key_state, hover_state)
+
         x, y = pygame.mouse.get_pos()
         over = 56 <= x <= 112 and 56 <= y <= 112
         if event.type == pygame.MOUSEMOTION:
