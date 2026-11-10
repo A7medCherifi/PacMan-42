@@ -1,5 +1,7 @@
 import pygame
+import json
 from datetime import datetime
+from pathlib import Path
 
 from src.ui import Popups, MainMenu, Buttons
 from src.states import HoverState, ScreenState, KeyState
@@ -106,6 +108,36 @@ class GameEngine:
         if seconds % 2 == 0:
             return 0
         return 1
+    
+    def save_json(self, user_name):
+        path = Path('data/scores/scores.json')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        
+        data = {}
+        username = user_name
+
+        if path.exists():
+            try:
+                with open(path, 'r') as f:
+                    data = json.load(f)
+
+            except json.JSONDecodeError:
+                data = {}
+
+        data.update({username: 0})
+        with open(path, 'w') as f:
+            json.dump(data, f, indent=4)
+
+
+    def save_user_name(self, user_name):
+        print(f"User submited: {user_name}")
+        self.hover_state = HoverState.CONTINUE_HOVER
+        self.popups.draw_win_popup(self.hover_state, user_name)
+        self.key_state = KeyState.NOTHING
+        self.hover_state = HoverState.NO_HOVER
+        self.screenstate = ScreenState.MENU_WINDOW
+
+        self.save_json(user_name)
 
     def running_loop(self):
         """
@@ -115,16 +147,49 @@ class GameEngine:
         moved = False
         run = False
 
+        user_name = ''
         while self.running:
             for event in pygame.event.get():
                 self.close_window(event.type)
                 if self.screenstate == ScreenState.MENU_WINDOW:
+                    user_name = ''
                     self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
 
-                if self.screenstate == ScreenState.MAZE_ON:
+                if self.screenstate == ScreenState.WIN:
+                    # Check if win then show the popup buttons
+                    results = self.popups.check_win_popup_buttons(
+                        self.key_state,
+                        self.hover_state,
+                        event
+                    )
+                    self.key_state, self.hover_state = results # Unpack return results
+
+                    if self.key_state == KeyState.CONTINUE:
+                        if user_name:
+                            self.save_user_name(user_name)
+                            user_name = ''
+                        self.key_state = KeyState.NOTHING
+
+                    self.popups.draw_win_popup(self.hover_state, user_name)
+                    if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_RETURN:
+                            if user_name:
+                                self.save_user_name(user_name)
+                                user_name = ''
+
+                        elif event.key == pygame.K_BACKSPACE:
+                            user_name = user_name[:-1]
+
+                        elif len(user_name) > 17:
+                            continue
+
+                        else:
+                            user_name += event.unicode
+
+                elif self.screenstate == ScreenState.MAZE_ON:
                     # Check the pause button in the corner if user click or hover on it
                     results = self.popups.check_pause_button(
                         self.key_state,
@@ -137,10 +202,15 @@ class GameEngine:
                     results = self.popups.check_pause_popup_buttons(
                         self.key_state,
                         self.hover_state,
-                        self.running,
                         event
                     )
-                    self.key_state, self.hover_state, self.running = results  # Unpack return results
+                    self.key_state, self.hover_state, is_exit = results  # Unpack return results
+                    if not is_exit:
+                        self.screenstate = ScreenState.MENU_WINDOW
+                        self.key_state = KeyState.NOTHING
+                        self.hover_state = HoverState.NO_HOVER
+                        self.game.current_level = 1
+
                     if event.type == pygame.KEYDOWN:
                         
                         if self.key_state != KeyState.PAUSE:
@@ -171,7 +241,7 @@ class GameEngine:
                             if event.key == pygame.K_p:
                                 self.key_state = KeyState.NOTHING
                                 self.hover_state = HoverState.NO_HOVER
-
+                
             if self.screenstate == ScreenState.MAZE_WINDOW:
                 self.game.current_level = 1
                 self.game.build_maze()
@@ -190,12 +260,10 @@ class GameEngine:
                         self.screenstate = ScreenState.WIN
                         continue
 
-                self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
                 self.buttons.pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
-            
-            if self.screenstate == ScreenState.WIN:
-                self.popups.draw_win_popup()
+                self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
+
             pygame.display.flip()
-            clock.tick(30)
+            clock.tick(60)
 
         pygame.quit()

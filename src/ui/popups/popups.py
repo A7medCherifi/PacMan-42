@@ -7,4 +7,4 @@ class Popups(PausePOP, WinPOP, LosePOP):
     def __init__(self, screen):
         PausePOP.__init__(self, screen)
         WinPOP.__init__(self, screen)
-        LosePOP.__init__(self)
+        LosePOP.__init__(self, screen)
