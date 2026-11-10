@@ -225,6 +225,7 @@ class GameEngine:
                             elif event.key == pygame.K_r:
                                 for ghost in self.game.ghosts.ghosts:
                                     ghost.runaway = False if ghost.runaway else True
+                                    
 
                         else:
                             if event.key == pygame.K_p:

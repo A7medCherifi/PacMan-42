@@ -25,18 +25,19 @@ class GhostCore(Ghost):
             this function
         """
         for ghost in ghosts:
-            if ghost.died:
-                if self.ghost_died_time(ghost):
-                    self.respown_ghost(ghost)
-                continue
-
             if ghost.freez:
                 continue
+            if ghost.runaway:
+                if ghost.died:
+                    if self.ghost_died_time(ghost):
+                        self.respown_ghost(ghost)
+                    continue
+                elif self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
+                    ghost.died = True
+                    ghost.died_time = datetime.now()
+                    continue
 
-            elif self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
-                ghost.died = True
-                ghost.died_time = datetime.now()
-                continue
+
 
             if not ghost.target_frame :
                 if ghost.runaway:
@@ -73,16 +74,16 @@ class GhostCore(Ghost):
 
         ghost1.start_position = ghost1.current_position = self.grid[0][0]
         ghost1.id = 1
-        ghost1.speed = self.cell_space // 18
+        ghost1.speed = 2
         ghost2.start_position = ghost2.current_position = self.grid[0][-1]
         ghost2.id = 2
-        ghost2.speed = self.cell_space // 16
+        ghost2.speed = 2
         ghost3.start_position = ghost3.current_position = self.grid[-1][0]
         ghost3.id = 3
-        ghost3.speed = self.cell_space // 18
+        ghost3.speed = 2
         ghost4.start_position = ghost4.current_position = self.grid[-1][-1]
         ghost4.id = 4
-        ghost4.speed = self.cell_space // 14
+        ghost4.speed = 2
 
         return [ghost1, ghost2, ghost3, ghost4]
 
