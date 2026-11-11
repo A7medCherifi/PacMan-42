@@ -7,6 +7,7 @@ from src.ui import Popups, MainMenu, Buttons
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game
 from src.core import Parsing
+from src.ui.live_ui import GameStats
 
 
 class GameEngine:
@@ -25,6 +26,7 @@ class GameEngine:
         self.parsing = Parsing(config_file)
         self.game = Game(self.width, self.height, self.screen)
         self.popups = Popups(self.screen)
+        self.stats = GameStats(self.game.maze, self.screen)
         # self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
         
     def menu_mouse_hover_events(self, event_type):
@@ -36,7 +38,7 @@ class GameEngine:
                 x, y = pygame.mouse.get_pos()
                 if 403 <= y <= 460 and  820 <= x <= 1100:
                     self.hover_state = HoverState.START_HOVER
-                elif 497 <= y <= 554 and 820 <= x <= 1100:
+                elif 495 <= y <= 554 and 820 <= x <= 1100:
                     self.hover_state = HoverState.SCORES_HOVER
                 elif 586 <= y <= 635 and 820 <= x <= 1100:
                     self.hover_state = HoverState.HELP_HOVER
@@ -56,6 +58,7 @@ class GameEngine:
         """
         background_image = self.main_menu.background
         if event_type == pygame.MOUSEBUTTONDOWN:
+
             if self.hover_state == HoverState.START_HOVER:
                 self.screenstate = ScreenState.MAZE_WINDOW
 
@@ -157,6 +160,9 @@ class GameEngine:
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    x, y = pygame.mouse.get_pos()
+                    print(x, y)
 
                 if self.screenstate == ScreenState.WIN:
                     # Check if win then show the popup buttons
@@ -216,12 +222,16 @@ class GameEngine:
                         if self.key_state != KeyState.PAUSE:
                             if event.key == pygame.K_UP:
                                 self.key_state = KeyState.UP_KEY
+                                self.game.player.flag = False
                             elif event.key == pygame.K_DOWN:
                                 self.key_state =  KeyState.DOWN_KEY
+                                self.game.player.flag = False
                             elif event.key == pygame.K_LEFT:
                                 self.key_state = KeyState.LEFT_KEY
+                                self.game.player.flag = False
                             elif event.key == pygame.K_RIGHT:
                                 self.key_state = KeyState.RIGHT_KEY
+                                self.game.player.flag = False
 
                             elif event.key == pygame.K_g:
                                 self.key_state = KeyState.LEVEL_UP
@@ -246,6 +256,7 @@ class GameEngine:
             if self.screenstate == ScreenState.MAZE_WINDOW:
                 self.game.current_level = 1
                 self.game.build_maze()
+                # self.stats.get_start_score()
                 self.screenstate = ScreenState.MAZE_ON
 
             if self.screenstate == ScreenState.MAZE_ON:
@@ -260,6 +271,7 @@ class GameEngine:
                     if is_win:
                         self.screenstate = ScreenState.WIN
                         continue
+                
 
                 self.buttons.pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
                 self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
