@@ -10,11 +10,13 @@ class GhostCore(Ghost):
         self.cell_space = cell_space
         self.path_finder = PathFinder()
         self.grid = []
+        #self.score =
 
     def ghost_died_time(self, ghost):
         now = datetime.now()
         seconds = now.second
         died_time = ghost.died_time
+
         if (now - died_time).total_seconds() >= 1:
             return 1
         return 0
@@ -27,17 +29,21 @@ class GhostCore(Ghost):
         for ghost in ghosts:
             if ghost.freez:
                 continue
+
             if ghost.runaway:
                 if ghost.died:
+                    ghost.died = False
+
+                if ghost.died_animation:
                     if self.ghost_died_time(ghost):
                         self.respown_ghost(ghost)
                     continue
+
                 elif self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
                     ghost.died = True
+                    ghost.died_animation = True
                     ghost.died_time = datetime.now()
                     continue
-
-
 
             if not ghost.target_frame :
                 if ghost.runaway:
@@ -106,7 +112,7 @@ class GhostCore(Ghost):
 
     def respown_ghost(self, ghost: Ghost):
         """If ghost died, it goes back the start position"""
-        ghost.died = False
+        ghost.died_animation = False
         ghost.current_position = ghost.start_position
         ghost.next_frame = ghost.start_position.center_item(36)
         ghost.target_frame = tuple()

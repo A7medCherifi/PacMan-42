@@ -9,8 +9,8 @@ class WinPOP():
         self.buttons = Buttons()
         self.backgrounnd = pygame.image.load('assets/popups/popup_bg.jpg')
         self.popup_win = pygame.image.load('assets/popups/popup_win.png')
-        self.font = pygame.font.Font('assets/fonts/determination.ttf', 35)  # With Font design but not in MLX
-        # self.font = pygame.font.Font(None, 50)   # Hadi bach ghadi nkhdmo
+        # self.font = pygame.font.Font('assets/fonts/determination.ttf', 35)  # With Font design but not in MLX
+        self.font = pygame.font.Font(None, 50)   # Hadi bach ghadi nkhdmo
 
     def draw_win_popup(self, state, user_text):
         start_x = (1920 - 752) // 2
@@ -23,8 +23,8 @@ class WinPOP():
 
     def add_user_input(self, user_text):
         text = self.font.render(user_text, False, (216, 212, 211))
-        self.screen.blit(text, (760, 661))   # Coordinates for the Font
-        # self.screen.blit(text, (758, 668)) # Hadi bach ghadi nkhdmo
+        # self.screen.blit(text, (760, 661))   # Coordinates for the Font
+        self.screen.blit(text, (758, 668)) # Hadi bach ghadi nkhdmo
 
     def check_win_popup_buttons(self, key_state, hover_state, event):
         x, y = pygame.mouse.get_pos()

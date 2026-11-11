@@ -27,7 +27,7 @@ class GhostUI(GhostCore):
         for ghost in self.ghosts:
 
             direction = ghost.direction
-            if ghost.died:
+            if ghost.died_animation:
                 self.screen.blit(ghost.died1, ghost.next_frame)
 
             else:
