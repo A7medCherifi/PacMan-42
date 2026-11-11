@@ -15,6 +15,8 @@ class Buttons:
             self.pause_hover = pygame.image.load('assets/menu/pause_hover.png')
             self.resume = pygame.image.load('assets/menu/resume.png')
             self.resume_hover = pygame.image.load('assets/menu/resume_hover.png')
+            self.continu = pygame.image.load('assets/menu/continue.png')
+            self.continue_hover = pygame.image.load('assets/menu/continue_hover.png')
 
         def __start_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
@@ -69,3 +71,11 @@ class Buttons:
                 screen.blit(self.exit_hover, (start_x, start_y_exit))
             else:
                 screen.blit(self.exit, (start_x, start_y_exit))
+
+        def add_win_buttons(self, state, screen):
+            start_x = 784
+            start_y = 772
+            if state == HoverState.CONTINUE_HOVER:
+                screen.blit(self.continue_hover, (start_x, start_y))
+            else:
+                screen.blit(self.continu, (start_x, start_y))
