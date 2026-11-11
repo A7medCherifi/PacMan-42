@@ -1,5 +1,6 @@
 import pygame
 from datetime import datetime
+from pathlib import Path
 
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
@@ -55,18 +56,17 @@ class GameEngine:
         """
         switching state/window according to mouse clicks
         """
-        background_image = self.main_menu.background
         if event_type == pygame.MOUSEBUTTONDOWN:
             if self.hover_state == HoverState.START_HOVER:
                 self.screenstate = ScreenState.MAZE_WINDOW
 
             elif self.hover_state == HoverState.SCORES_HOVER:
-                self.screenstate =  ScreenState.SCORES_WINDOW
-                self.screen.blit(background_image, (0, 0))
+                self.screenstate = ScreenState.SCORES_WINDOW
+                self.screen.blit(self.main_menu.scores_bg, (0, 0))
 
             elif self.hover_state == HoverState.HELP_HOVER:
                 self.screenstate = ScreenState.HELP_WINDOW
-                self.screen.blit(background_image, (0 ,0))
+                self.screen.blit(self.main_menu.background, (0 ,0))
 
     def close_window(self, event_type):
         """
@@ -97,11 +97,17 @@ class GameEngine:
                     self.screenstate = ScreenState.MENU_WINDOW
                     self.maze_state = False
 
-    def maze_events(self, event_type):
-        """
-        maze_event
-        """
-        pass
+    def add_scores_users(self):
+        path = Path('data/scores/scores.json')
+        if not path.exists():
+            return
+        
+        try:
+            with open(path, 'r') as f:
+                data = json.load(f)
+
+        except json.JSONDecodeError:
+            return
 
     def get_ghost_image_id(self):
         now = datetime.now()
@@ -192,6 +198,9 @@ class GameEngine:
                 self.close_window(event.type)
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     self.background_events(event.type)
+
+                if self.screenstate == ScreenState.SCORES_WINDOW:
+                    self.add_scores_users()
 
                 if event.type == pygame.KEYDOWN:
                     self.key_state = KeyState.NOTHING
