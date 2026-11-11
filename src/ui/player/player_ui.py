@@ -229,7 +229,7 @@ class Player():
                 # # else:
                 #     self.flag = True
                         # for g in ghosts:
-        print(self.score)     
+        #print(self.score)     
         # print(self.direction)
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
