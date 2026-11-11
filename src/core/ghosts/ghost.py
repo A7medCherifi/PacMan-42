@@ -34,6 +34,7 @@ class Ghost:
         self.died0 = image.died0
         self.died1 = image.died1
         self.died = False
+        self.died_animation = False
         self.died_time = None
         self.freez = False
         self.runaway = False
