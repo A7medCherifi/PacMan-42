@@ -129,15 +129,24 @@ class GameEngine:
             for event in pygame.event.get():
                 # print(pygame.mouse.get_pos())
                 self.close_window(event.type)
+                if self.screenstate == ScreenState.SCORES_WINDOW:
+                    results = self.dashboard.check_win_popup_buttons(
+                        self.key_state,
+                        self.hover_state,
+                        event
+                    )
+                    self.key_state, self.hover_state = results
+                    self.buttons.add_back_button(self.hover_state, self.screen)
+                    if self.key_state == KeyState.BACK:
+                        self.screenstate = ScreenState.MENU_WINDOW
+                        self.key_state = KeyState.NOTHING
+
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     user_name = ''
                     self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    x, y = pygame.mouse.get_pos()
-                    print(x, y)
 
                 if self.screenstate == ScreenState.WIN:
                     # Check if win then show the popup buttons

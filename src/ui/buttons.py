@@ -17,6 +17,8 @@ class Buttons:
             self.resume_hover = pygame.image.load('assets/menu/resume_hover.png')
             self.continu = pygame.image.load('assets/menu/continue.png')
             self.continue_hover = pygame.image.load('assets/menu/continue_hover.png')
+            self.back = pygame.image.load('assets/menu/back.png')
+            self.back_hover = pygame.image.load('assets/menu/back_hover.png')
 
         def __start_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
@@ -79,3 +81,11 @@ class Buttons:
                 screen.blit(self.continue_hover, (start_x, start_y))
             else:
                 screen.blit(self.continu, (start_x, start_y))
+
+        def add_back_button(self, state, screen):
+            start_x = 816
+            start_y = 897
+            if state == HoverState.BACK_HOVER:
+                screen.blit(self.back_hover, (start_x, start_y))
+            else:
+                screen.blit(self.back, (start_x, start_y))
