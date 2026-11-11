@@ -3,6 +3,7 @@ from src.ui.maze.maze_ui import MazeUI
 from src.ui.ghosts.ghost_ui import GhostUI
 from src.core.maze.gum import Gum
 from src.states import KeyState
+from src.ui.live_ui import GameStats
 
 
 class Game:
@@ -13,6 +14,7 @@ class Game:
         self.grid = []
         self.gum = Gum(screen, self.maze)
         self.player = Player(self.maze, self.gum)
+        self.game_stats = GameStats(self.maze, screen)
         self.max_level = 10
         self.current_level = 1
 
@@ -20,6 +22,7 @@ class Game:
         if self.current_level == 1:
             self.maze.maze_resize(15, 15)
             self.player = Player(self.maze, self.gum)
+            self.gum = Gum(self.screen, self.maze)
             count_gums = 100
 
         elif self.current_level == 2:
@@ -42,13 +45,13 @@ class Game:
             elif self.current_level == 6:
                 count_gums = 190
             elif self.current_level == 7:
-                count_gums = 230
+                count_gums = 225
             elif self.current_level == 8:
-                count_gums = 260
+                count_gums = 250
             elif self.current_level == 9:
-                count_gums = 290
+                count_gums = 280
             elif self.current_level == 10:
-                count_gums = 320
+                count_gums = 300
 
         self.maze.run_maze(with_grid=True)
         self.grid = self.maze.grid
@@ -57,12 +60,12 @@ class Game:
 
     def pac_man(self, key_state, image_id):
         self.maze.run_maze()
+        #self.game_stats.get_start_score()
         self.gum.putting_gums(self.grid)
         if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
             if self.current_level < self.max_level:
                 self.current_level += 1
                 self.build_maze()
-
             else:
                 print("YOU WIN !")
                 self.current_level = 1
