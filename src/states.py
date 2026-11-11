@@ -9,6 +9,7 @@ class HoverState(Enum):
     PAUSE_HOVER = "pause_hover"
     RESUME_HOVER = "resume_hover"
     CONTINUE_HOVER = "continue"
+    BACK_HOVER = "back"
 
 
 class ScreenState(Enum):
@@ -29,4 +30,5 @@ class KeyState(Enum):
     LEVEL_UP = "level_up"
     PAUSE = "pause"
     CONTINUE = "continue"
+    BACK = "back"
 

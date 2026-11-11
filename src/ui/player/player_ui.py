@@ -223,14 +223,14 @@ class Player():
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
             current_cell.has_gum = False
-            self.score += 10
+            self.score += 100
         if current_cell.has_superpacgum:
             current_cell.has_superpacgum = False
             self.pacman_has_supergum = True
             
             self.pacgum_time = time.time()
             self.time_seted = True
-            self.score += 50
+            self.score += 300
 
         self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
         if not self.flag:
