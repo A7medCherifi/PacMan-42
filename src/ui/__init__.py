@@ -4,6 +4,7 @@ from src.ui.player.player_ui import Player
 from src.ui.popups.popups import Popups
 from src.ui.menu import MainMenu
 from src.ui.buttons import Buttons
+from src.ui.dashboard import Dashboard
 
 
 __all__ = [
@@ -12,5 +13,6 @@ __all__ = [
     'Player', 
     'Popups',
     'MainMenu',
-    'Buttons'
+    'Buttons',
+    'Dashboard'
 ]

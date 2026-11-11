@@ -3,7 +3,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from src.ui import Popups, MainMenu, Buttons
+from src.ui import Popups, MainMenu, Buttons, Dashboard
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game
 from src.core import Parsing
@@ -25,8 +25,8 @@ class GameEngine:
         self.parsing = Parsing(config_file)
         self.game = Game(self.width, self.height, self.screen)
         self.popups = Popups(self.screen)
-        # self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
-        
+        self.dashboard = Dashboard(self.screen)
+
     def menu_mouse_hover_events(self, event_type):
         """
         check if the mouse on the buttoms to hover so i blit the photo
@@ -95,44 +95,12 @@ class GameEngine:
                     self.screenstate = ScreenState.MENU_WINDOW
                     self.maze_state = False
 
-    def add_scores_users(self):
-        path = Path('data/scores/scores.json')
-        if not path.exists():
-            return
-        
-        try:
-            with open(path, 'r') as f:
-                data = json.load(f)
-
-        except json.JSONDecodeError:
-            return
-
     def get_ghost_image_id(self):
         now = datetime.now()
         seconds = now.second
         if seconds % 2 == 0:
             return 0
         return 1
-    
-    def save_json(self, user_name):
-        path = Path('data/scores/scores.json')
-        path.parent.mkdir(parents=True, exist_ok=True)
-        
-        data = {}
-        username = user_name
-
-        if path.exists():
-            try:
-                with open(path, 'r') as f:
-                    data = json.load(f)
-
-            except json.JSONDecodeError:
-                data = {}
-
-        data.update({username: 0})
-        with open(path, 'w') as f:
-            json.dump(data, f, indent=4)
-
 
     def save_user_name(self, user_name):
         print(f"User submited: {user_name}")
@@ -141,8 +109,8 @@ class GameEngine:
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
-
-        self.save_json(user_name)
+        self.dashboard.save_json(user_name)
+        self.dashboard.add_scores_users()
 
     def running_loop(self):
         """
@@ -155,13 +123,11 @@ class GameEngine:
         user_name = ''
         while self.running:
             for event in pygame.event.get():
+                # print(pygame.mouse.get_pos())
                 self.close_window(event.type)
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     user_name = ''
                     self.background_events(event.type)
-
-                if self.screenstate == ScreenState.SCORES_WINDOW:
-                    self.add_scores_users()
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
@@ -244,13 +210,15 @@ class GameEngine:
                             elif event.key == pygame.K_r:
                                 for ghost in self.game.ghosts.ghosts:
                                     ghost.runaway = False if ghost.runaway else True
-                                    
 
                         else:
                             if event.key == pygame.K_p:
                                 self.key_state = KeyState.NOTHING
                                 self.hover_state = HoverState.NO_HOVER
-                
+
+            if self.screenstate == ScreenState.SCORES_WINDOW:
+                self.dashboard.display_users_dashboard()
+
             if self.screenstate == ScreenState.MAZE_WINDOW:
                 self.game.current_level = 1
                 self.game.build_maze()
