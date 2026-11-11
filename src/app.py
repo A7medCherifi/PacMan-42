@@ -176,11 +176,13 @@ class GameEngine:
                         elif event.key == pygame.K_BACKSPACE:
                             user_name = user_name[:-1]
 
-                        elif len(user_name) > 17:
+                        elif len(user_name) > 10:
                             continue
 
                         else:
-                            user_name += event.unicode
+                            char = event.unicode
+                            if char in "qwertyuiopasdfghjklzxcv bnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890":
+                                user_name += char
 
                 elif self.screenstate == ScreenState.MAZE_ON:
                     # Check the pause button in the corner if user click or hover on it
