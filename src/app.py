@@ -108,12 +108,13 @@ class GameEngine:
 
     def save_user_name(self, user_name):
         print(f"User submited: {user_name}")
+        score = self.game.score
         self.hover_state = HoverState.CONTINUE_HOVER
-        self.popups.draw_win_popup(self.hover_state, user_name)
+        self.popups.draw_win_popup(self.hover_state, user_name, score)
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
-        self.dashboard.save_json(user_name)
+        self.dashboard.save_json(user_name, score)
         self.dashboard.add_scores_users()
 
     def running_loop(self):
@@ -125,6 +126,7 @@ class GameEngine:
         run = False
 
         user_name = ''
+        score = 0
         while self.running:
             for event in pygame.event.get():
                 # print(pygame.mouse.get_pos())
@@ -143,6 +145,7 @@ class GameEngine:
 
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     user_name = ''
+                    score = 0
                     self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
@@ -163,7 +166,7 @@ class GameEngine:
                             user_name = ''
                         self.key_state = KeyState.NOTHING
 
-                    self.popups.draw_win_popup(self.hover_state, user_name)
+                    self.popups.draw_win_popup(self.hover_state, user_name, score)
                     if event.type == pygame.KEYDOWN:
                         if event.key == pygame.K_RETURN:
                             if user_name:
@@ -255,6 +258,7 @@ class GameEngine:
                     if self.key_state == KeyState.LEVEL_UP:
                         self.key_state = KeyState.NOTHING
                     if is_win:
+                        score = self.game.score
                         self.screenstate = ScreenState.WIN
                         continue
                 

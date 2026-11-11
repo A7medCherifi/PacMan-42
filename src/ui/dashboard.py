@@ -73,7 +73,7 @@ class Dashboard():
 
             start_y += user_y
 
-    def save_json(self, user_name):
+    def save_json(self, user_name, score):
         path = Path('data/scores/scores.json')
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -87,7 +87,7 @@ class Dashboard():
             except json.JSONDecodeError:
                 data = {}
 
-        user = {user_name: 0}
+        user = {user_name: score}
         valid_user = validate_json(user)
 
         data.update(valid_user)
