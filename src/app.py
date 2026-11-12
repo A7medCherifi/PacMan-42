@@ -26,7 +26,7 @@ class GameEngine:
         self.parsing = Parsing(config_file)
         self.game = Game(self.width, self.height, self.screen)
         self.popups = Popups(self.screen)
-        self.stats = GameStats(self.game.maze, self.screen)
+        # self.stats = GameStats(self.game.maze, self.screen)
         self.dashboard = Dashboard(self.screen)
         # self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
         
