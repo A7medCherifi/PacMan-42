@@ -175,7 +175,7 @@ class GameEngine:
                         elif event.key == pygame.K_BACKSPACE:
                             user_name = user_name[:-1]
 
-                        elif len(user_name) > 10:
+                        elif len(user_name) >= 10:
                             continue
 
                         else:

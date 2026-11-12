@@ -2,15 +2,15 @@ import pygame
 import json
 
 from pathlib import Path
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src.ui.buttons import Buttons
 from src.states import KeyState, HoverState
 
 
 class ValidateJSON(BaseModel):
-    username: str
-    score: int
+    username: str = Field(max_length=10)
+    score: int = Field(ge=0)
 
 
 def validate_json(data):
