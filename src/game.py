@@ -77,7 +77,7 @@ class Game:
                 return 1
 
         self.player.play_pac_man(key_state, self.ghosts.ghosts)
-        self.game_stats.blitting_score_live()
+        self.game_stats.blitting_score_live(self.player.lives)
         pacman_position = self.player.get_pacman_position()
         pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
 

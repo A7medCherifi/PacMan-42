@@ -18,7 +18,7 @@ class GameStats:
         self.live_px_x = 0
         self.live_px_y = 0
         self.maze = maze
-        self.lives = lives
+    
 
     def get_start_score(self):
         # print(type(self.maze))
@@ -43,14 +43,24 @@ class GameStats:
             self.screen.blit(self.heart1, (self.live_px_x + 55 , self.live_px_y ))
             self.screen.blit(self.heart1, (self.live_px_x + 105 , self.live_px_y ))
         elif lives == 2:
-            print('jj')
+    
             self.screen.blit(self.heart_death, (self.live_px_x + 5 , self.live_px_y ))
             self.screen.blit(self.heart1, (self.live_px_x + 55 , self.live_px_y ))
             self.screen.blit(self.heart1, (self.live_px_x + 105 , self.live_px_y ))
+        elif lives == 1:
+            self.screen.blit(self.heart_death, (self.live_px_x + 5 , self.live_px_y ))
+            self.screen.blit(self.heart_death, (self.live_px_x + 55 , self.live_px_y ))
+            self.screen.blit(self.heart1, (self.live_px_x + 105 , self.live_px_y ))
+        else:
+            self.screen.blit(self.heart_death, (self.live_px_x + 5 , self.live_px_y ))
+            self.screen.blit(self.heart_death, (self.live_px_x + 55 , self.live_px_y ))
+            self.screen.blit(self.heart_death, (self.live_px_x + 105 , self.live_px_y ))
+            
+            
             
     
     
     def blitting_score_live(self, lives):
         self.get_start_score()
         self.get_live_score()
-        self.blitting_hearts()
+        self.blitting_hearts(lives)
