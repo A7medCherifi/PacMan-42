@@ -1,9 +1,15 @@
-from src.app import GameEngine
 import pygame
+import sys
+
+from src.app import GameEngine
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("\nYou should add config file as parameter!")
+        exit(1)
+
     pygame.init()
     screen = pygame.display.set_mode((1920, 1080))
-    game = GameEngine(screen, "config.json")
+    game = GameEngine(screen, sys.argv[1])
     game.running_loop()

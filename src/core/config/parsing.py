@@ -21,18 +21,11 @@ def check_int_validation(key, value, max, min, default):
 class ValidConfig(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    lives: int = 3
     points_per_pacgum: int = 10
     points_per_super_pacgum: int = 50
     points_per_ghost: int = 100
     seed: int = 42
     level_max_time: int = 90
-
-    @field_validator('lives', mode='before')
-    @classmethod
-    def validate_lives(cls, lives):
-        """Validate the Lives attribute and return valid or default value"""
-        return check_int_validation('lives', lives, 7, 1, 3)
 
     @field_validator('points_per_pacgum', mode='before')
     @classmethod

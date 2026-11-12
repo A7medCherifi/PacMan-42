@@ -4,32 +4,35 @@ from src.ui.ghosts.ghost_ui import GhostUI
 from src.core.maze.gum import Gum
 from src.states import KeyState
 from src.ui.live_ui import GameStats
+from src.core import Parsing
 
 
 class Game:
-    def __init__(self, width, height, screen):
+    def __init__(self, width, height, screen, config):
         self.screen = screen
         self.maze = MazeUI(width, height, screen)
         self.ghosts = GhostUI(self.maze.cell_space)
         self.grid = []
         self.gum = Gum(screen, self.maze)
         self.player = Player(self.maze, self.gum)
+        self.parsing = Parsing(config).parse_config()
         self.game_stats = GameStats(self.maze, screen)
         self.max_level = 10
         self.current_level = 1
+        self.score = 0
 
     def build_maze(self):
         if self.current_level == 1:
-            self.maze.maze_resize(15, 15)
+            self.maze.maze_resize(15, 15, seed=self.parsing.seed)
             self.player = Player(self.maze, self.gum)
             self.gum = Gum(self.screen, self.maze)
-            count_gums = 100
+            count_gums = 70
 
         elif self.current_level == 2:
             self.maze.maze_resize(17, 17)
             self.player = Player(self.maze, self.gum)
             self.gum = Gum(self.screen, self.maze)
-            count_gums = 70
+            count_gums = 80
 
         elif self.current_level >= 3:
             self.maze.maze_resize(17, 19)
@@ -37,9 +40,9 @@ class Game:
             self.gum = Gum(self.screen, self.maze)
 
             if self.current_level == 3:
-                count_gums = 80
+                count_gums = 100
             elif self.current_level == 4:
-                count_gums = 110
+                count_gums = 140
             elif self.current_level == 5:
                 count_gums = 160
             elif self.current_level == 6:
@@ -53,6 +56,7 @@ class Game:
             elif self.current_level == 10:
                 count_gums = 300
 
+
         self.maze.run_maze(with_grid=True)
         self.grid = self.maze.grid
         self.ghosts.add_ghosts(self.screen, self.maze.grid)
@@ -63,6 +67,7 @@ class Game:
         #self.game_stats.get_start_score()
         self.gum.putting_gums(self.grid)
         if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
+            self.score += self.player.score
             if self.current_level < self.max_level:
                 self.current_level += 1
                 self.build_maze()

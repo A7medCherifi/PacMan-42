@@ -23,8 +23,7 @@ class GameEngine:
         self.key_state = KeyState.NOTHING
         self.main_menu = MainMenu()
         self.buttons = Buttons()
-        self.parsing = Parsing(config_file)
-        self.game = Game(self.width, self.height, self.screen)
+        self.game = Game(self.width, self.height, self.screen, config_file)
         self.popups = Popups(self.screen)
         # self.stats = GameStats(self.game.maze, self.screen)
         self.dashboard = Dashboard(self.screen)
@@ -108,12 +107,13 @@ class GameEngine:
 
     def save_user_name(self, user_name):
         print(f"User submited: {user_name}")
+        score = self.game.score
         self.hover_state = HoverState.CONTINUE_HOVER
-        self.popups.draw_win_popup(self.hover_state, user_name)
+        self.popups.draw_win_popup(self.hover_state, user_name, score)
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
-        self.dashboard.save_json(user_name)
+        self.dashboard.save_json(user_name, score)
         self.dashboard.add_scores_users()
 
     def running_loop(self):
@@ -125,19 +125,30 @@ class GameEngine:
         run = False
 
         user_name = ''
+        score = 0
         while self.running:
             for event in pygame.event.get():
                 # print(pygame.mouse.get_pos())
                 self.close_window(event.type)
+                if self.screenstate == ScreenState.SCORES_WINDOW:
+                    results = self.dashboard.check_win_popup_buttons(
+                        self.key_state,
+                        self.hover_state,
+                        event
+                    )
+                    self.key_state, self.hover_state = results
+                    self.buttons.add_back_button(self.hover_state, self.screen)
+                    if self.key_state == KeyState.BACK:
+                        self.screenstate = ScreenState.MENU_WINDOW
+                        self.key_state = KeyState.NOTHING
+
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     user_name = ''
+                    score = 0
                     self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    x, y = pygame.mouse.get_pos()
-                    print(x, y)
 
                 if self.screenstate == ScreenState.WIN:
                     # Check if win then show the popup buttons
@@ -154,7 +165,7 @@ class GameEngine:
                             user_name = ''
                         self.key_state = KeyState.NOTHING
 
-                    self.popups.draw_win_popup(self.hover_state, user_name)
+                    self.popups.draw_win_popup(self.hover_state, user_name, score)
                     if event.type == pygame.KEYDOWN:
                         if event.key == pygame.K_RETURN:
                             if user_name:
@@ -164,11 +175,13 @@ class GameEngine:
                         elif event.key == pygame.K_BACKSPACE:
                             user_name = user_name[:-1]
 
-                        elif len(user_name) > 17:
+                        elif len(user_name) >= 10:
                             continue
 
                         else:
-                            user_name += event.unicode
+                            char = event.unicode
+                            if char in "qwertyuiopasdfghjklzxcv bnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890":
+                                user_name += char
 
                 elif self.screenstate == ScreenState.MAZE_ON:
                     # Check the pause button in the corner if user click or hover on it
@@ -246,6 +259,7 @@ class GameEngine:
                     if self.key_state == KeyState.LEVEL_UP:
                         self.key_state = KeyState.NOTHING
                     if is_win:
+                        score = self.game.score
                         self.screenstate = ScreenState.WIN
                         continue
                 
