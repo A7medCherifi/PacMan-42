@@ -23,8 +23,7 @@ class GameEngine:
         self.key_state = KeyState.NOTHING
         self.main_menu = MainMenu()
         self.buttons = Buttons()
-        self.parsing = Parsing(config_file)
-        self.game = Game(self.width, self.height, self.screen)
+        self.game = Game(self.width, self.height, self.screen, config_file)
         self.popups = Popups(self.screen)
         self.stats = GameStats(self.game.maze, self.screen)
         self.dashboard = Dashboard(self.screen)
@@ -114,7 +113,7 @@ class GameEngine:
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
-        self.dashboard.save_json(user_name)
+        self.dashboard.save_json(user_name, score)
         self.dashboard.add_scores_users()
 
     def running_loop(self):
@@ -150,9 +149,6 @@ class GameEngine:
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    x, y = pygame.mouse.get_pos()
-                    print(x, y)
 
                 if self.screenstate == ScreenState.WIN:
                     # Check if win then show the popup buttons

@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 from pydantic import BaseModel
 
+from src.ui.buttons import Buttons
+from src.states import KeyState, HoverState
+
 
 class ValidateJSON(BaseModel):
     username: str
@@ -32,6 +35,7 @@ def validate_json(data):
 class Dashboard():
     def __init__(self, screen):
         self.screen = screen
+        self.buttons = Buttons()
         self.font = pygame.font.Font(None, 50)
         self.data = {}
 
@@ -70,7 +74,7 @@ class Dashboard():
 
             start_y += user_y
 
-    def save_json(self, user_name):
+    def save_json(self, user_name, score):
         path = Path('data/scores/scores.json')
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -84,9 +88,30 @@ class Dashboard():
             except json.JSONDecodeError:
                 data = {}
 
-        user = {user_name: 0}
+        user = {user_name: score}
         valid_user = validate_json(user)
-
         data.update(valid_user)
+
         with open(path, 'w') as f:
             json.dump(data, f, indent=4)
+
+    def check_win_popup_buttons(self, key_state, hover_state, event):
+        x, y = pygame.mouse.get_pos()
+        back_b = self.check_back_button(x, y)
+        if event.type == pygame.MOUSEMOTION:
+            if back_b:
+                hover_state = HoverState.BACK_HOVER
+            else:
+                hover_state = HoverState.NO_HOVER
+        elif event.type == pygame.MOUSEBUTTONDOWN and back_b:
+            key_state = KeyState.BACK
+        return (key_state, hover_state)
+    
+    @staticmethod
+    def check_back_button(x, y):
+        x_size = 288
+        y_size = 72
+        back_x_end = 821 + x_size
+        back_y_end = 907 + y_size
+        back = 821 <= x <= back_x_end and 907 <= y <= back_y_end
+        return back
