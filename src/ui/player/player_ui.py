@@ -4,6 +4,7 @@ from src.core.maze.gum import Gum
 from src.core.ghosts.ghost_core import GhostCore
 import pygame
 import time
+import json
 
 class PayerImage():
     def __init__(self):
@@ -57,12 +58,16 @@ class Player():
             self.pacgum_time  = 0
             self.death_time = 0
             self.time_seted = False
+            with open("config.json", 'r') as f:
+                self.game_data = json.load(f)
     
 
 
 
 
-
+    # def __opening_json(self):
+    #     with open("config.josn", 'r') as f:
+    #         return json.load(f)
 
     def checking_target(self, position, x_or_y, photos):
         if self.target == 0:
@@ -181,13 +186,19 @@ class Player():
     
     def play_pac_man(self, key_state, ghosts):
         # self.run_maze()
+        # game_data = self.__opening_json()
         self.check_if_pacman_died(ghosts)
         self.key = key_state
         # flag = False
        # self.death_animation()
         #self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
         end_time = 0
+       
         for ghost in ghosts:
+            if ghost.died == True :
+                self.score += self.game_data.get("points_per_ghost", 10)
+               
+    
             if self.pacman_has_supergum:
                 ghost.runaway = True
                 end_time = time.time()
@@ -218,19 +229,20 @@ class Player():
                 # # else:
                 #     self.flag = True
                         # for g in ghosts:
-                
+        #print(self.score)     
         # print(self.direction)
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
             current_cell.has_gum = False
-            self.score += 100
+            self.score += self.game_data.get("points_per_pacgum", 10)
+
         if current_cell.has_superpacgum:
             current_cell.has_superpacgum = False
             self.pacman_has_supergum = True
-            
+            self.score += self.game_data.get("points_per_super_pacgum", 50)
             self.pacgum_time = time.time()
             self.time_seted = True
-            self.score += 300
+            # self.score += game_data.get("points_per_super_pacgum", 50)
 
         self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
         if not self.flag:

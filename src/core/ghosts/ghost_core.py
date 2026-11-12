@@ -10,11 +10,13 @@ class GhostCore(Ghost):
         self.cell_space = cell_space
         self.path_finder = PathFinder()
         self.grid = []
+        #self.score =
 
     def ghost_died_time(self, ghost):
         now = datetime.now()
         seconds = now.second
         died_time = ghost.died_time
+
         if (now - died_time).total_seconds() >= 1:
             return 1
         return 0

@@ -11,6 +11,8 @@ class WinPOP():
         self.popup_win = pygame.image.load('assets/popups/popup_win.png')
         # self.font = pygame.font.Font('assets/fonts/determination.ttf', 35)  # With Font design but not in MLX
         self.font = pygame.font.Font(None, 50)   # Hadi bach ghadi nkhdmo
+        # self.font = pygame.font.Font('assets/fonts/determination.ttf', 35)  # With Font design but not in MLX
+        self.font = pygame.font.Font(None, 50)   # Hadi bach ghadi nkhdmo
 
     def draw_win_popup(self, state, user_text, score):
         start_x = (1920 - 752) // 2
