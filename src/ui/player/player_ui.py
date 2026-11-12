@@ -58,6 +58,7 @@ class Player():
             self.pacgum_time  = 0
             self.death_time = 0
             self.time_seted = False
+            self.dies = 0
             with open("config.json", 'r') as f:
                 self.game_data = json.load(f)
     
@@ -163,6 +164,7 @@ class Player():
                     if self.ghost_core.check_if_died(ghost, pacman_pixels):
                         self.death_time = time.time()
                         self.is_pacman_death =  True
+                        self.dies += 1
                         return 1
         #self.is_pacman_death = False
 

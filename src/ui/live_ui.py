@@ -13,13 +13,31 @@ class GameStats:
         self.panel_lives = pygame.image.load("assets/maze/panel_lives.png")
         self.panel_lives_width_height = (190, 118)
         self.panel_scores_width_height = (190, 190)
-    
+        self.score_px_x = 0
+        self.score_px_y = 0
+        self.live_px_x = 0
+        self.live_px_y = 0
         self.maze = maze
     
     def get_start_score(self):
         # print(type(self.maze))
-        px_x,    px_y = self.maze.px_x - self.panel_scores_width_height[1], self.maze.px_y
-        start_px_x =  px_x // 2
-        self.screen.blit(self.panel_score, (start_px_x, px_y))
-        
-        
+        self.score_px_x, self.score_px_y = (self.maze.px_x - self.panel_scores_width_height[1]) // 2 , self.maze.px_y
+     
+        self.screen.blit(self.panel_score, (self.score_px_x, self.score_px_y))
+    
+    def get_live_score(self):
+        end_maze_x = self.maze.px_x + (self.maze.w * 50)
+
+        end_maze_y = self.maze.px_y 
+      
+        self.live_px_x, self.live_px_y = end_maze_x + self.panel_lives_width_height[0]//2, end_maze_y
+
+        self.screen.blit(self.panel_lives, (self.live_px_x, px_y))
+    
+    
+    def blitting_all(self)
+    
+    
+    def blitting_score_live(self):
+        self.get_start_score()
+        self.get_live_score()
