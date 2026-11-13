@@ -105,11 +105,10 @@ class GameEngine:
             return 0
         return 1
 
-    def save_user_name(self, user_name):
+    def save_user_name(self, user_name, score, is_win):
         print(f"User submited: {user_name}")
-        score = self.game.score
         self.hover_state = HoverState.CONTINUE_HOVER
-        self.popups.draw_win_popup(self.hover_state, user_name, score)
+        self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
@@ -126,6 +125,7 @@ class GameEngine:
 
         user_name = ''
         score = 0
+        is_win = 0
         while self.running:
             for event in pygame.event.get():
                 # print(pygame.mouse.get_pos())
@@ -145,14 +145,15 @@ class GameEngine:
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     user_name = ''
                     score = 0
+                    is_win = 0
                     self.background_events(event.type)
 
                 if event.type == pygame.KEYDOWN:
                     self.return_to_main_menu(event.type, event.key)
 
-                if self.screenstate == ScreenState.WIN:
+                if self.screenstate == ScreenState.WIN_AND_LOSE:
                     # Check if win then show the popup buttons
-                    results = self.popups.check_win_popup_buttons(
+                    results = self.popups.check_last_popup_buttons(
                         self.key_state,
                         self.hover_state,
                         event
@@ -161,15 +162,15 @@ class GameEngine:
 
                     if self.key_state == KeyState.CONTINUE:
                         if user_name:
-                            self.save_user_name(user_name)
+                            self.save_user_name(user_name, score, is_win)
                             user_name = ''
                         self.key_state = KeyState.NOTHING
 
-                    self.popups.draw_win_popup(self.hover_state, user_name, score)
+                    self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
                     if event.type == pygame.KEYDOWN:
                         if event.key == pygame.K_RETURN:
                             if user_name:
-                                self.save_user_name(user_name)
+                                self.save_user_name(user_name, score, is_win)
                                 user_name = ''
 
                         elif event.key == pygame.K_BACKSPACE:
@@ -258,11 +259,11 @@ class GameEngine:
                     is_win = self.game.pac_man(self.key_state, image_id)
                     if self.key_state == KeyState.LEVEL_UP:
                         self.key_state = KeyState.NOTHING
-                    if is_win:
+                    if is_win or is_win == -1:
                         score = self.game.score
-                        self.screenstate = ScreenState.WIN
+                        self.screenstate = ScreenState.WIN_AND_LOSE
+                        self.game.score = 0
                         continue
-                
 
                 self.buttons.pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
                 self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
