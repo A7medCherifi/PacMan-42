@@ -7,7 +7,7 @@ class LosePOP:
         self.screen = screen
         self.buttons = Buttons()
         self.background = pygame.image.load('assets/popups/popup_bg.jpg')
-        self.popup_lose = pygame.image.load('assets/popups/popup_lose.png')
+        
 
     def draw_lose_popup(self):
         start_x = (1920 - 752) // 2

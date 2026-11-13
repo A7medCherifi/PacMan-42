@@ -54,7 +54,6 @@ class Game:
             elif self.current_level == 10:
                 count_gums = 300
 
-
         self.maze.run_maze(with_grid=True)
         self.grid = self.maze.grid
         self.ghosts.add_ghosts(self.screen, self.maze.grid)
@@ -66,9 +65,15 @@ class Game:
         self.gum.putting_gums(self.grid)
         if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
             self.score += self.player.score
-            if self.current_level < self.max_level:
+            if self.current_level == 7:
+                print("YOU LOSE !")
+                self.current_level = 1
+                return -1
+
+            elif self.current_level < self.max_level:
                 self.current_level += 1
                 self.build_maze()
+
             else:
                 print("YOU WIN !")
                 self.current_level = 1

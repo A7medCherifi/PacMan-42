@@ -74,7 +74,7 @@ class Buttons:
             else:
                 screen.blit(self.exit, (start_x, start_y_exit))
 
-        def add_win_buttons(self, state, screen):
+        def add_continue_button(self, state, screen):
             start_x = 784
             start_y = 772
             if state == HoverState.CONTINUE_HOVER:

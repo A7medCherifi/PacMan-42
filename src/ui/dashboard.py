@@ -89,8 +89,15 @@ class Dashboard():
 
         user = {user_name: score}
         valid_user = validate_json(user)
+        if not valid_user:
+            return
 
-        data.update(valid_user)
+        previous = data.get(user_name, 0)
+        if previous > score:
+            score = previous
+            user = {user_name: score}
+
+        data.update(user)
         with open(path, 'w') as f:
             json.dump(data, f, indent=4)
 
