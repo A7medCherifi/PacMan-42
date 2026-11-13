@@ -4,16 +4,18 @@ from src.ui.ghosts.ghost_ui import GhostUI
 from src.core.maze.gum import Gum
 from src.states import KeyState
 from src.ui.live_ui import GameStats
+from src.core import Parsing
 
 
 class Game:
-    def __init__(self, width, height, screen):
+    def __init__(self, width, height, screen, config):
         self.screen = screen
         self.maze = MazeUI(width, height, screen)
         self.ghosts = GhostUI(self.maze.cell_space)
         self.grid = []
         self.gum = Gum(screen, self.maze)
         self.player = Player(self.maze, self.gum)
+        self.parsing = Parsing(config).parse_config()
         self.game_stats = GameStats(self.maze, screen)
         self.max_level = 10
         self.current_level = 1
@@ -21,7 +23,7 @@ class Game:
 
     def build_maze(self):
         if self.current_level == 1:
-            self.maze.maze_resize(15, 15)
+            self.maze.maze_resize(15, 15, seed=self.parsing.seed)
             self.player = Player(self.maze, self.gum)
             self.gum = Gum(self.screen, self.maze)
             count_gums = 70
