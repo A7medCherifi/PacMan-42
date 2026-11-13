@@ -18,7 +18,7 @@ class ScreenState(Enum):
     HELP_WINDOW = "help_window"
     SCORES_WINDOW = "scores_window"
     MAZE_ON = "maze_on"
-    WIN = "win"
+    WIN_AND_LOSE = "win_and_lose"
 
 
 class KeyState(Enum):
