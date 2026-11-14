@@ -102,7 +102,7 @@ class Dashboard():
         with open(path, 'w') as f:
             json.dump(data, f, indent=4)
 
-    def check_win_popup_buttons(self, key_state, hover_state, event):
+    def check_dashboard_back_button(self, key_state, hover_state, event):
         x, y = pygame.mouse.get_pos()
         back_b = self.check_back_button(x, y)
         if event.type == pygame.MOUSEMOTION:
@@ -112,6 +112,7 @@ class Dashboard():
                 hover_state = HoverState.NO_HOVER
         elif event.type == pygame.MOUSEBUTTONDOWN and back_b:
             key_state = KeyState.BACK
+
         return (key_state, hover_state)
     
     @staticmethod

@@ -1,6 +1,8 @@
 
 run:
-	uv run python pac-man.py config.json
+
+	uv run python3 pac-man.py config.json
+
 
 clean:
 	find . -type d -name  "__pycache__" -exec rm -r {} +
