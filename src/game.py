@@ -8,9 +8,9 @@ from src.core import Parsing
 
 
 class Game:
-    def __init__(self, width, height, screen, config):
+    def __init__(self, screen, config):
         self.screen = screen
-        self.maze = MazeUI(width, height, screen)
+        self.maze = MazeUI(15, 15, screen)
         self.ghosts = GhostUI(self.maze.cell_space)
         self.grid = []
         self.gum = Gum(screen, self.maze)
@@ -20,24 +20,25 @@ class Game:
         self.max_level = 10
         self.current_level = 1
         self.score = 0
+        self.live_score = 0
 
     def build_maze(self):
         if self.current_level == 1:
             self.maze.maze_resize(15, 15, seed=self.parsing.seed)
-            self.player = Player(self.maze, self.gum)
             self.gum = Gum(self.screen, self.maze)
+            self.player = Player(self.maze, self.gum)
             count_gums = 70
 
         elif self.current_level == 2:
             self.maze.maze_resize(17, 17)
-            self.player = Player(self.maze, self.gum)
             self.gum = Gum(self.screen, self.maze)
+            self.player = Player(self.maze, self.gum)
             count_gums = 80
 
         elif self.current_level >= 3:
             self.maze.maze_resize(17, 19)
-            self.player = Player(self.maze, self.gum)
             self.gum = Gum(self.screen, self.maze)
+            self.player = Player(self.maze, self.gum)
 
             if self.current_level == 3:
                 count_gums = 100
@@ -61,18 +62,19 @@ class Game:
         self.ghosts.add_ghosts(self.screen, self.maze.grid)
         self.gum.valid_cells(self.grid, count_gums)
 
-    def pac_man(self, key_state, image_id):
+    def pac_man(self, key_state):
         self.maze.run_maze()
         #self.game_stats.get_start_score()
         self.gum.putting_gums(self.grid)
+        if self.current_level == 7:
+            self.score += self.player.score
+            print("YOU LOSE !")
+            self.current_level = 1
+            return -1
+
         if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
             self.score += self.player.score
-            if self.current_level == 7:
-                print("YOU LOSE !")
-                self.current_level = 1
-                return -1
-
-            elif self.current_level < self.max_level:
+            if self.current_level < self.max_level:
                 self.current_level += 1
                 self.build_maze()
 
@@ -81,9 +83,8 @@ class Game:
                 self.current_level = 1
                 return 1
 
-        self.player.play_pac_man(key_state, self.ghosts.ghosts)
         pacman_position = self.player.get_pacman_position()
+        self.player.play_pac_man(key_state, self.ghosts.ghosts)
         pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
-
-        self.ghosts.move_ghosts(image_id, pacman_position, pacman_pixel)
+        self.ghosts.move_ghosts(pacman_position, pacman_pixel)
         return 0

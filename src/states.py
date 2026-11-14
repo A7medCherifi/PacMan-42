@@ -11,14 +11,13 @@ class HoverState(Enum):
     CONTINUE_HOVER = "continue"
     BACK_HOVER = "back"
 
-
 class ScreenState(Enum):
     MENU_WINDOW = "main_menu"
     MAZE_WINDOW = "maze_window"
     HELP_WINDOW = "help_window"
     SCORES_WINDOW = "scores_window"
     MAZE_ON = "maze_on"
-    WIN_AND_LOSE = "win_and_lose"
+    WIN_OR_LOSE = "win_or_lose"
 
 
 class KeyState(Enum):

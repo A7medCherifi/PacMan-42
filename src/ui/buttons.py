@@ -1,5 +1,7 @@
 import pygame
 from src.states import HoverState
+
+
 class Buttons:
         background_x = 1920
         def __init__(self):    
@@ -30,31 +32,31 @@ class Buttons:
         def __score_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.SCORES_HOVER:
-                screen.blit(self.scores, (center_x, 490))
+                screen.blit(self.scores, (center_x, 493))
             else:
-                screen.blit(self.scores_hover, (center_x, 490))
+                screen.blit(self.scores_hover, (center_x, 493))
 
         def __help_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.HELP_HOVER:
-                screen.blit(self.help, (center_x, 580))
+                screen.blit(self.help, (center_x, 583))
             else:
-                screen.blit(self.help_hover, (center_x, 580))
+                screen.blit(self.help_hover, (center_x, 583))
 
         def __exit_buttoms(self, state, screen: pygame.Surface, start_x):
             center_x = (self.background_x / 2) - (start_x / 2)
             if state != HoverState.EXIT_HOVER:
-                screen.blit(self.exit, (center_x, 670))
+                screen.blit(self.exit, (center_x, 673))
             else:
-                screen.blit(self.exit_hover, (center_x, 670))
+                screen.blit(self.exit_hover, (center_x, 673))
 
-        def blitting_buttoms(self, state, screen: pygame.Surface, start_x):
-            self.__start_buttoms(state, screen, start_x)
-            self.__score_buttoms(state, screen, start_x)
-            self.__help_buttoms(state, screen, start_x)
-            self.__exit_buttoms(state, screen, start_x)
+        def blitting_buttoms(self, state, screen: pygame.Surface):
+            self.__start_buttoms(state, screen, 288)
+            self.__score_buttoms(state, screen, 288)
+            self.__help_buttoms(state, screen, 288)
+            self.__exit_buttoms(state, screen, 288)
 
-        def pause_button(self, state, screen):
+        def add_pause_button(self, state, screen):
             if state == HoverState.PAUSE_HOVER:
                 screen.blit(self.pause_hover, (56, 56))
             else:

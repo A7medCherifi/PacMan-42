@@ -22,9 +22,9 @@ class PausePOP:
         self.buttons.add_pause_popup_buttons(hover_state, self.screen)
 
     def check_pause_popup_buttons(self, key_state, hover_state, event):
-        running = True
+        is_exit = False
         if key_state != KeyState.PAUSE:
-            return (key_state, hover_state, running)
+            return (key_state, hover_state, is_exit)
 
         x, y = pygame.mouse.get_pos()
         resume_b = self.check_resume_button(x, y)
@@ -42,9 +42,9 @@ class PausePOP:
             key_state = KeyState.NOTHING
 
         elif event.type == pygame.MOUSEBUTTONDOWN and exit_b:
-            running = False
+            is_exit = True
 
-        return (key_state, hover_state, running)
+        return (key_state, hover_state, is_exit)
 
     @staticmethod
     def check_pause_button(key_state, hover_state, event):
@@ -65,6 +65,7 @@ class PausePOP:
                 key_state = KeyState.NOTHING 
             else:
                 key_state = KeyState.PAUSE
+
         return (key_state, hover_state)
 
     @staticmethod

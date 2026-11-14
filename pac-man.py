@@ -12,4 +12,4 @@ if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1920, 1080))
     game = GameEngine(screen, sys.argv[1])
-    game.running_loop()
+    game.game_loop()
