@@ -1,5 +1,5 @@
 from src.core import GhostCore
-from src.states import KeyState
+from datetime import datetime
 
 
 class GhostUI(GhostCore):
@@ -7,6 +7,18 @@ class GhostUI(GhostCore):
         super().__init__(cell_spcae)
         self.ghosts = []
         self.screen = None
+
+    def __get_ghost_image_id(self):
+        """Get the ghost animation frame based on the current second.
+
+        Returns:
+            int: 0 on even seconds, 1 on odd seconds.
+        """
+        now = datetime.now()
+        seconds = now.second
+        if seconds % 2 == 0:
+            return 0
+        return 1
 
     def add_ghosts(self, screen, grid):
         """This function creates Ghost and add them to corners of the maze, called only once"""
@@ -22,25 +34,20 @@ class GhostUI(GhostCore):
             ghost.next_frame = (position_x, position_y)
             self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
 
-    def move_ghosts(self, image_id, pacman_position, pacman_pixels):
+    def move_ghosts(self, pacman_position, pacman_pixels):
         """This is function who keeps moving the ghosts each time"""
+        image_id = self.__get_ghost_image_id()
         for ghost in self.ghosts:
 
             direction = ghost.direction
             if ghost.died_animation:
-                self.screen.blit(ghost.died1, ghost.next_frame)
+                self.screen.blit(ghost.died_img, ghost.next_frame)
+
+            elif ghost.freeze and ghost.freeze_anm:
+                self.screen.blit(ghost.freeze_img, ghost.next_frame)
 
             else:
-                if direction == 'top':
-                    self.screen.blit(ghost.ghost_img['top'][image_id], ghost.next_frame)
-
-                elif direction == 'right':
-                    self.screen.blit(ghost.ghost_img['right'][image_id], ghost.next_frame)
-
-                elif direction == 'bottom':
-                    self.screen.blit(ghost.ghost_img['bottom'][image_id], ghost.next_frame)
-
-                elif direction == 'left':
-                    self.screen.blit(ghost.ghost_img['left'][image_id], ghost.next_frame)
+                if direction:
+                    self.screen.blit(ghost.ghost_img[direction][image_id], ghost.next_frame)
 
         self.assign_move(self.ghosts, pacman_position, pacman_pixels)
