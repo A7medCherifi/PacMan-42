@@ -211,12 +211,12 @@ class Player():
                     self.direction = None
                     # print(self.direction)
                     self.death_animation() 
-                    ghost.freez = True
+                    ghost.freeze = True
                     if not self.is_pacman_death:
                         #self.direction = None
                         #key_state = None
                         for g in ghosts:
-                            g.freez = False
+                            g.freeze = False
                             self.ghost_core.respown_ghost(g)
                         
                         self.pacman_y = (self.maze.h // 2)

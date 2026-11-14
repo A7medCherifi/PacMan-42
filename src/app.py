@@ -1,274 +1,346 @@
+import re
 import pygame
-import json
-from datetime import datetime
-from pathlib import Path
 
 from src.ui import Popups, MainMenu, Buttons, Dashboard
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game
-from src.core import Parsing
-from src.ui.live_ui import GameStats
+from src.errors import ParsingError, MazeError
 
 
 class GameEngine:
+    """Main engine that runs the game loop and manages screen states."""
+
     def __init__(self, screen, config_file):
-        pygame.init()
+        """Initialize the game engine.
+
+        Args:
+            screen: The pygame surface used for drawing.
+            config_file: Path to the game configuration file.
+        """
+        # pygame.init()
         self.screen = screen
         self.running = True
-        self.width = 15
-        self.height = 15
 
-        self.hover_state = None
+        self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
         self.key_state = KeyState.NOTHING
-        self.main_menu = MainMenu()
-        self.buttons = Buttons()
-        self.game = Game(self.width, self.height, self.screen, config_file)
-        self.popups = Popups(self.screen)
-        self.stats = GameStats(self.game.maze, self.screen)
-        self.dashboard = Dashboard(self.screen)
-        # self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
-        
-    def menu_mouse_hover_events(self, event_type):
-        """
-        check if the mouse on the buttoms to hover so i blit the photo
-        """
-        if self.screenstate == ScreenState.MENU_WINDOW:
-            if event_type == pygame.MOUSEMOTION:
-                x, y = pygame.mouse.get_pos()
-                if 403 <= y <= 460 and  820 <= x <= 1100:
-                    self.hover_state = HoverState.START_HOVER
-                elif 495 <= y <= 554 and 820 <= x <= 1100:
-                    self.hover_state = HoverState.SCORES_HOVER
-                elif 586 <= y <= 635 and 820 <= x <= 1100:
-                    self.hover_state = HoverState.HELP_HOVER
-                elif 678 <= y <= 733 and 820 <= x <= 1100:
-                    self.hover_state = HoverState.EXIT_HOVER
-                else:
-                    self.hover_state = HoverState.NO_HOVER
+        try:
+            self.main_menu = MainMenu()
+            self.buttons = Buttons()
+            self.game = Game(self.screen, config_file)
+            self.popups = Popups(self.screen)
+            self.dashboard = Dashboard(self.screen)
 
-    def blitting_background_images(self):
-        """blitting all images needed for main menu"""
-        self.main_menu.bliting_background(self.screen)
-        self.buttons.blitting_buttoms(self.hover_state, self.screen, 288)
+        except pygame.error as e:
+            print(f"Error: {e}")
+            pygame.quit()
+            exit(1)
 
-    def mouse_click_events(self, event_type):
+        except FileNotFoundError as e:
+            print(f"Error loading game files: {e}")
+            pygame.quit()
+            exit(1)
+
+        except ParsingError as e:
+            print(f"Config error: {e}")
+            pygame.quit()
+            exit(1)
+
+    def __check_exit_window(self, event):
+        """Stop the game when the window is closed or Exit is clicked.
+
+        Args:
+            event: The current pygame event.
         """
-        switching state/window according to mouse clicks
-        """
-        if event_type == pygame.MOUSEBUTTONDOWN:
-
-            if self.hover_state == HoverState.START_HOVER:
-                self.screenstate = ScreenState.MAZE_WINDOW
-
-            elif self.hover_state == HoverState.SCORES_HOVER:
-                self.screenstate = ScreenState.SCORES_WINDOW
-                self.screen.blit(self.main_menu.scores_bg, (0, 0))
-
-            elif self.hover_state == HoverState.HELP_HOVER:
-                self.screenstate = ScreenState.HELP_WINDOW
-                self.screen.blit(self.main_menu.background, (0 ,0))
-
-    def close_window(self, event_type):
-        """
-        quitting the game by clicking exit or close window
-        """
-        if event_type == pygame.QUIT:
+        if event.type == pygame.QUIT:
             self.running = False
-        if self.screenstate == ScreenState.MENU_WINDOW and self.hover_state == HoverState.EXIT_HOVER:
-            if event_type == pygame.MOUSEBUTTONDOWN:
-                self.running = False
 
-    def background_events(self, event_type):
-        """
-        all events happening in main menu blitting/hovering/clicks
-        """
-        self.blitting_background_images()
-        self.menu_mouse_hover_events(event_type)
-        self.mouse_click_events(event_type)
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            if self.screenstate == ScreenState.MENU_WINDOW:
+                if self.hover_state == HoverState.EXIT_HOVER:
+                    self.running = False
+    
+    def __check_if_esc_clicked(self, event):
+        """Return to the main menu when Escape is pressed.
 
-    def return_to_main_menu(self, event_type, event_key):
-        """
-        return to main menu by clicking escape in other state window
+        Args:
+            event: The pygame event.
         """
         if self.screenstate != ScreenState.MENU_WINDOW:
-            if event_type == pygame.KEYDOWN:
-                if event_key == pygame.K_ESCAPE:
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
                     self.key_state = KeyState.NOTHING
                     self.screenstate = ScreenState.MENU_WINDOW
-                    self.maze_state = False
 
-    def get_ghost_image_id(self):
-        now = datetime.now()
-        seconds = now.second
-        if seconds % 2 == 0:
-            return 0
-        return 1
+    def __display_menu_window(self, event):
+        """Display the main menu and handle its buttons.
 
-    def save_user_name(self, user_name, score, is_win):
-        print(f"User submited: {user_name}")
+        Args:
+            event: The pygame event.
+        """
+        self.hover_state = self.main_menu.check_menu_buttons(
+            self.hover_state, event
+        )
+        self.screenstate = self.main_menu.check_clicked_buttons(
+            self.hover_state, self.screenstate, event
+        )
+
+    def __display_score_window(self, event):
+        """Display and handle the scores window with its buttons.
+
+        Args:
+            event: The pygame event.
+        """
+        results = self.dashboard.check_dashboard_back_button(
+            self.key_state,
+            self.hover_state,
+            event
+        )
+        self.key_state, self.hover_state = results
+        self.buttons.add_back_button(self.hover_state, self.screen)
+        if self.key_state == KeyState.BACK:
+            self.screenstate = ScreenState.MENU_WINDOW
+            self.key_state = KeyState.NOTHING
+
+    def __display_maze_window(self, score, is_win):
+        """Display the maze window and draw the pause button and popup.
+
+        Args:
+            score: The current score.
+            is_win: The current game result.
+
+        Returns:
+            tuple: The updated (score, is_win) values.
+        """
+        if self.key_state != KeyState.PAUSE:
+
+            is_win = self.game.pac_man(self.key_state)
+            if self.key_state == KeyState.LEVEL_UP:
+                self.key_state = KeyState.NOTHING
+
+            if is_win:
+                score = self.game.score
+                self.screenstate = ScreenState.WIN_OR_LOSE
+                self.game.score = 0
+                return (score, is_win)
+
+        self.buttons.add_pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
+        self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
+
+        return (score, is_win)
+
+    def __save_user_name__(self, user_name, score, is_win):
+        """Save the player name and score, then return to the menu.
+
+        Args:
+            user_name: The name entered by the player.
+            score: The final score.
+            is_win: The game result.
+        """
         self.hover_state = HoverState.CONTINUE_HOVER
         self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
+
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
-        self.dashboard.save_json(user_name, score)
-        self.dashboard.add_scores_users()
 
-    def running_loop(self):
+        try:
+            self.dashboard.save_json(user_name, score)
+            self.dashboard.add_scores_users()
+        except OSError as e:
+            print(f"ERROR, Could not save the score: {e}")
+
+    def __take_input_from_user(self, event, user_name, score, is_win):
+        """Handle keyboard input for typing the player name.
+
+        Args:
+            event: The pygame event.
+            user_name: The name typed so far.
+            score: The final score.
+            is_win: The game result.
+
+        Returns:
+            str: The updated user name.
         """
-        game loop
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RETURN:
+                if user_name:
+                    self.__save_user_name__(user_name, score, is_win)
+                    user_name = ''
+
+            elif event.key == pygame.K_BACKSPACE:
+                user_name = user_name[:-1]
+
+            elif len(user_name) >= 10:
+                return user_name
+
+            else:
+                char = event.unicode
+                if re.fullmatch(r"[a-zA-Z0-9 ]", char):
+                    user_name += char
+
+        return user_name
+
+    def __display_win_or_lose_popup(self, event, user_name, score, is_win):
+        """Display the win/lose popup and handle its buttons and name input.
+
+        Args:
+            event: The pygame event.
+            user_name: The name typed so far.
+            score: The final score.
+            is_win: The game result of win or lose
+
+        Returns:
+            str: The updated user name.
         """
+        parameters = (self.key_state, self.hover_state, event)
+        results = self.popups.check_last_popup_buttons(*parameters)
+        self.key_state, self.hover_state = results
+
+        if self.key_state == KeyState.CONTINUE:
+            if user_name:
+                self.__save_user_name__(user_name, score, is_win)
+                user_name = ''
+            self.key_state = KeyState.NOTHING
+
+        self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
+        user_name = self.__take_input_from_user(event, user_name, score, is_win)
+
+        return user_name
+
+    def __display_pause_popup(self, event):
+        """Display and handle the pause popup buttons.
+
+        Args:
+            event: The pygame event.
+        """
+        parameters = (self.key_state, self.hover_state, event)
+
+        results = self.popups.check_pause_button(*parameters)
+        self.key_state, self.hover_state = results
+
+        parameters = (self.key_state, self.hover_state, event)
+        results = self.popups.check_pause_popup_buttons(*parameters)
+        self.key_state, self.hover_state, is_exit = results 
+
+        if is_exit:
+            self.screenstate = ScreenState.MENU_WINDOW
+            self.key_state = KeyState.NOTHING
+            self.hover_state = HoverState.NO_HOVER
+            self.game.current_level = 1
+
+    def __player_movements(self, event):
+        """Set the movement direction from the key press.
+
+        Args:
+            event: The pygame event.
+        """
+        if event.key == pygame.K_UP:
+            self.key_state = KeyState.UP_KEY
+            self.game.player.flag = False
+
+        elif event.key == pygame.K_DOWN:
+            self.key_state =  KeyState.DOWN_KEY
+            self.game.player.flag = False
+
+        elif event.key == pygame.K_LEFT:
+            self.key_state = KeyState.LEFT_KEY
+            self.game.player.flag = False
+
+        elif event.key == pygame.K_RIGHT:
+            self.key_state = KeyState.RIGHT_KEY
+            self.game.player.flag = False
+
+    def __check_keydown(self, event):
+        """Handle the key presses for (movement, pause, cheats).
+
+        Args:
+            event: The pygame event.
+        """
+        if event.type != pygame.KEYDOWN:
+            return
+
+        if self.key_state != KeyState.PAUSE:
+            self.__player_movements(event)
+            if event.key == pygame.K_g:
+                self.key_state = KeyState.LEVEL_UP
+
+            elif event.key == pygame.K_p:  
+                self.key_state = KeyState.PAUSE
+                self.hover_state = HoverState.PAUSE_HOVER
+
+            elif event.key == pygame.K_f:
+                for ghost in self.game.ghosts.ghosts:
+                    ghost.freeze = False if ghost.freeze else True
+                    ghost.freeze_anm = False if ghost.freeze_anm else True
+
+            elif event.key == pygame.K_r:
+                for ghost in self.game.ghosts.ghosts:
+                    ghost.runaway = False if ghost.runaway else True
+
+        else:
+            if event.key == pygame.K_p:
+                self.key_state = KeyState.NOTHING
+                self.hover_state = HoverState.NO_HOVER
+
+    def game_loop(self):
+        """Run the main game loop until the game is closed."""
         clock = pygame.time.Clock()
-        moved = False
-        run = False
 
         user_name = ''
         score = 0
         is_win = 0
-        while self.running:
-            for event in pygame.event.get():
-                # print(pygame.mouse.get_pos())
-                self.close_window(event.type)
-                if self.screenstate == ScreenState.SCORES_WINDOW:
-                    results = self.dashboard.check_win_popup_buttons(
-                        self.key_state,
-                        self.hover_state,
-                        event
-                    )
-                    self.key_state, self.hover_state = results
-                    self.buttons.add_back_button(self.hover_state, self.screen)
-                    if self.key_state == KeyState.BACK:
-                        self.screenstate = ScreenState.MENU_WINDOW
-                        self.key_state = KeyState.NOTHING
+
+        try:
+            while self.running:
+                for event in pygame.event.get():
+                    self.__check_exit_window(event)
+                    self.__check_if_esc_clicked(event)
+
+                    if self.screenstate == ScreenState.MENU_WINDOW:
+                        self.__display_menu_window(event)
+
+                    if self.screenstate == ScreenState.SCORES_WINDOW:
+                        self.__display_score_window(event)
+
+                    if self.screenstate == ScreenState.MAZE_ON:
+                        self.__display_pause_popup(event)
+                        self.__check_keydown(event)
+
+                    if self.screenstate == ScreenState.WIN_OR_LOSE:
+                        user_name = self.__display_win_or_lose_popup(
+                            event, user_name, score, is_win
+                        )
 
                 if self.screenstate == ScreenState.MENU_WINDOW:
+                    self.main_menu.display_main_menu(
+                        self.hover_state, self.screen
+                    )
+
+                if self.screenstate == ScreenState.MAZE_WINDOW:
                     user_name = ''
                     score = 0
                     is_win = 0
-                    self.background_events(event.type)
+                    self.game.score = 0
+                    self.game.current_level = 1
+                    self.game.build_maze()
+                    self.screenstate = ScreenState.MAZE_ON
 
-                if event.type == pygame.KEYDOWN:
-                    self.return_to_main_menu(event.type, event.key)
+                if self.screenstate == ScreenState.SCORES_WINDOW:
+                    self.dashboard.display_users_dashboard()
 
-                if self.screenstate == ScreenState.WIN_AND_LOSE:
-                    # Check if win then show the popup buttons
-                    results = self.popups.check_last_popup_buttons(
-                        self.key_state,
-                        self.hover_state,
-                        event
-                    )
-                    self.key_state, self.hover_state = results # Unpack return results
+                if self.screenstate == ScreenState.MAZE_ON:
+                    score, is_win = self.__display_maze_window(score, is_win)
 
-                    if self.key_state == KeyState.CONTINUE:
-                        if user_name:
-                            self.save_user_name(user_name, score, is_win)
-                            user_name = ''
-                        self.key_state = KeyState.NOTHING
+                pygame.display.flip()
+                clock.tick(60)
 
-                    self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
-                    if event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_RETURN:
-                            if user_name:
-                                self.save_user_name(user_name, score, is_win)
-                                user_name = ''
+        except KeyboardInterrupt:
+            print("\nGame stopped.")
 
-                        elif event.key == pygame.K_BACKSPACE:
-                            user_name = user_name[:-1]
+        except MazeError as e:
+            print(f"Maze Error: {e}")
+            exit(1)
 
-                        elif len(user_name) >= 10:
-                            continue
-
-                        else:
-                            char = event.unicode
-                            if char in "qwertyuiopasdfghjklzxcv bnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890":
-                                user_name += char
-
-                elif self.screenstate == ScreenState.MAZE_ON:
-                    # Check the pause button in the corner if user click or hover on it
-                    results = self.popups.check_pause_button(
-                        self.key_state,
-                        self.hover_state,
-                        event
-                    )
-                    self.key_state, self.hover_state = results    # Unpack return results
-
-                    # Check for buttons in the pause popup if user click or hover on it
-                    results = self.popups.check_pause_popup_buttons(
-                        self.key_state,
-                        self.hover_state,
-                        event
-                    )
-                    self.key_state, self.hover_state, is_exit = results  # Unpack return results
-                    if not is_exit:
-                        self.screenstate = ScreenState.MENU_WINDOW
-                        self.key_state = KeyState.NOTHING
-                        self.hover_state = HoverState.NO_HOVER
-                        self.game.current_level = 1
-
-                    if event.type == pygame.KEYDOWN:
-                        
-                        if self.key_state != KeyState.PAUSE:
-                            if event.key == pygame.K_UP:
-                                self.key_state = KeyState.UP_KEY
-                                self.game.player.flag = False
-                            elif event.key == pygame.K_DOWN:
-                                self.key_state =  KeyState.DOWN_KEY
-                                self.game.player.flag = False
-                            elif event.key == pygame.K_LEFT:
-                                self.key_state = KeyState.LEFT_KEY
-                                self.game.player.flag = False
-                            elif event.key == pygame.K_RIGHT:
-                                self.key_state = KeyState.RIGHT_KEY
-                                self.game.player.flag = False
-
-                            elif event.key == pygame.K_g:
-                                self.key_state = KeyState.LEVEL_UP
-                            elif event.key == pygame.K_p:            # Also you can pause by clicking 'P'
-                                self.key_state = KeyState.PAUSE
-                                self.hover_state = HoverState.PAUSE_HOVER
-
-                            elif event.key == pygame.K_f:
-                                for ghost in self.game.ghosts.ghosts:
-                                    ghost.freez = False if ghost.freez else True
-
-                            elif event.key == pygame.K_r:
-                                for ghost in self.game.ghosts.ghosts:
-                                    ghost.runaway = False if ghost.runaway else True
-
-                        else:
-                            if event.key == pygame.K_p:
-                                self.key_state = KeyState.NOTHING
-                                self.hover_state = HoverState.NO_HOVER
-
-            if self.screenstate == ScreenState.SCORES_WINDOW:
-                self.dashboard.display_users_dashboard()
-
-            if self.screenstate == ScreenState.MAZE_WINDOW:
-                self.game.current_level = 1
-                self.game.build_maze()
-                # self.stats.get_start_score()
-                self.screenstate = ScreenState.MAZE_ON
-
-            if self.screenstate == ScreenState.MAZE_ON:
-                if self.key_state != KeyState.PAUSE:
-                    image_id = self.get_ghost_image_id()
-                    if not self.running:
-                        break
-
-                    is_win = self.game.pac_man(self.key_state, image_id)
-                    if self.key_state == KeyState.LEVEL_UP:
-                        self.key_state = KeyState.NOTHING
-                    if is_win or is_win == -1:
-                        score = self.game.score
-                        self.screenstate = ScreenState.WIN_AND_LOSE
-                        self.game.score = 0
-                        continue
-
-                self.buttons.pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
-                self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
-
-            pygame.display.flip()
-            clock.tick(60)
-
-        pygame.quit()
+        finally:
+            pygame.quit()

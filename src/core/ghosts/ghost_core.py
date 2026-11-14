@@ -14,7 +14,6 @@ class GhostCore(Ghost):
 
     def ghost_died_time(self, ghost):
         now = datetime.now()
-        seconds = now.second
         died_time = ghost.died_time
 
         if (now - died_time).total_seconds() >= 1:
@@ -27,7 +26,7 @@ class GhostCore(Ghost):
             this function
         """
         for ghost in ghosts:
-            if ghost.freez:
+            if ghost.freeze:
                 continue
 
             if ghost.runaway:

@@ -68,8 +68,11 @@ class Parsing:
         if not path.exists() or path.suffix != '.json':
             raise ParsingError("Invalid config file!")
 
-        with open(path, 'r') as file:
-            data = file.read()
+        try:
+            with open(path, 'r') as file:
+                data = file.read()
+        except PermissionError:
+            raise ParsingError("Cant read config.json")
 
         config_input = []
         for line in data.splitlines():
