@@ -4,6 +4,7 @@ import pygame
 from src.ui import Popups, MainMenu, Buttons, Dashboard
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game
+from src.errors import ParsingError, MazeError
 
 
 class GameEngine:
@@ -16,19 +17,34 @@ class GameEngine:
             screen: The pygame surface used for drawing.
             config_file: Path to the game configuration file.
         """
-        pygame.init()
+        # pygame.init()
         self.screen = screen
         self.running = True
 
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
         self.key_state = KeyState.NOTHING
-        self.main_menu = MainMenu()
-        self.buttons = Buttons()
-        self.game = Game(self.screen, config_file)
-        self.popups = Popups(self.screen)
-        self.dashboard = Dashboard(self.screen)
-        # self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
+        try:
+            self.main_menu = MainMenu()
+            self.buttons = Buttons()
+            self.game = Game(self.screen, config_file)
+            self.popups = Popups(self.screen)
+            self.dashboard = Dashboard(self.screen)
+
+        except pygame.error as e:
+            print(f"Error: {e}")
+            pygame.quit()
+            exit(1)
+
+        except FileNotFoundError as e:
+            print(f"Error loading game files: {e}")
+            pygame.quit()
+            exit(1)
+
+        except ParsingError as e:
+            print(f"Config error: {e}")
+            pygame.quit()
+            exit(1)
 
     def __check_exit_window(self, event):
         """Stop the game when the window is closed or Exit is clicked.
@@ -128,8 +144,11 @@ class GameEngine:
         self.hover_state = HoverState.NO_HOVER
         self.screenstate = ScreenState.MENU_WINDOW
 
-        self.dashboard.save_json(user_name, score)
-        self.dashboard.add_scores_users()
+        try:
+            self.dashboard.save_json(user_name, score)
+            self.dashboard.add_scores_users()
+        except OSError as e:
+            print(f"ERROR, Could not save the score: {e}")
 
     def __take_input_from_user(self, event, user_name, score, is_win):
         """Handle keyboard input for typing the player name.
@@ -272,45 +291,56 @@ class GameEngine:
         score = 0
         is_win = 0
 
-        while self.running:
-            for event in pygame.event.get():
-                self.__check_exit_window(event)
-                self.__check_if_esc_clicked(event)
+        try:
+            while self.running:
+                for event in pygame.event.get():
+                    self.__check_exit_window(event)
+                    self.__check_if_esc_clicked(event)
+
+                    if self.screenstate == ScreenState.MENU_WINDOW:
+                        self.__display_menu_window(event)
+
+                    if self.screenstate == ScreenState.SCORES_WINDOW:
+                        self.__display_score_window(event)
+
+                    if self.screenstate == ScreenState.MAZE_ON:
+                        self.__display_pause_popup(event)
+                        self.__check_keydown(event)
+
+                    if self.screenstate == ScreenState.WIN_OR_LOSE:
+                        user_name = self.__display_win_or_lose_popup(
+                            event, user_name, score, is_win
+                        )
 
                 if self.screenstate == ScreenState.MENU_WINDOW:
-                    self.__display_menu_window(event)
-
-                if self.screenstate == ScreenState.SCORES_WINDOW:
-                    self.__display_score_window(event)
-
-                if self.screenstate == ScreenState.MAZE_ON:
-                    self.__display_pause_popup(event)
-                    self.__check_keydown(event)
-
-                if self.screenstate == ScreenState.WIN_OR_LOSE:
-                    user_name = self.__display_win_or_lose_popup(
-                        event, user_name, score, is_win
+                    self.main_menu.display_main_menu(
+                        self.hover_state, self.screen
                     )
 
-            if self.screenstate == ScreenState.MENU_WINDOW:
-                self.main_menu.display_main_menu(self.hover_state, self.screen)
+                if self.screenstate == ScreenState.MAZE_WINDOW:
+                    user_name = ''
+                    score = 0
+                    is_win = 0
+                    self.game.score = 0
+                    self.game.current_level = 1
+                    self.game.build_maze()
+                    self.screenstate = ScreenState.MAZE_ON
 
-            if self.screenstate == ScreenState.MAZE_WINDOW:
-                user_name = ''
-                score = 0
-                is_win = 0
-                self.game.score = 0
-                self.game.current_level = 1
-                self.game.build_maze()
-                self.screenstate = ScreenState.MAZE_ON
+                if self.screenstate == ScreenState.SCORES_WINDOW:
+                    self.dashboard.display_users_dashboard()
 
-            if self.screenstate == ScreenState.SCORES_WINDOW:
-                self.dashboard.display_users_dashboard()
+                if self.screenstate == ScreenState.MAZE_ON:
+                    score, is_win = self.__display_maze_window(score, is_win)
 
-            if self.screenstate == ScreenState.MAZE_ON:
-                score, is_win = self.__display_maze_window(score, is_win)
+                pygame.display.flip()
+                clock.tick(60)
 
-            pygame.display.flip()
-            clock.tick(60)
+        except KeyboardInterrupt:
+            print("\nGame stopped.")
 
-        pygame.quit()
+        except MazeError as e:
+            print(f"Maze Error: {e}")
+            exit(1)
+
+        finally:
+            pygame.quit()
