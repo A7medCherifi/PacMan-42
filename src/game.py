@@ -16,10 +16,10 @@ class Game:
         self.gum = Gum(screen, self.maze)
         self.player = Player(self.maze, self.gum)
         self.parsing = Parsing(config).parse_config()
-        self.game_stats = GameStats(self.maze, screen)
         self.max_level = 10
         self.current_level = 1
-        self.score = 0
+        self.game_stats = GameStats(self.maze, screen)
+        self.lives: int = 3
         self.live_score = 0
 
     def build_maze(self):
@@ -64,8 +64,10 @@ class Game:
 
     def pac_man(self, key_state):
         self.maze.run_maze()
-        self.game_stats.blitting_score_live(self.player.lives)
-    
+        self.game_stats.blitting_score_live(self.lives)
+        # if self.player.check_if_pacman_died(self.ghosts.ghosts):
+        #     self.lives = -1
+        # print(self.lives)
         self.gum.putting_gums(self.grid)
 
 
@@ -83,7 +85,8 @@ class Game:
 
 
         pacman_position = self.player.get_pacman_position()
-        self.player.play_pac_man(key_state, self.ghosts.ghosts)
+        self.lives = self.player.check_if_pacman_died(self.ghosts.ghosts, self.lives)
+        self.player.play_pac_man(key_state, self.ghosts.ghosts, self.lives)
         pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
         self.ghosts.move_ghosts(pacman_position, pacman_pixel)
         return 0

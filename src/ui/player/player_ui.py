@@ -155,7 +155,7 @@ class Player():
         position = self.maze.grid[self.pacman_y][self.pacman_x]
         return position
 
-    def check_if_pacman_died(self, ghosts):
+    def check_if_pacman_died(self, ghosts, lives:int):
         for ghost in ghosts:
             # print("h")
             pacman_pixels = self.pacman_px_x , self.pacman_px_y
@@ -166,9 +166,10 @@ class Player():
                     if self.ghost_core.check_if_died(ghost, pacman_pixels):
                         self.death_time = time.time()
                         self.is_pacman_death =  True
-                        self.lives -= 1
-                        print(self.lives)
-                        return 1
+                        lives -= 1
+                        #print(self.lives)
+                        return lives
+        return lives
         #self.is_pacman_death = False
 
     def death_animation(self):
@@ -189,10 +190,11 @@ class Player():
         if time.time() - self.death_time > 2:
             self.is_pacman_death = False
     
-    def play_pac_man(self, key_state, ghosts):
+    def play_pac_man(self, key_state, ghosts, lives:int):
         # self.run_maze()
         # game_data = self.__opening_json()
-        self.check_if_pacman_died(ghosts)
+        # if self.check_if_pacman_died(ghosts, lives):
+        #     lives -= 1
         self.key = key_state
         # flag = False
        # self.death_animation()

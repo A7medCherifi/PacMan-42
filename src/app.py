@@ -275,8 +275,9 @@ class GameEngine:
                     ghost.freeze_anm = False if ghost.freeze_anm else True
 
             elif event.key == pygame.K_r:
-                for ghost in self.game.ghosts.ghosts:
-                    ghost.runaway = False if ghost.runaway else True
+                if not self.game.player.is_pacman_death:
+                    for ghost in self.game.ghosts.ghosts:
+                        ghost.runaway = False if ghost.runaway else True
 
         else:
             if event.key == pygame.K_p:
