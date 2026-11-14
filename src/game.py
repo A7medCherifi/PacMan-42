@@ -8,10 +8,8 @@ from src.core import Parsing
 
 
 class Game:
-
     def __init__(self, screen, config):
         self.screen = screen
-
         self.maze = MazeUI(15, 15, screen)
         self.ghosts = GhostUI(self.maze.cell_space)
         self.grid = []
@@ -23,11 +21,10 @@ class Game:
         self.current_level = 1
         self.score = 0
         self.live_score = 0
-   
+
     def build_maze(self):
         if self.current_level == 1:
             self.maze.maze_resize(15, 15, seed=self.parsing.seed)
-            self.gum = Gum(self.screen, self.maze)
             self.gum = Gum(self.screen, self.maze)
             self.player = Player(self.maze, self.gum)
             count_gums = 70
@@ -35,13 +32,11 @@ class Game:
         elif self.current_level == 2:
             self.maze.maze_resize(17, 17)
             self.gum = Gum(self.screen, self.maze)
-            self.gum = Gum(self.screen, self.maze)
             self.player = Player(self.maze, self.gum)
             count_gums = 80
 
         elif self.current_level >= 3:
             self.maze.maze_resize(17, 19)
-            self.gum = Gum(self.screen, self.maze)
             self.gum = Gum(self.screen, self.maze)
             self.player = Player(self.maze, self.gum)
 
@@ -68,7 +63,6 @@ class Game:
         self.gum.valid_cells(self.grid, count_gums)
 
     def pac_man(self, key_state):
-
         self.maze.run_maze()
         self.game_stats.blitting_score_live(self.player.lives)
     
@@ -86,13 +80,6 @@ class Game:
             if self.current_level < self.max_level:
                 self.current_level += 1
                 self.build_maze()
-
-
-        elif self.current_level == 10:
-            print("YOU WIN !")
-            self.current_level = 1
-            return 1
-        
 
 
         pacman_position = self.player.get_pacman_position()
