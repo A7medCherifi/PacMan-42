@@ -159,6 +159,8 @@ class Player():
         for ghost in ghosts:
             # print("h")
             pacman_pixels = self.pacman_px_x , self.pacman_px_y
+            if ghost.freez:
+                continue
             if not ghost.runaway:   
                 if not self.is_pacman_death:
                     if self.ghost_core.check_if_died(ghost, pacman_pixels):

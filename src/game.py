@@ -19,6 +19,7 @@ class Game:
         self.game_stats = GameStats(self.maze, screen)
         self.max_level = 10
         self.current_level = 1
+        self.lives = 3
         self.score = 0
 
     def build_maze(self):
@@ -65,22 +66,34 @@ class Game:
         self.maze.run_maze()
         #self.game_stats.get_start_score()
         self.gum.putting_gums(self.grid)
-        if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
+        print(self.score)
+        if not self.gum.still_gums:
+            print("g", self.player.lives) 
+            # print("h")
             self.score += self.player.score
-            if self.current_level == 7:
-                print("YOU LOSE !")
-                self.current_level = 1
-                return -1
+            if key_state == KeyState.LEVEL_UP:
+                if self.current_level < self.max_level:
+                    self.current_level += 1
+                    self.build_maze()
 
-            elif self.current_level < self.max_level:
-                self.current_level += 1
-                self.build_maze()
+        if self.player.lives == 0:
+            print("YOU LOSE !")
+            self.current_level = 1
+            return -1
 
-            else:
-                print("YOU WIN !")
-                self.current_level = 1
-                return 1
+        elif self.current_level == 10:
+            print("YOU WIN !")
+            self.current_level = 1
+            return 1
+        
 
+            # else:
+            #     print("YOU WIN !")
+            #     self.current_level = 1
+            #     return 1
+        # if self.player.is_pacman_death == True:
+        #     self.lives -= 1
+        #     print('h', self.lives)
         self.player.play_pac_man(key_state, self.ghosts.ghosts)
         self.game_stats.blitting_score_live(self.player.lives)
         pacman_position = self.player.get_pacman_position()
