@@ -19,6 +19,7 @@ class Game:
         self.max_level = 10
         self.current_level = 1
         self.game_stats = GameStats(self.maze, screen, self.parsing)
+        
         self.lives: int = 3
         self.live_score = 0
 
@@ -77,7 +78,7 @@ class Game:
         self.gum.putting_gums(self.grid)
 
 
-        if self.lives == 0 or self.game_stats.tim == 0:
+        if self.lives == 0:
             self.score += self.player.score
             print("YOU LOSE !")
             self.current_level = 1

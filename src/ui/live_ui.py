@@ -131,9 +131,10 @@ class GameStats:
         self.tim = self.parsing.level_max_time  - int(t)
         minute = self.tim // 60
         second = self.tim % 60
+       # print("ugif")
         # print(time)
         if minute  < 1:
-            # print("hiu")
+            print("hiu")
             self.screen.blit(self.numbers[0], ((self.score_px_x - 10) , self.score_px_y + 200))
             self.screen.blit(self.colon, ((self.score_px_x + 18) , self.score_px_y + 205))
             d = 0
