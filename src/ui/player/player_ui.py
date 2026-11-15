@@ -35,7 +35,7 @@ class PayerImage():
             self.player_death5 = pygame.image.load("assets/player_death/death_5.png")
 
 class Player():
-    def __init__(self, maze:MazeUI, gum:Gum):
+    def __init__(self, maze:MazeUI, gum:Gum, parsing):
 
             self.photos = PayerImage()
             
@@ -58,9 +58,8 @@ class Player():
             self.pacgum_time  = 0
             self.death_time = 0
             self.time_seted = False
-            self.lives = 3
-            with open("config.json", 'r') as f:
-                self.game_data = json.load(f)
+           # self.lives = 3
+            self.game_data = parsing
     
 
 
@@ -203,7 +202,7 @@ class Player():
        
         for ghost in ghosts:
             if ghost.died == True :
-                self.score += self.game_data.get("points_per_ghost", 10)
+                self.score += self.game_data.points_per_ghost
                
     
             if self.pacman_has_supergum:
@@ -241,12 +240,13 @@ class Player():
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
             current_cell.has_gum = False
-            self.score += self.game_data.get("points_per_pacgum", 10)
+           # print("geyig", self.score)
+            self.score += self.game_data.points_per_pacgum
 
         if current_cell.has_superpacgum:
             current_cell.has_superpacgum = False
             self.pacman_has_supergum = True
-            self.score += self.game_data.get("points_per_super_pacgum", 50)
+            self.score += self.game_data.points_per_super_pacgum
             self.pacgum_time = time.time()
             self.time_seted = True
             # self.score += game_data.get("points_per_super_pacgum", 50)
@@ -268,3 +268,4 @@ class Player():
                 elif self.direction == KeyState.RIGHT_KEY:
                     self.moving_right(current_cell)
         self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
+        return self.score

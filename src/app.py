@@ -78,6 +78,8 @@ class GameEngine:
         Args:
             event: The pygame event.
         """
+        self.game.lives = 3
+        #scor = 1000
         self.hover_state = self.main_menu.check_menu_buttons(
             self.hover_state, event
         )
@@ -139,6 +141,8 @@ class GameEngine:
         """
         self.hover_state = HoverState.CONTINUE_HOVER
         self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
+        self.game.current_level = 1
+        self.game.lives = 3
 
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
@@ -278,6 +282,8 @@ class GameEngine:
                 if not self.game.player.is_pacman_death:
                     for ghost in self.game.ghosts.ghosts:
                         ghost.runaway = False if ghost.runaway else True
+            elif event.key == pygame.K_i:
+                self.game.lives = float("+inf")
 
         else:
             if event.key == pygame.K_p:
