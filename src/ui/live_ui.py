@@ -19,9 +19,11 @@ class GameStats:
         self.lives_img = pygame.image.load("assets/hud/hud_text/labels/lives.png")
         self.power = pygame.image.load("assets/hud/hud_text/labels/power.png")
         self.infinity = pygame.image.load("assets/hud/hud_text/labels/infinity.png")
+        self.power_bar =  pygame.image.load("assets/hud/hud_text/labels/power_tile.png")
         self.numbers = {
             i: pygame.image.load(f'assets/hud/hud_text/big/{i}.png') for i in range(10)
         }
+
         self.numbe_width = pygame.image.load(f'assets/hud/hud_text/big/0.png').get_width() 
         self.colon = pygame.image.load("assets/hud/hud_text/labels/colon.png")
         self.panel_lives_width_height = (190, 118)
@@ -32,7 +34,7 @@ class GameStats:
         self.live_px_y = 0
         self.maze = maze
         self.parsing = parsing
-        self.start_time = time.time()
+        self.start_time = 0
         self.tim = 1
         self.superpacgum = pygame.image.load("assets/gum/superpacgum_24.png")
         
@@ -52,8 +54,8 @@ class GameStats:
         self.screen.blit(self.level, (self.score_px_x, self.score_px_y + 95))
         if levels < 10:
             self.screen.blit(self.numbers[levels], (self.score_px_x + 20, self.score_px_y + 120))
-        else:
-            self.screen.blit(self.numbers[1], (self.score_x + 10, self.score_px_y + 120))
+        elif levels == 10:
+            self.screen.blit(self.numbers[1], (self.score_px_x + 10, self.score_px_y + 120))
             self.screen.blit(self.numbers[0], (self.score_px_x + 30, self.score_px_y + 120))
         d = 0
         for i in str(scores):
@@ -133,9 +135,10 @@ class GameStats:
         second = self.tim % 60
        # print("ugif")
         # print(time)
-        if minute  < 1:
-            print("hiu")
-            self.screen.blit(self.numbers[0], ((self.score_px_x - 10) , self.score_px_y + 200))
+        for j in str(minute):
+           # print("hiu")
+            # print(j)
+            self.screen.blit(self.numbers[int(j)], ((self.score_px_x - 10) , self.score_px_y + 200))
             self.screen.blit(self.colon, ((self.score_px_x + 18) , self.score_px_y + 205))
             d = 0
             for i in str(second):
@@ -146,15 +149,19 @@ class GameStats:
                     self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + d, self.score_px_y + 200))
 
                 d += 25
+        # else
 
+
+    def blittin_bars(self, has_supergum):
             
-            
+            pass
     
     
-    def blitting_score_live(self, lives, levels, scores):
+    def blitting_score_live(self, lives, levels, scores, has_superpacgum):
         self.get_start_score(levels, scores)
         self.get_live_score()
-        self.get_power_time()
+        self.get_power_time() 
         self.blitting_hearts(lives)
+        self.blittin_bars(has_superpacgum)
         self.timer()
         

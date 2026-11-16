@@ -58,6 +58,7 @@ class Player():
             self.pacgum_time  = 0
             self.death_time = 0
             self.time_seted = False
+            
            # self.lives = 3
             self.game_data = parsing
     
@@ -203,8 +204,8 @@ class Player():
         for ghost in ghosts:
             if ghost.died == True :
                 self.score += self.game_data.points_per_ghost
-               
-    
+
+            
             if self.pacman_has_supergum:
                 ghost.runaway = True
                 end_time = time.time()
@@ -245,10 +246,11 @@ class Player():
 
         if current_cell.has_superpacgum:
             current_cell.has_superpacgum = False
-            self.pacman_has_supergum = True
-            self.score += self.game_data.points_per_super_pacgum
-            self.pacgum_time = time.time()
-            self.time_seted = True
+            if not ghost.runaway:
+                self.pacman_has_supergum = True
+                self.score += self.game_data.points_per_super_pacgum
+                self.pacgum_time = time.time()
+            #self.time_seted = True
             # self.score += game_data.get("points_per_super_pacgum", 50)
 
         self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
