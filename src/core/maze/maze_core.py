@@ -36,16 +36,6 @@ class MazeCore(Cell):
 
         return (px_x, px_y)
 
-    def _get_pacman_size(self):
-        """Get Pac-man size in Pixels"""
-        pac_size = int(self.cell_space * 0.7)  # Pac-Man size to match the cell size
-        return pac_size
-
-    def _get_pacman_offset(self, pac_size):
-        """Get the offset of Pac-man inside the cell"""
-        offset: int = self.wall_size + (self.cell_space - pac_size) // 2   # Offeset of the pacman between walls
-        return offset
-
     def _load_game_background(self):
         """Load the game background of the maze"""
         path = Path(self.background_img)

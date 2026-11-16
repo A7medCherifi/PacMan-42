@@ -272,11 +272,16 @@ class GameEngine:
             elif event.key == pygame.K_f:
                 for ghost in self.game.ghosts.ghosts:
                     ghost.freeze = False if ghost.freeze else True
-                    ghost.freeze_anm = False if ghost.freeze_anm else True
+                    ghost.freeze_anm = True if ghost.freeze else False
 
             elif event.key == pygame.K_r:
-                for ghost in self.game.ghosts.ghosts:
-                    ghost.runaway = False if ghost.runaway else True
+                ghosts = self.game.ghosts.ghosts
+                is_died = any(g.died_animation for g in ghosts)
+                runaway = False if ghosts[0].runaway else True
+                if is_died:
+                    runaway = True
+                for ghost in ghosts:
+                    ghost.runaway = runaway
 
         else:
             if event.key == pygame.K_p:

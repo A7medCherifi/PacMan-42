@@ -11,8 +11,6 @@ class MazeUI(MazeCore):
 
         self.screen = screen
         self.width, self.height = self._get_maze_size()
-        self.pac_size = self._get_pacman_size() 
-        self.offset = self._get_pacman_offset(self.pac_size) 
         self.background = self._load_game_background()
         self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel
             self.width,
@@ -111,15 +109,3 @@ class MazeUI(MazeCore):
         if with_grid:
             return cell_obj
         return None
-
-    def _packman_positions(self, x_start, y_start):
-        """
-        Give you the exact pixel position of where the pac-man should be
-        and return its coordinates
-        """
-        pac_x_start = x_start + self.offset
-        pac_y_start = y_start + self.offset
-        pac_x_end = pac_x_start + self.pac_size
-        pac_y_end = pac_y_start + self.pac_size
-        
-        return [(pac_x_start, pac_y_start), (pac_x_end, pac_y_end)]   # Return Cordinits of the pacman position on each cell

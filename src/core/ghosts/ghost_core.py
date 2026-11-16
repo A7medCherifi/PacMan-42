@@ -29,16 +29,16 @@ class GhostCore(Ghost):
             if ghost.freeze:
                 continue
 
+            if ghost.died:
+                ghost.died = False
+
+            if ghost.died_animation:
+                if self.ghost_died_time(ghost):
+                    self.respown_ghost(ghost)
+                continue
+
             if ghost.runaway:
-                if ghost.died:
-                    ghost.died = False
-
-                if ghost.died_animation:
-                    if self.ghost_died_time(ghost):
-                        self.respown_ghost(ghost)
-                    continue
-
-                elif self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
+                if self.check_if_died(ghost, pacman_pixels):  # if the ghost in the target position
                     ghost.died = True
                     ghost.died_animation = True
                     ghost.died_time = datetime.now()
@@ -92,10 +92,6 @@ class GhostCore(Ghost):
 
         return [ghost1, ghost2, ghost3, ghost4]
 
-    def get_pacman_position(self):
-        """Keep getting the position of pacman here"""
-        return self.grid[7][7]
-
     def check_if_died(self, ghost, pacman_pixels):
         current_x, current_y = ghost.next_frame
         pacman_x, pacman_y = pacman_pixels
@@ -116,11 +112,6 @@ class GhostCore(Ghost):
         ghost.next_frame = ghost.start_position.center_item(36)
         ghost.target_frame = tuple()
         ghost.direction = 'bottom'
-
-    def get_current_position(self, ghost):
-        """Function to track the ghost when following the pacman"""
-        position_x, position_y = ghost.current_position.center_item(36)
-        return (position_x, position_y)
 
     def _get_direction(self, current_position, next_position):
         """Get the direction of next move of the ghost"""
