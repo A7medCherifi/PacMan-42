@@ -20,6 +20,7 @@ class Gum:
                 px_x, px_y = cell.center_item(12)
                 self.screen.blit(self.gum_photo, (px_x, px_y))
                 self.still_gums = True
+                
             # elif cell.has_superpacgum:
             #     px_x, px_y = cell.center_item(24)
             #     self.screen.blit(self.super_gum_photo, (px_x, px_y))
@@ -28,7 +29,7 @@ class Gum:
             if ce.has_superpacgum:
                 px_x, px_y = ce.center_item(26)
                 self.screen.blit(self.super_gum_photo, (px_x, px_y))
-                self.still_gums = True
+                #self.still_gums = True
                  
 
     def valid_cells(self, grid, count_gums):
@@ -52,3 +53,9 @@ class Gum:
         number_of_gums = self.how_many_gums
         self.corner_cells = corner_cells
         self.selected_cells = random.sample(valid_cells, number_of_gums)
+        for row in range(0, self.rows):
+            for colomn  in range(0, self.colomns):
+                cell =  grid[row][colomn]
+
+                if cell not in self.selected_cells or (row == self.rows //2 or colomn == self.colomns //2 ):
+                    cell.has_gum = False

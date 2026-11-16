@@ -5,6 +5,7 @@ from src.core.maze.gum import Gum
 from src.states import KeyState
 from src.ui.live_ui import GameStats
 from src.core import Parsing
+import time
 
 
 class Game:
@@ -14,47 +15,61 @@ class Game:
         self.ghosts = GhostUI(self.maze.cell_space)
         self.grid = []
         self.gum = Gum(screen, self.maze)
-        self.player = Player(self.maze, self.gum)
         self.parsing = Parsing(config).parse_config()
-        self.game_stats = GameStats(self.maze, screen)
+        self.player = Player(self.maze, self.gum, self.parsing)
         self.max_level = 10
         self.current_level = 1
-        self.score = 0
+        self.game_stats = GameStats(self.maze, screen, self.parsing)
+        
+        self.lives: int = 3
         self.live_score = 0
 
     def build_maze(self):
         if self.current_level == 1:
+            self.game_stats.start_time = time.time()
             self.maze.maze_resize(15, 15, seed=self.parsing.seed)
             self.gum = Gum(self.screen, self.maze)
-            self.player = Player(self.maze, self.gum)
+            self.player = Player(self.maze, self.gum, self.parsing)
             count_gums = 70
 
         elif self.current_level == 2:
+            self.game_stats.start_time = time.time()
             self.maze.maze_resize(17, 17)
             self.gum = Gum(self.screen, self.maze)
-            self.player = Player(self.maze, self.gum)
+            self.live_score += self.player.score
+            self.player = Player(self.maze, self.gum, self.parsing)
             count_gums = 80
 
         elif self.current_level >= 3:
+            self.game_stats.start_time = time.time()
             self.maze.maze_resize(17, 19)
             self.gum = Gum(self.screen, self.maze)
-            self.player = Player(self.maze, self.gum)
+            self.live_score += self.player.score
+            self.player = Player(self.maze, self.gum, self.parsing)
 
             if self.current_level == 3:
+                self.game_stats.start_time = time.time()
                 count_gums = 100
             elif self.current_level == 4:
+                self.game_stats.start_time = time.time()
                 count_gums = 140
             elif self.current_level == 5:
+                self.game_stats.start_time = time.time()
                 count_gums = 160
             elif self.current_level == 6:
+                self.game_stats.start_time = time.time()
                 count_gums = 190
             elif self.current_level == 7:
+                self.game_stats.start_time = time.time()
                 count_gums = 225
             elif self.current_level == 8:
+                self.game_stats.start_time = time.time()
                 count_gums = 250
             elif self.current_level == 9:
+                self.game_stats.start_time = time.time()
                 count_gums = 280
             elif self.current_level == 10:
+                self.game_stats.start_time = time.time()
                 count_gums = 300
 
         self.maze.run_maze(with_grid=True)
@@ -64,9 +79,18 @@ class Game:
 
     def pac_man(self, key_state):
         self.maze.run_maze()
-        #self.game_stats.get_start_score()
+      #  self.live_score 
+        self.lives = self.player.check_if_pacman_died(self.ghosts.ghosts, self.lives)
+        self.player.play_pac_man(key_state, self.ghosts.ghosts, self.lives)
+        self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, self.player.pacman_has_supergum)
+        # if self.player.check_if_pacman_died(self.ghosts.ghosts):
+        #     self.lives = -1
+        # print(self.lives)
         self.gum.putting_gums(self.grid)
-        if self.current_level == 7:
+
+
+        if self.lives == 0 or self.game_stats.tim == 0:
+            #self.player.death_animation(key_state, self.ghosts.ghosts, self.lives)
             self.score += self.player.score
             print("YOU LOSE !")
             self.current_level = 1
@@ -75,6 +99,8 @@ class Game:
         if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
             self.score += self.player.score
             if self.current_level < self.max_level:
+                self.game_stats.start_time = time.time()
+                # print("j")
                 self.current_level += 1
                 self.build_maze()
 
@@ -84,7 +110,6 @@ class Game:
                 return 1
 
         pacman_position = self.player.get_pacman_position()
-        self.player.play_pac_man(key_state, self.ghosts.ghosts)
         pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
         self.ghosts.move_ghosts(pacman_position, pacman_pixel)
         return 0

@@ -78,6 +78,8 @@ class GameEngine:
         Args:
             event: The pygame event.
         """
+        self.game.lives = 3
+        #scor = 1000
         self.hover_state = self.main_menu.check_menu_buttons(
             self.hover_state, event
         )
@@ -139,6 +141,8 @@ class GameEngine:
         """
         self.hover_state = HoverState.CONTINUE_HOVER
         self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
+        self.game.current_level = 1
+        self.game.lives = 3
 
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
@@ -196,6 +200,8 @@ class GameEngine:
         parameters = (self.key_state, self.hover_state, event)
         results = self.popups.check_last_popup_buttons(*parameters)
         self.key_state, self.hover_state = results
+        self.buttons.add_continue_button(self.hover_state, self.screen)
+        self.popups.add_user_input(user_name, score)
 
         if self.key_state == KeyState.CONTINUE:
             if user_name:
@@ -203,7 +209,6 @@ class GameEngine:
                 user_name = ''
             self.key_state = KeyState.NOTHING
 
-        self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
         user_name = self.__take_input_from_user(event, user_name, score, is_win)
 
         return user_name
@@ -275,13 +280,17 @@ class GameEngine:
                     ghost.freeze_anm = True if ghost.freeze else False
 
             elif event.key == pygame.K_r:
-                ghosts = self.game.ghosts.ghosts
-                is_died = any(g.died_animation for g in ghosts)
-                runaway = False if ghosts[0].runaway else True
-                if is_died:
-                    runaway = True
-                for ghost in ghosts:
-                    ghost.runaway = runaway
+                if not self.game.player.is_pacman_death:
+                    ghosts = self.game.ghosts.ghosts
+                    is_died = any(g.died_animation for g in ghosts)
+                    runaway = False if ghosts[0].runaway else True
+                    if is_died:
+                        runaway = True
+                    for ghost in ghosts:
+                        ghost.runaway = runaway
+
+            elif event.key == pygame.K_i:
+                self.game.lives = float("+inf")
 
         else:
             if event.key == pygame.K_p:
@@ -336,6 +345,9 @@ class GameEngine:
 
                 if self.screenstate == ScreenState.MAZE_ON:
                     score, is_win = self.__display_maze_window(score, is_win)
+
+                if self.screenstate == ScreenState.WIN_OR_LOSE:
+                    self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
 
                 pygame.display.flip()
                 clock.tick(60)

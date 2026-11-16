@@ -1,25 +1,167 @@
 import pygame
 from src.ui.maze.maze_ui import MazeUI
-
+from src.core.config.parsing import Parsing
+import time
 
 class GameStats:
-    def __init__(self, maze:MazeUI, screen:pygame.Surface):
+    def __init__(self, maze:MazeUI, screen:pygame.Surface, parsing):
         self.screen =  screen
         self.heart1 = pygame.image.load("assets/maze/Heart1.png")
         self.heart2 = pygame.image.load("assets/maze/Heart2.png")
         self.heart3 = pygame.image.load("assets/maze/Heart3.png")
         self.heart_death = pygame.image.load("assets/maze/Heart_death.png")
-        self.panel_score = pygame.image.load("assets/maze/panel_score.png")
+        self.panel_score = pygame.image.load("assets/maze/panel_stats.png")
         self.panel_lives = pygame.image.load("assets/maze/panel_lives.png")
+        self.panel_power = pygame.image.load("assets/maze/panel_power.png")
+        self.scor_img = pygame.image.load("assets/hud/hud_text/labels/score.png")
+        self.time_image = pygame.image.load("assets/hud/hud_text/labels/time.png")
+        self.level = pygame.image.load("assets/hud/hud_text/labels/level.png")
+        self.lives_img = pygame.image.load("assets/hud/hud_text/labels/lives.png")
+        self.power = pygame.image.load("assets/hud/hud_text/labels/power.png")
+        self.infinity = pygame.image.load("assets/hud/hud_text/labels/infinity.png")
+        self.power_bar =  pygame.image.load("assets/hud/hud_text/labels/power_tile.png")
+        self.numbers = {
+            i: pygame.image.load(f'assets/hud/hud_text/big/{i}.png') for i in range(10)
+        }
+
+        self.numbe_width = pygame.image.load(f'assets/hud/hud_text/big/0.png').get_width() 
+        self.colon = pygame.image.load("assets/hud/hud_text/labels/colon.png")
         self.panel_lives_width_height = (190, 118)
-        self.panel_scores_width_height = (190, 190)
-    
+        self.panel_scores_width_height = (190, 250)
+        self.score_px_x = 0
+        self.score_px_y = 0
+        self.live_px_x = 0
+        self.live_px_y = 0
         self.maze = maze
-    
-    def get_start_score(self):
-        # print(type(self.maze))
-        px_x,    px_y = self.maze.px_x - self.panel_scores_width_height[1], self.maze.px_y
-        start_px_x =  px_x // 2
-        self.screen.blit(self.panel_score, (start_px_x, px_y))
+        self.parsing = parsing
+        self.start_time = 0
+        self.tim = 1
+        self.superpacgum = pygame.image.load("assets/gum/superpacgum_24.png")
         
+    
+
+    def get_start_score(self,levels, scores):
+        # print(type(self.maze)
+    
+        self.score_px_x, self.score_px_y = (self.maze.px_x - self.panel_scores_width_height[0]) // 2 , self.maze.px_y + self.maze.h * 50 //2
+        #self.score_px_x, self.score_px_y = (self.maze.px_x - self.panel_scores_width_height[0]) // 2 , self.maze.px_y +( self.maze.h+1) * 50 //2
+        # print(self.maze.w)
+        self.score_px_y = self.score_px_y - (self.panel_scores_width_height[1] // 2)
+        self.screen.blit(self.panel_score, (self.score_px_x, self.score_px_y))
+        self.score_px_x = self.score_px_x + self.panel_scores_width_height[0] // 2 - 66 //2 
+        # time_x = self.score_px_x + self.panel_scores_width_height[0] // 2 - 52 //2
+        self.screen.blit(self.scor_img, (self.score_px_x, self.score_px_y + 15))
+        self.screen.blit(self.level, (self.score_px_x, self.score_px_y + 95))
+        if levels < 10:
+            self.screen.blit(self.numbers[levels], (self.score_px_x + 20, self.score_px_y + 120))
+        elif levels == 10:
+            self.screen.blit(self.numbers[1], (self.score_px_x + 10, self.score_px_y + 120))
+            self.screen.blit(self.numbers[0], (self.score_px_x + 30, self.score_px_y + 120))
+        d = 0
+        for i in str(scores):
+            if len(str(scores)) == 1:
+                self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 20) + d, self.score_px_y + 45))
+            elif len(str(scores)) == 2:
+                self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 10) + d, self.score_px_y + 45))
+            elif len(str(scores)) == 4:
+                self.screen.blit(self.numbers[int(i)], ((self.score_px_x - 15) + d, self.score_px_y + 45))
+            elif len(str(scores)) == 5:
+
+                self.screen.blit(self.numbers[int(i)], ((self.score_px_x - 25) + d, self.score_px_y + 45))
+            elif len(str(scores)) == 6:
+                self.screen.blit(self.numbers[int(i)], ((self.score_px_x - 40) + d, self.score_px_y + 45))
+            else:
+                self.screen.blit(self.numbers[int(i)], ((self.score_px_x - 5) + d, self.score_px_y + 45))
+            d += 25
+        #     numbe_width = self.numbe_width * len(str(scores))
+
+        #     number_x = self.score_px_x + (self.panel_scores_width_height[0] // 2 ) -  (numbe_width // 2)
+        #     # if len(str(scores)) >=6:
+        #     #     self.screen.blit(self.numbers[int(i)], ((number_x - 10)+ d, self.score_px_y + 45))
+        #     # else:
+        #     self.screen.blit(self.numbers[int(i)], (number_x+ d, self.score_px_y + 45))
+        #     d += self.numbe_width + 3
+
+        
+        self.screen.blit(self.time_image, (self.score_px_x, self.score_px_y + 175)) 
+        
+    
+    def get_live_score(self):
+        end_maze_x = self.maze.px_x + (self.maze.w * 50)
+
+        end_maze_y = self.maze.px_y + self.maze.h * 50 //2
+        # print(end_maze_y)
+      
+        self.live_px_x, self.live_px_y = end_maze_x + self.panel_lives_width_height[0], end_maze_y - (self.panel_scores_width_height[1] // 2)
+        lives_x = self.live_px_x + self.panel_lives_width_height[0] // 2 - 66 // 2
+
+        self.screen.blit(self.panel_lives, (self.live_px_x, self.live_px_y))
+        self.screen.blit(self.lives_img, (lives_x, self.live_px_y + 20))
+        
+    
+    def get_power_time(self):
+        self.screen.blit(self.panel_power, (self.live_px_x, self.live_px_y + 110))
+        self.screen.blit(self.superpacgum, (self.live_px_x + 10, self.live_px_y +120))
+        self.screen.blit(self.power , (self.live_px_x + 40, self.live_px_y +127))
+    
+    
+    def blitting_hearts(self, lives):
+        if lives == 3:
+            #print("hello")
+            self.screen.blit(self.heart1, (self.live_px_x + 30 , self.live_px_y + 30 ))
+            self.screen.blit(self.heart1, (self.live_px_x + 70 , self.live_px_y + 30 ))
+            self.screen.blit(self.heart1, (self.live_px_x + 110 , self.live_px_y + 30))
+        elif lives == 2:
+    
+            self.screen.blit(self.heart1, (self.live_px_x + 30 , self.live_px_y + 30))
+            self.screen.blit(self.heart1, (self.live_px_x + 70 , self.live_px_y +30))
+            self.screen.blit(self.heart_death, (self.live_px_x + 110 , self.live_px_y + 30))
+        elif lives == 1:
+            self.screen.blit(self.heart1, (self.live_px_x + 30 , self.live_px_y + 30))
+            self.screen.blit(self.heart_death, (self.live_px_x + 70 , self.live_px_y + 30))
+            self.screen.blit(self.heart_death, (self.live_px_x + 110 , self.live_px_y + 30 ))
+        elif lives == 0:
+            self.screen.blit(self.heart_death, (self.live_px_x + 30 , self.live_px_y + 30))
+            self.screen.blit(self.heart_death, (self.live_px_x + 70 , self.live_px_y + 30))
+            self.screen.blit(self.heart_death, (self.live_px_x + 110 , self.live_px_y + 30))
+        else:
+            self.screen.blit(self.infinity, (self.live_px_x + 65 , self.live_px_y + 50))
+
+    def timer(self):
+
+        t = time.time()  - self.start_time
+        self.tim = self.parsing.level_max_time  - int(t)
+        minute = self.tim // 60
+        second = self.tim % 60
+       # print("ugif")
+        # print(time)
+        for j in str(minute):
+           # print("hiu")
+            # print(j)
+            self.screen.blit(self.numbers[int(j)], ((self.score_px_x - 10) , self.score_px_y + 200))
+            self.screen.blit(self.colon, ((self.score_px_x + 18) , self.score_px_y + 205))
+            d = 0
+            for i in str(second):
+                if len(str(second)) == 1:
+                    self.screen.blit(self.numbers[0], ((self.score_px_x + 33), self.score_px_y + 200))
+                    self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + 25, self.score_px_y + 200))
+                else:
+                    self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + d, self.score_px_y + 200))
+
+                d += 25
+        # else
+
+
+    def blittin_bars(self, has_supergum):
+            
+            pass
+    
+    
+    def blitting_score_live(self, lives, levels, scores, has_superpacgum):
+        self.get_start_score(levels, scores)
+        self.get_live_score()
+        self.get_power_time() 
+        self.blitting_hearts(lives)
+        self.blittin_bars(has_superpacgum)
+        self.timer()
         
