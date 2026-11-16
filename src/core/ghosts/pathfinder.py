@@ -10,14 +10,14 @@ class PathFinder:
         ghost.speed = 2
         if target.coordinates == ghost.current_position.coordinates:
             return []
-        
+
         neighbors = self.__get_neighbors(ghost.current_position)
         next_position = random.choice(neighbors)
         return [next_position]
 
     def get_longest_path(self, ghost, pacman_cell, grid):
         self.grid = grid
-        ghost.speed = 1
+        ghost.speed = 2
         distances_from_pac = self.__get_pacman_distances(pacman_cell)
         ghost_neighbors = self.__get_neighbors(ghost.current_position)
 
@@ -32,7 +32,6 @@ class PathFinder:
                 next_position = neighbor
 
         return [next_position]
-
 
     def get_shortest_path(self, ghost, target, grid):
         self.grid = grid
@@ -58,7 +57,7 @@ class PathFinder:
 
                 queue.append(neighbor)
         return []
-                
+
     def __get_valid_path(self, visited, target):
         path = []
         current = target
@@ -68,7 +67,7 @@ class PathFinder:
 
         path.reverse()
         return path[1:]
-    
+
     def __get_neighbors(self, current_cell):
         x, y = current_cell.coordinates
 

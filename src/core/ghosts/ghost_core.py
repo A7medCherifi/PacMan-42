@@ -10,7 +10,6 @@ class GhostCore(Ghost):
         self.cell_space = cell_space
         self.path_finder = PathFinder()
         self.grid = []
-        #self.score =
 
     def ghost_died_time(self, ghost):
         now = datetime.now()
@@ -79,13 +78,13 @@ class GhostCore(Ghost):
 
         ghost1.start_position = ghost1.current_position = self.grid[0][0]
         ghost1.id = 1
-        ghost1.speed = 2
+        ghost1.speed = 3
         ghost2.start_position = ghost2.current_position = self.grid[0][-1]
         ghost2.id = 2
         ghost2.speed = 2
         ghost3.start_position = ghost3.current_position = self.grid[-1][0]
         ghost3.id = 3
-        ghost3.speed = 2
+        ghost3.speed = 3
         ghost4.start_position = ghost4.current_position = self.grid[-1][-1]
         ghost4.id = 4
         ghost4.speed = 2
