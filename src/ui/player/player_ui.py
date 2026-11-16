@@ -270,4 +270,4 @@ class Player():
                 elif self.direction == KeyState.RIGHT_KEY:
                     self.moving_right(current_cell)
         self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
-        return self.score
+        # return self.score

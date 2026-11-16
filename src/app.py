@@ -303,7 +303,9 @@ class GameEngine:
                 for event in pygame.event.get():
                     self.__check_exit_window(event)
                     self.__check_if_esc_clicked(event)
-
+                    if event.type == pygame.MOUSEBUTTONDOWN:
+                        x , y = pygame.mouse.get_pos()
+                        print(x, y)
                     if self.screenstate == ScreenState.MENU_WINDOW:
                         self.__display_menu_window(event)
 
