@@ -29,7 +29,7 @@ class Gum:
             if ce.has_superpacgum:
                 px_x, px_y = ce.center_item(26)
                 self.screen.blit(self.super_gum_photo, (px_x, px_y))
-                self.still_gums = True
+                #self.still_gums = True
                  
 
     def valid_cells(self, grid, count_gums):

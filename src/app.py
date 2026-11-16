@@ -200,6 +200,8 @@ class GameEngine:
         parameters = (self.key_state, self.hover_state, event)
         results = self.popups.check_last_popup_buttons(*parameters)
         self.key_state, self.hover_state = results
+        self.buttons.add_continue_button(self.hover_state, self.screen)
+        self.popups.add_user_input(user_name, score)
 
         if self.key_state == KeyState.CONTINUE:
             if user_name:
@@ -207,7 +209,6 @@ class GameEngine:
                 user_name = ''
             self.key_state = KeyState.NOTHING
 
-        self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
         user_name = self.__take_input_from_user(event, user_name, score, is_win)
 
         return user_name
@@ -276,12 +277,18 @@ class GameEngine:
             elif event.key == pygame.K_f:
                 for ghost in self.game.ghosts.ghosts:
                     ghost.freeze = False if ghost.freeze else True
-                    ghost.freeze_anm = False if ghost.freeze_anm else True
+                    ghost.freeze_anm = True if ghost.freeze else False
 
             elif event.key == pygame.K_r:
                 if not self.game.player.is_pacman_death:
-                    for ghost in self.game.ghosts.ghosts:
-                        ghost.runaway = False if ghost.runaway else True
+                    ghosts = self.game.ghosts.ghosts
+                    is_died = any(g.died_animation for g in ghosts)
+                    runaway = False if ghosts[0].runaway else True
+                    if is_died:
+                        runaway = True
+                    for ghost in ghosts:
+                        ghost.runaway = runaway
+
             elif event.key == pygame.K_i:
                 self.game.lives = float("+inf")
 
@@ -340,6 +347,9 @@ class GameEngine:
 
                 if self.screenstate == ScreenState.MAZE_ON:
                     score, is_win = self.__display_maze_window(score, is_win)
+
+                if self.screenstate == ScreenState.WIN_OR_LOSE:
+                    self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
 
                 pygame.display.flip()
                 clock.tick(60)
