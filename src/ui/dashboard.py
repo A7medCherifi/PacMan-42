@@ -11,7 +11,7 @@ from src.states import KeyState, HoverState
 class ValidateJSON(BaseModel):
     model_config = ConfigDict(strict=True)
     username: str = Field(max_length=10)
-    score: int = Field(ge=0)
+    score: int = Field(ge=0, le=1000000000000000000000000000)
 
 
 def validate_json(data):

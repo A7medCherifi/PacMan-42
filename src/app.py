@@ -115,11 +115,11 @@ class GameEngine:
         Returns:
             tuple: The updated (score, is_win) values.
         """
-        if self.key_state != KeyState.PAUSE:
+       # if self.key_state != KeyState.PAUSE:
 
-            is_win = self.game.pac_man(self.key_state)
-            if self.key_state == KeyState.LEVEL_UP:
-                self.key_state = KeyState.NOTHING
+        is_win = self.game.pac_man(self.key_state)
+        if self.key_state == KeyState.LEVEL_UP:
+            self.key_state = KeyState.NOTHING
 
             if is_win:
                 score = self.game.score
