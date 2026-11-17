@@ -17,9 +17,9 @@ class GameStats:
         self.time_image = pygame.image.load("assets/hud/hud_text/labels/time.png")
         self.level = pygame.image.load("assets/hud/hud_text/labels/level.png")
         self.lives_img = pygame.image.load("assets/hud/hud_text/labels/lives.png")
-        self.power = pygame.image.load("assets/hud/hud_text/labels/power.png")
+        self.superpacgum = pygame.image.load("assets/hud/hud_text/labels/power_pellet.png")
         self.infinity = pygame.image.load("assets/hud/hud_text/labels/infinity.png")
-        self.power_bar =  pygame.image.load("assets/hud/hud_text/labels/power_tile.png")
+      #  self.power_bar =  pygame.image.load("assets/hud/hud_text/labels/power_tile.png")
         self.numbers = {
             i: pygame.image.load(f'assets/hud/hud_text/big/{i}.png') for i in range(10)
         }
@@ -36,7 +36,10 @@ class GameStats:
         self.parsing = parsing
         self.start_time = 0
         self.tim = 1
-        self.superpacgum = pygame.image.load("assets/gum/superpacgum_24.png")
+        self.start_superpacgum = 0
+        self.flag = False
+        self.bar_offset = 0
+        #self.superpacgum = pygame.image.load("assets/gum/superpacgum_24.png")
         
     
 
@@ -100,9 +103,10 @@ class GameStats:
         
     
     def get_power_time(self):
-        self.screen.blit(self.panel_power, (self.live_px_x, self.live_px_y + 110))
-        self.screen.blit(self.superpacgum, (self.live_px_x + 10, self.live_px_y +120))
-        self.screen.blit(self.power , (self.live_px_x + 40, self.live_px_y +127))
+        p_y = self.live_px_y + 110
+        self.screen.blit(self.panel_power, (self.live_px_x, p_y))
+        self.screen.blit(self.superpacgum, (self.live_px_x + 17, (p_y + self.panel_power.get_height() // 2) - self.superpacgum.get_height() // 2))
+        #self.screen.blit(self.power , (self.live_px_x + 40, self.live_px_y +127))
     
     
     def blitting_hearts(self, lives):
@@ -152,16 +156,23 @@ class GameStats:
         # else
 
 
-    def blittin_bars(self, has_supergum):
+    # def blittin_bars(self, has_supergum):
             
-            pass
-    
+    #         if has_supergum and not self.flag:
+    #             self.start_superpacgum = time.time()
+    #             self.flag = True
+    #         if time.time() - self.start_superpacgum <= 1:
+    #             self.screen.blit(self.power_bar, (self.live_px_x + self.bar_offset, self.live_px_y + 160))   
+
+    #         if time.time() - self.start_superpacgum <= 2:
+    #             self.screen.blit(self.power_bar, (self.live_px_x + self.bar_offset, self.live_px_y + 160))   
+    #             self.screen.blit(self.power_bar, (self.live_px_x + self.bar_offset, self.live_px_y + 160))   
     
     def blitting_score_live(self, lives, levels, scores, has_superpacgum):
         self.get_start_score(levels, scores)
         self.get_live_score()
         self.get_power_time() 
         self.blitting_hearts(lives)
-        self.blittin_bars(has_superpacgum)
+        # self.blittin_bars(has_superpacgum)
         self.timer()
         
