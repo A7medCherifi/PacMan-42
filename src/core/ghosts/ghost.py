@@ -31,31 +31,19 @@ class Ghost:
         self.next_frame = tuple()
         self.target_frame = tuple()
 
-        self.died_img = image.died
+        self.died_time = None
         self.died = False
         self.died_animation = False
-        self.died_time = None
 
         self.runaway = False
         self.freeze = False
         self.freeze_anm = False
-        self.freeze_img = pygame.transform.scale(image.freeze, (36, 36))
-
+        
+        self.died_img = image.died
+        self.freeze_img = image.freeze
         self.ghost_img = {
-            'top': [
-                pygame.transform.scale(image.top0, (36, 36)),
-                pygame.transform.scale(image.top1, (36, 36))
-            ],
-            'right': [
-                pygame.transform.scale(image.right0, (36, 36)),
-                pygame.transform.scale(image.right1, (36, 36))
-            ],
-            'bottom': [
-                pygame.transform.scale(image.down0, (36, 36)),
-                pygame.transform.scale(image.down1, (36, 36))
-            ],
-            'left': [
-                pygame.transform.scale(image.left0, (36, 36)),
-                pygame.transform.scale(image.left1, (36, 36))
-            ]
+            'top': [image.top0, image.top1],
+            'right': [image.right0, image.right1],
+            'bottom': [image.down0, image.down1],
+            'left': [image.left0, image.left1]
         }

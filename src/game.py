@@ -20,7 +20,7 @@ class Game:
         self.max_level = 10
         self.current_level = 1
         self.game_stats = GameStats(self.maze, screen, self.parsing)
-        
+        self.score = 0
         self.lives: int = 3
         self.live_score = 0
 

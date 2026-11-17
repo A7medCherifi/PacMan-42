@@ -25,11 +25,11 @@ class GhostCore(Ghost):
             this function
         """
         for ghost in ghosts:
-            if ghost.freeze:
-                continue
-
             if ghost.died:
                 ghost.died = False
+
+            if ghost.freeze:
+                continue
 
             if ghost.died_animation:
                 if self.ghost_died_time(ghost):

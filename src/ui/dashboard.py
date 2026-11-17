@@ -2,13 +2,14 @@ import pygame
 import json
 
 from pathlib import Path
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 from src.ui.buttons import Buttons
 from src.states import KeyState, HoverState
 
 
 class ValidateJSON(BaseModel):
+    model_config = ConfigDict(strict=True)
     username: str = Field(max_length=10)
     score: int = Field(ge=0)
 
@@ -23,6 +24,7 @@ def validate_json(data):
 
     results = {}
     for username, score in data.items():
+        print(username, score)
         try:
             ValidateJSON(username=username, score=score)
             results.update({username: score})
@@ -49,13 +51,19 @@ class Dashboard():
                 data = json.load(f)
 
             data = validate_json(data)
-            self.data = data
+            if not data:
+                self.data = None
+            else:
+                self.data = data
         except json.JSONDecodeError:
             return
 
     def display_users_dashboard(self):
-        if not self.data:
+        if not self.data and self.data is not None:
             self.add_scores_users()
+
+        if self.data is None:
+            return
 
         users = sorted(self.data, key=lambda item: self.data[item], reverse=True)
         name_start_x = 585
@@ -119,7 +127,7 @@ class Dashboard():
     def check_back_button(x, y):
         x_size = 288
         y_size = 72
-        back_x_end = 821 + x_size
-        back_y_end = 907 + y_size
-        back = 821 <= x <= back_x_end and 907 <= y <= back_y_end
+        back_x_end = 816 + x_size
+        back_y_end = 897 + y_size
+        back = 816 <= x <= back_x_end and 897 <= y <= back_y_end
         return back
