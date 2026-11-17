@@ -114,17 +114,17 @@ class GameEngine:
         Returns:
             tuple: The updated (score, is_win) values.
         """
-        if self.key_state != KeyState.PAUSE:
+       # if self.key_state != KeyState.PAUSE:
 
-            is_win = self.game.pac_man(self.key_state)
-            if self.key_state == KeyState.LEVEL_UP:
-                self.key_state = KeyState.NOTHING
+        is_win = self.game.pac_man(self.key_state)
+        if self.key_state == KeyState.LEVEL_UP:
+            self.key_state = KeyState.NOTHING
 
-            if is_win:
-                score = self.game.score
-                self.screenstate = ScreenState.WIN_OR_LOSE
-                self.game.score = 0
-                return (score, is_win)
+        if is_win:
+            score = self.game.score
+            self.screenstate = ScreenState.WIN_OR_LOSE
+            self.game.score = 0
+            return (score, is_win)
 
         self.buttons.add_pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
         self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup

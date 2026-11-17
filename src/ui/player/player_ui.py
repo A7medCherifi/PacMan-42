@@ -220,8 +220,7 @@ class Player():
                     self.death_animation() 
                     ghost.freeze = True
                     if not self.is_pacman_death:
-                        #self.direction = None
-                        #key_state = None
+        
                         for g in ghosts:
                             g.freeze = False
                             self.ghost_core.respown_ghost(g)
@@ -232,12 +231,7 @@ class Player():
                         self.key = KeyState.NOTHING
                         self.flag = True
                         self.current_photo = self.photos.player_up_close
-                #     self.flag = False
-                # # else:
-                #     self.flag = True
-                        # for g in ghosts:
-        #print(self.score)     
-        # print(self.direction)
+   
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
             current_cell.has_gum = False
@@ -246,10 +240,12 @@ class Player():
 
         if current_cell.has_superpacgum:
             current_cell.has_superpacgum = False
+            self.score += self.game_data.points_per_super_pacgum
+            self.pacgum_time = time.time()
             if not ghost.runaway:
                 self.pacman_has_supergum = True
-                self.score += self.game_data.points_per_super_pacgum
-                self.pacgum_time = time.time()
+                # self.score += self.game_data.points_per_super_pacgum
+                #self.pacgum_time = time.time()
             #self.time_seted = True
             # self.score += game_data.get("points_per_super_pacgum", 50)
 

@@ -78,42 +78,45 @@ class Game:
         self.gum.valid_cells(self.grid, count_gums)
 
     def pac_man(self, key_state):
-        self.maze.run_maze()
-      #  self.live_score 
-        self.lives = self.player.check_if_pacman_died(self.ghosts.ghosts, self.lives)
-        self.player.play_pac_man(key_state, self.ghosts.ghosts, self.lives)
-        self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, self.player.pacman_has_supergum)
-        # if self.player.check_if_pacman_died(self.ghosts.ghosts):
-        #     self.lives = -1
-        # print(self.lives)
-        self.gum.putting_gums(self.grid)
+        if key_state != KeyState.PAUSE:
+            self.maze.run_maze()
+        #  self.live_score 
+            self.lives = self.player.check_if_pacman_died(self.ghosts.ghosts, self.lives)
+            self.player.play_pac_man(key_state, self.ghosts.ghosts, self.lives)
+            self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, self.player.pacman_has_supergum, key_state)
+            # if self.player.check_if_pacman_died(self.ghosts.ghosts):
+            #     self.lives = -1
+            # print(self.lives)
+            self.gum.putting_gums(self.grid)
 
 
-        if self.lives == 0 or self.game_stats.tim == 0:
+            if self.lives == 0 or self.game_stats.tim == 0:
+                
+                #self.player.death_animation(key_state, self.ghosts.ghosts, self.lives)
+                self.score += self.player.score
+                print("YOU LOSE !")
+                self.current_level = 1
+                return -1
+
+            if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
+                        self.score += self.player.score
+                        if self.current_level < self.max_level:
+                            self.game_stats.start_time = time.time()
+                            # print("j")
+                            self.current_level += 1
+                            self.build_maze()
+
+                        else:
+                            print("YOU WIN !")
+                            self.current_level = 1
+                            return 1
+
+
+
             
-            #self.player.death_animation(key_state, self.ghosts.ghosts, self.lives)
-            self.score += self.player.score
-            print("YOU LOSE !")
-            self.current_level = 1
-            return -1
-
-        if not self.gum.still_gums or key_state == KeyState.LEVEL_UP:
-                    self.score += self.player.score
-                    if self.current_level < self.max_level:
-                        self.game_stats.start_time = time.time()
-                        # print("j")
-                        self.current_level += 1
-                        self.build_maze()
-
-                    else:
-                        print("YOU WIN !")
-                        self.current_level = 1
-                        return 1
-
-
-
-        
-        pacman_position = self.player.get_pacman_position()
-        pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
-        self.ghosts.move_ghosts(pacman_position, pacman_pixel)
+            pacman_position = self.player.get_pacman_position()
+            pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
+            self.ghosts.move_ghosts(pacman_position, pacman_pixel)
+        else:
+             self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, self.player.pacman_has_supergum, key_state)
         return 0
