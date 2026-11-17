@@ -1,6 +1,7 @@
 import pygame
 from src.ui.maze.maze_ui import MazeUI
 from src.core.config.parsing import Parsing
+from src.states import KeyState
 import time
 
 class GameStats:
@@ -25,6 +26,7 @@ class GameStats:
         }
 
         self.numbe_width = pygame.image.load(f'assets/hud/hud_text/big/0.png').get_width() 
+        self.dot = pygame.image.load("assets/hud/hud_text/big/dot.png")
         self.colon = pygame.image.load("assets/hud/hud_text/labels/colon.png")
         self.panel_lives_width_height = (190, 118)
         self.panel_scores_width_height = (190, 250)
@@ -35,10 +37,11 @@ class GameStats:
         self.maze = maze
         self.parsing = parsing
         self.start_time = 0
+        self.pause_time = 0
         self.tim = 1
-        self.start_superpacgum = 0
-        self.flag = False
-        self.bar_offset = 0
+        self.nb_center_y = 0
+        # self.start_superpacgum = 0
+        
         #self.superpacgum = pygame.image.load("assets/gum/superpacgum_24.png")
         
     
@@ -47,8 +50,7 @@ class GameStats:
         # print(type(self.maze)
     
         self.score_px_x, self.score_px_y = (self.maze.px_x - self.panel_scores_width_height[0]) // 2 , self.maze.px_y + self.maze.h * 50 //2
-        #self.score_px_x, self.score_px_y = (self.maze.px_x - self.panel_scores_width_height[0]) // 2 , self.maze.px_y +( self.maze.h+1) * 50 //2
-        # print(self.maze.w)
+
         self.score_px_y = self.score_px_y - (self.panel_scores_width_height[1] // 2)
         self.screen.blit(self.panel_score, (self.score_px_x, self.score_px_y))
         self.score_px_x = self.score_px_x + self.panel_scores_width_height[0] // 2 - 66 //2 
@@ -76,14 +78,6 @@ class GameStats:
             else:
                 self.screen.blit(self.numbers[int(i)], ((self.score_px_x - 5) + d, self.score_px_y + 45))
             d += 25
-        #     numbe_width = self.numbe_width * len(str(scores))
-
-        #     number_x = self.score_px_x + (self.panel_scores_width_height[0] // 2 ) -  (numbe_width // 2)
-        #     # if len(str(scores)) >=6:
-        #     #     self.screen.blit(self.numbers[int(i)], ((number_x - 10)+ d, self.score_px_y + 45))
-        #     # else:
-        #     self.screen.blit(self.numbers[int(i)], (number_x+ d, self.score_px_y + 45))
-        #     d += self.numbe_width + 3
 
         
         self.screen.blit(self.time_image, (self.score_px_x, self.score_px_y + 175)) 
@@ -104,10 +98,33 @@ class GameStats:
     
     def get_power_time(self):
         p_y = self.live_px_y + 110
+        center_y = (p_y + self.panel_power.get_height() // 2) - (self.superpacgum.get_height() // 2)
+        self.nb_center_y = (p_y + self.panel_power.get_height() // 2) - (self.numbers[0].get_height() // 2)
         self.screen.blit(self.panel_power, (self.live_px_x, p_y))
-        self.screen.blit(self.superpacgum, (self.live_px_x + 17, (p_y + self.panel_power.get_height() // 2) - self.superpacgum.get_height() // 2))
-        #self.screen.blit(self.power , (self.live_px_x + 40, self.live_px_y +127))
-    
+        self.screen.blit(self.superpacgum, (self.live_px_x + 17, center_y))
+        # self.screen.blit(self.numbers[0], (self.live_px_x + 105, self.nb_center_y - 1  ) )
+        # self.screen.blit(self.dot, (self.live_px_x + 130, self.nb_center_y - 2) )
+        # self.screen.blit(self.numbers[2], (self.live_px_x + 138, self.nb_center_y - 1  ) )
+        #self.screen.blit(self.power , (self.live_px_x + 40, self.live_px_y +127))\
+
+    def super_pacgum_timer(self, start_superpacgum, has_superpacgum):
+            if has_superpacgum:
+                remain = time.time() - start_superpacgum
+                time_now = f"{max(0.0, 10 - remain):.1f}"
+                second, ms = time_now.split('.')
+                if int(second) == 10:
+                        self.screen.blit(self.numbers[1], (self.live_px_x + 90, self.nb_center_y - 1  ) )
+                        self.screen.blit(self.numbers[0], (self.live_px_x + 105, self.nb_center_y - 1  ) )
+                        self.screen.blit(self.numbers[0], (self.live_px_x + 138, self.nb_center_y - 1  ) )
+                else:
+                    self.screen.blit(self.numbers[int(second)], (self.live_px_x + 105, self.nb_center_y - 1  ) )
+                    self.screen.blit(self.dot, (self.live_px_x + 130, self.nb_center_y - 2) )
+                    self.screen.blit(self.numbers[int(ms)], (self.live_px_x + 138, self.nb_center_y - 1  ) )
+            else:
+                self.screen.blit(self.numbers[0], (self.live_px_x + 105, self.nb_center_y - 1  ) )
+                self.screen.blit(self.dot, (self.live_px_x + 130, self.nb_center_y - 2) )
+                self.screen.blit(self.numbers[0], (self.live_px_x + 138, self.nb_center_y - 1  ) )
+
     
     def blitting_hearts(self, lives):
         if lives == 3:
@@ -131,48 +148,42 @@ class GameStats:
         else:
             self.screen.blit(self.infinity, (self.live_px_x + 65 , self.live_px_y + 50))
 
-    def timer(self):
+    def timer(self, key_state):
+        if key_state == KeyState.PAUSE:
+            if self.pause_time == 0:
+                self.pause_time =  time.time()
+        else:
+            if self.pause_time != 0:
+                self.start_time += time.time() - self.pause_time
+                self.pause_time = 0
+            t = time.time()  - self.start_time
+            self.tim = self.parsing.level_max_time  - int(t)
+            minute = self.tim // 60
+            second = self.tim % 60
 
-        t = time.time()  - self.start_time
-        self.tim = self.parsing.level_max_time  - int(t)
-        minute = self.tim // 60
-        second = self.tim % 60
-       # print("ugif")
-        # print(time)
-        for j in str(minute):
-           # print("hiu")
-            # print(j)
-            self.screen.blit(self.numbers[int(j)], ((self.score_px_x - 10) , self.score_px_y + 200))
-            self.screen.blit(self.colon, ((self.score_px_x + 18) , self.score_px_y + 205))
-            d = 0
-            for i in str(second):
-                if len(str(second)) == 1:
-                    self.screen.blit(self.numbers[0], ((self.score_px_x + 33), self.score_px_y + 200))
-                    self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + 25, self.score_px_y + 200))
-                else:
-                    self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + d, self.score_px_y + 200))
+            for j in str(minute):
+        
+                self.screen.blit(self.numbers[int(j)], ((self.score_px_x - 10) , self.score_px_y + 200))
+                self.screen.blit(self.colon, ((self.score_px_x + 18) , self.score_px_y + 205))
+                d = 0
+                for i in str(second):
+                    if len(str(second)) == 1:
+                        self.screen.blit(self.numbers[0], ((self.score_px_x + 33), self.score_px_y + 200))
+                        self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + 25, self.score_px_y + 200))
+                    else:
+                        self.screen.blit(self.numbers[int(i)], ((self.score_px_x + 33) + d, self.score_px_y + 200))
 
-                d += 25
-        # else
+                    d += 25
+        
 
 
-    # def blittin_bars(self, has_supergum):
-            
-    #         if has_supergum and not self.flag:
-    #             self.start_superpacgum = time.time()
-    #             self.flag = True
-    #         if time.time() - self.start_superpacgum <= 1:
-    #             self.screen.blit(self.power_bar, (self.live_px_x + self.bar_offset, self.live_px_y + 160))   
 
-    #         if time.time() - self.start_superpacgum <= 2:
-    #             self.screen.blit(self.power_bar, (self.live_px_x + self.bar_offset, self.live_px_y + 160))   
-    #             self.screen.blit(self.power_bar, (self.live_px_x + self.bar_offset, self.live_px_y + 160))   
     
-    def blitting_score_live(self, lives, levels, scores, has_superpacgum):
+    def blitting_score_live(self, lives, levels, scores, key_state, start_super_pacgum, has_superpacgum):
         self.get_start_score(levels, scores)
         self.get_live_score()
         self.get_power_time() 
         self.blitting_hearts(lives)
-        # self.blittin_bars(has_superpacgum)
-        self.timer()
+        self.super_pacgum_timer(start_super_pacgum, has_superpacgum)
+        self.timer(key_state)
         
