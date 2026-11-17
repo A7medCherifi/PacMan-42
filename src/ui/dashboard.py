@@ -5,13 +5,14 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
 
 from src.ui.buttons import Buttons
+from src.ui.popups.popups import Fonts
 from src.states import KeyState, HoverState
 
 
 class ValidateJSON(BaseModel):
     model_config = ConfigDict(strict=True)
     username: str = Field(max_length=10)
-    score: int = Field(ge=0, le=1000000000000000000000000000)
+    score: int = Field(ge=0, le=1000000000000000000)
 
 
 def validate_json(data):
@@ -24,7 +25,6 @@ def validate_json(data):
 
     results = {}
     for username, score in data.items():
-        print(username, score)
         try:
             ValidateJSON(username=username, score=score)
             results.update({username: score})
@@ -38,7 +38,7 @@ class Dashboard():
     def __init__(self, screen):
         self.screen = screen
         self.buttons = Buttons()
-        self.font = pygame.font.Font(None, 50)
+        self.font = Fonts().chars_input
         self.data = {}
 
     def add_scores_users(self):
@@ -65,20 +65,24 @@ class Dashboard():
         if self.data is None:
             return
 
-        users = sorted(self.data, key=lambda item: self.data[item], reverse=True)
-        name_start_x = 585
+        users = sorted(self.data, key=lambda item: self.data.get(item ,0), reverse=True)
         score_start_x = 1425
-        start_y = 292
+        start_y = 293
         user_y = 56
 
         for user in users[:10]:
-            name = self.font.render(user, False, (216, 212, 211))
-            self.screen.blit(name, (name_start_x, start_y))
+            name_start_x = 585
+            for char in user.upper():
+                img = self.font.get(char, ' ')
+                self.screen.blit(img, (name_start_x, start_y))
+                name_start_x += 25
 
-            num = str(self.data[user])
-            score = self.font.render(num, False, (216, 212, 211))
-            score_width = score.get_width()
-            self.screen.blit(score, (score_start_x - score_width, start_y))
+            number = str(self.data.get(user, 0))
+            start_x = score_start_x - (len(number) * 25)
+            for num in number:
+                digit = self.font.get(num, ' ')
+                self.screen.blit(digit, (start_x, start_y))
+                start_x += 25
 
             start_y += user_y
 

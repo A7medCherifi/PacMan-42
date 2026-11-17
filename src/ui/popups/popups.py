@@ -5,16 +5,31 @@ from src.ui.buttons import Buttons
 from src.states import KeyState, HoverState
 
 
+class Fonts:
+    def __init__(self):
+        __upper_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        __digits = "0123456789"
+
+        self.chars_input = {}
+        self.chars_input[' '] = pygame.image.load('assets/fonts/space.png')
+        for char in __upper_chars:
+            self.chars_input[char] = pygame.image.load(f'assets/fonts/upper/{char}.png')
+
+        for num in __digits:
+            self.chars_input[num] = pygame.image.load(f'assets/fonts/digits/{num}.png')
+
+
 class Popups(PausePOP):
     def __init__(self, screen):
         super().__init__(screen)
         self.screen = screen
         self.buttons = Buttons()
+        self.font = Fonts().chars_input
         self.backgrounnd = pygame.image.load('assets/popups/popup_bg.jpg')
         self.popup_win = pygame.image.load('assets/popups/popup_win.png')
         self.popup_lose = pygame.image.load('assets/popups/popup_lose.png')
-        self.font = pygame.font.Font(None, 50) 
-    
+
+
     def draw_last_popup(self, state, user_text, score, is_win):
         start_x = (1920 - 752) // 2
         start_y = (1080 - 744) // 2
@@ -29,13 +44,17 @@ class Popups(PausePOP):
         self.add_user_input(user_text, score)
 
     def add_user_input(self, user_text, score):
-        text = self.font.render(user_text, False, (216, 212, 211))
-        self.screen.blit(text, (758, 668))
-       
-        number = self.font.render(str(score), False, (216, 212, 211))
-        start_x = 1194
-        num_width = number.get_width()
-        self.screen.blit(number, (start_x - num_width, 492)) 
+        start_x = 758
+        for char in user_text:
+            img = self.font[char]
+            self.screen.blit(img, (start_x, 668))
+            start_x += 25
+
+        start_x = 1194 - (len(str(score)) * 25)
+        for num in str(score):
+            number = self.font[num]
+            self.screen.blit(number, (start_x, 492))
+            start_x += 25
 
     def check_last_popup_buttons(self, key_state, hover_state, event):
         x, y = pygame.mouse.get_pos()
