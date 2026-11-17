@@ -121,12 +121,12 @@ class GameEngine:
         if self.key_state == KeyState.LEVEL_UP:
             self.key_state = KeyState.NOTHING
 
-            if is_win:
-                score = self.game.score
-                self.screenstate = ScreenState.WIN_OR_LOSE
-                self.game.score = 0
-                self.game.live_score = 0
-                return (score, is_win)
+        if is_win:
+            score = self.game.score
+            self.screenstate = ScreenState.WIN_OR_LOSE
+            self.game.score = 0
+            self.game.live_score = 0
+            return (score, is_win)
 
         self.buttons.add_pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
         self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
