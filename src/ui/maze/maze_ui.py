@@ -44,7 +44,6 @@ class MazeUI(MazeCore):
                 if with_grid:
                     self.grid.append(grid_row)
 
-    # =========== Private Methods ===========
     def __draw_background(self, px):
         """Draw the background of the maze only"""
         dark_background_color = (31, 18, 35)

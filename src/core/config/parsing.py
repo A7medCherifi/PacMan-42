@@ -8,11 +8,11 @@ import json
 def check_int_validation(key, value, max, min, default):
     """Check the value if its valid return it or return its default"""
     if isinstance(value, bool) or not isinstance(value, int):
-        print(f"[config] value must be 'int', tok default: {default}")
+        print(f"[config] '{key}' value must be 'int', tok default: {default}")
         return default
 
     if value > max or value < min:
-        print(f"[config] '{key}' must be between {max} and {min}, tok default: {default}")
+        print(f"[config] '{key}' must be between {min} and {max}, tok default: {default}")
         return default
 
     return value
@@ -21,11 +21,11 @@ def check_int_validation(key, value, max, min, default):
 class ValidConfig(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    points_per_pacgum: int = 50
-    points_per_super_pacgum: int = 200
+    points_per_pacgum: int = 100
+    points_per_super_pacgum: int = 250
     points_per_ghost: int = 500
     seed: int = 42
-    level_max_time: int = 90
+    level_max_time: int = 60
 
     @field_validator('points_per_pacgum', mode='before')
     @classmethod
@@ -71,7 +71,7 @@ class Parsing:
         try:
             with open(path, 'r') as file:
                 data = file.read()
-        except PermissionError:
+        except OSError:
             raise ParsingError("Cant read config.json")
 
         config_input = []

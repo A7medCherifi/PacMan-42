@@ -70,6 +70,7 @@ class GameEngine:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     self.key_state = KeyState.NOTHING
+                    self.hover_state = HoverState.NO_HOVER
                     self.screenstate = ScreenState.MENU_WINDOW
 
     def __display_menu_window(self, event):
@@ -120,11 +121,12 @@ class GameEngine:
         if self.key_state == KeyState.LEVEL_UP:
             self.key_state = KeyState.NOTHING
 
-        if is_win:
-            score = self.game.score
-            self.screenstate = ScreenState.WIN_OR_LOSE
-            self.game.score = 0
-            return (score, is_win)
+            if is_win:
+                score = self.game.score
+                self.screenstate = ScreenState.WIN_OR_LOSE
+                self.game.score = 0
+                self.game.live_score = 0
+                return (score, is_win)
 
         self.buttons.add_pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
         self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
@@ -338,6 +340,7 @@ class GameEngine:
                     score = 0
                     is_win = 0
                     self.game.score = 0
+                    self.game.live_score = 0
                     self.game.current_level = 1
                     self.game.build_maze()
                     self.screenstate = ScreenState.MAZE_ON

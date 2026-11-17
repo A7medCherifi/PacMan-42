@@ -28,11 +28,8 @@ class MazeCore(Cell):
 
     def _get_start_maze_position(self, width, height):
         """Get the start pixel of the maze"""
-        try:
-            px_x = (1920 // 2) - width //2            # Start of the maze (Prosition X)
-            px_y = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
-        except ValueError:
-            raise MazeError('Invalid width or height numbers!')
+        px_x = (1920 // 2) - width // 2            # Start of the maze (Prosition X)
+        px_y = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
 
         return (px_x, px_y)
 

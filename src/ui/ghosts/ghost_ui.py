@@ -40,7 +40,7 @@ class GhostUI(GhostCore):
         for ghost in self.ghosts:
 
             direction = ghost.direction
-            if ghost.died_animation and ghost.runaway:
+            if ghost.died_animation:
                 self.screen.blit(ghost.died_img, ghost.next_frame)
 
             elif ghost.freeze and ghost.freeze_anm:
