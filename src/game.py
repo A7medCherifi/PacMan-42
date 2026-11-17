@@ -20,6 +20,7 @@ class Game:
         self.max_level = 10
         self.current_level = 1
         self.game_stats = GameStats(self.maze, screen, self.parsing)
+        self.pause_start = 0
         
         self.lives: int = 3
         self.live_score = 0
@@ -78,11 +79,22 @@ class Game:
         self.gum.valid_cells(self.grid, count_gums)
 
     def pac_man(self, key_state):
-        if key_state != KeyState.PAUSE:
+        if key_state == KeyState.PAUSE:
+            if self.pause_start == 0:
+                self.pause_start = time.time()
+        elif self.pause_start != 0:
+            d = time.time() - self.pause_start
+            self.pause_start = 0
+            self.game_stats.start_time += d         
+            if self.player.pacman_has_supergum:
+                self.player.pacgum_time += d 
+            if self.player.is_pacman_death:
+                self.player.death_time += d          
+        else:
             self.maze.run_maze()
 
             self.lives = self.player.check_if_pacman_died(self.ghosts.ghosts, self.lives)
-            self.player.play_pac_man(key_state, self.ghosts.ghosts, self.lives)
+            self.player.play_pac_man(key_state, self.ghosts.ghosts)
             self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, key_state, self.player.pacgum_time, self.player.pacman_has_supergum)
 
             self.gum.putting_gums(self.grid)
@@ -113,6 +125,6 @@ class Game:
             pacman_position = self.player.get_pacman_position()
             pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
             self.ghosts.move_ghosts(pacman_position, pacman_pixel)
-        else:
-             self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, key_state)
+        # else:
+        #      self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, key_state, self.player.pacgum_time, self.player.pacman_has_supergum)
         return 0
