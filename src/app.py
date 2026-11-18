@@ -156,6 +156,15 @@ class GameEngine:
         except OSError as e:
             print(f"ERROR, Could not save the score: {e}")
 
+    def __key_to_char(self, key):
+        if pygame.K_a <= key <= pygame.K_z:
+            return chr(key).upper()
+        if pygame.K_0 <= key <= pygame.K_9:
+            return chr(key)
+        if key == pygame.K_SPACE:
+            return " "
+        return ""
+
     def __take_input_from_user(self, event, user_name, score, is_win):
         """Handle keyboard input for typing the player name.
 
@@ -181,7 +190,7 @@ class GameEngine:
                 return user_name
 
             else:
-                char = event.unicode
+                char = self.__key_to_char(event.key)
                 if re.fullmatch(r"[a-zA-Z0-9 ]", char):
                     user_name += char
 
@@ -312,9 +321,6 @@ class GameEngine:
                 for event in pygame.event.get():
                     self.__check_exit_window(event)
                     self.__check_if_esc_clicked(event)
-                    if event.type == pygame.MOUSEBUTTONDOWN:
-                        x , y = pygame.mouse.get_pos()
-                        print(x, y)
                     if self.screenstate == ScreenState.MENU_WINDOW:
                         self.__display_menu_window(event)
 

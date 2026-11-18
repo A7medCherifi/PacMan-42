@@ -125,6 +125,5 @@ class Game:
             pacman_position = self.player.get_pacman_position()
             pacman_pixel = (self.player.pacman_px_x, self.player.pacman_px_y)
             self.ghosts.move_ghosts(pacman_position, pacman_pixel)
-        # else:
-        #      self.game_stats.blitting_score_live(self.lives, self.current_level, self.live_score + self.player.score, key_state, self.player.pacgum_time, self.player.pacman_has_supergum)
+
         return 0
