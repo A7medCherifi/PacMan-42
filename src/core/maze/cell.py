@@ -1,5 +1,7 @@
+from typing import Tuple
+
 class Cell:
-    def __init__(self):
+    def __init__(self) -> None:
         self.cell_size = 50      # size of the whole cell
         self.cell_space = 45     # Size of the inside cell
         self.wall_size = 5       # size of the wall

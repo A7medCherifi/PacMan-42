@@ -5,7 +5,9 @@ description = "Pac-man project"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "flake8>=7.5.0",
     "mazegenerator",
+    "mypy>=2.4.1",
     "pillow>=13.0.0",
     "pydantic>=2.14.1",
     "pygame>=2.6.1",
