@@ -4,13 +4,26 @@ from src.states import KeyState, HoverState
 
 
 class PausePOP:
+    """The pause popup and its Resume and Exit buttons."""
+
     def __init__(self, screen):
+        """Load the pause popup images.
+
+        Args:
+            screen: The surface used for drawing.
+        """
         self.screen = screen
         self.buttons = Buttons()
         self.backgrounnd = pygame.image.load('assets/popups/popup_bg.jpg')
         self.popup_pause = pygame.image.load('assets/popups/popup_pause.png')
 
     def draw_pause_popup(self, key_state, hover_state):
+        """Draw the pause popup if the game is paused.
+
+        Args:
+            key_state: The current key state.
+            hover_state: The current hover state.
+        """
         if key_state != KeyState.PAUSE:
             return
 
@@ -22,6 +35,17 @@ class PausePOP:
         self.buttons.add_pause_popup_buttons(hover_state, self.screen)
 
     def check_pause_popup_buttons(self, key_state, hover_state, event):
+        """Handle hover and click of the Resume and Exit buttons.
+
+        Args:
+            key_state: The current key state.
+            hover_state: The current hover state.
+            event: The pygame event.
+
+        Returns:
+            tuple: The updated (key_state, hover_state, is_exit), if
+            is_exit is True if the Exit button was clicked.
+        """
         is_exit = False
         if key_state != KeyState.PAUSE:
             return (key_state, hover_state, is_exit)
@@ -48,7 +72,16 @@ class PausePOP:
 
     @staticmethod
     def check_pause_button(key_state, hover_state, event):
-        """Check if you clicked on the button to pause the game"""
+        """Handle hover and click of the pause button in the corner.
+
+        Args:
+            key_state: The current key state.
+            hover_state : The current hover state.
+            event: The pygame event.
+
+        Returns:
+            tuple: The updated (key_state, hover_state).
+        """
         if key_state == KeyState.PAUSE:
             return (key_state, hover_state)
 
@@ -70,6 +103,15 @@ class PausePOP:
 
     @staticmethod
     def check_exit_button(x, y):
+        """Check if the mouse is over the Exit button of the pause popup.
+
+        Args:
+            x : The mouse X position.
+            y: The mouse Y position.
+
+        Returns:
+            bool: True if the mouse is over the button, False otherwise.
+        """
         x_size = 288
         y_size = 72
 
@@ -80,6 +122,15 @@ class PausePOP:
 
     @staticmethod
     def check_resume_button(x, y):
+        """Check if the mouse is over the Resume button of the pause popup.
+
+        Args:
+            x: The mouse X position.
+            y: The mouse Y position.
+
+        Returns:
+            bool: True if the mouse is over the button, False otherwise.
+        """
         x_size = 288
         y_size = 72
 

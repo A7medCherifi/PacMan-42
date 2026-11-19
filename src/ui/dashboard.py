@@ -10,12 +10,28 @@ from src.states import KeyState, HoverState
 
 
 class ValidateJSON(BaseModel):
+    """Pydantic model used to validate one score entry.
+
+    Attributes:
+        username (str): The player name .
+        score (int): The player score.
+    """
+
     model_config = ConfigDict(strict=True)
+
     username: str = Field(max_length=10)
     score: int = Field(ge=0, le=1000000000000000000)
 
 
 def validate_json(data):
+    """Keep only the valid username/score entries of the scores data.
+
+    Args:
+        data: dict of username and its score.
+
+    Returns:
+        dict: The valid dict
+    """
     if not data:
         return {}
 
@@ -34,15 +50,27 @@ def validate_json(data):
     return results
 
 
-class Dashboard():
+class Dashboard:
+    """Load, save and display the best scores of the players."""
+
     def __init__(self, screen):
+        """Initialize the dashboard.
+
+        Args:
+            screen: The surface used for drawing.
+        """
         self.screen = screen
         self.buttons = Buttons()
         self.font = Fonts().chars_input
         self.data = {}
 
     def add_scores_users(self):
-        path = Path('data/scores/scores.json')
+        """Load and validate the scores from the scores JSON file.
+
+        Sets self.data to the valid scores, or to None if no valid
+        score was found.
+        """
+        path =Path('data/scores/scores.json')
         if not path.exists():
             return
 
@@ -59,13 +87,14 @@ class Dashboard():
             return
 
     def display_users_dashboard(self):
+        """Draw the top 10 players and their scores on the screen."""
         if not self.data and self.data is not None:
             self.add_scores_users()
 
         if self.data is None:
             return
 
-        users = sorted(self.data, key=lambda item: self.data.get(item ,0), reverse=True)
+        users = sorted(self.data, key=lambda item: self.data[item], reverse=True)
         score_start_x = 1425
         start_y = 293
         user_y = 56
@@ -73,21 +102,34 @@ class Dashboard():
         for user in users[:10]:
             name_start_x = 585
             for char in user.upper():
-                img = self.font.get(char, ' ')
+                img = self.font.get(char)
+                if not img:
+                    continue
                 self.screen.blit(img, (name_start_x, start_y))
                 name_start_x += 25
 
             number = str(self.data.get(user, 0))
             start_x = score_start_x - (len(number) * 25)
             for num in number:
-                digit = self.font.get(num, ' ')
+                digit = self.font.get(num)
+                if not digit:
+                    continue
                 self.screen.blit(digit, (start_x, start_y))
                 start_x += 25
 
             start_y += user_y
 
     def save_json(self, user_name, score):
-        path = Path('data/scores/scores.json')
+        """Save the player score in the scores JSON file.
+
+        The score is saved only if it is valid, and only the best score
+        of each player is kept.
+
+        Args:
+            user_name: The player name.
+            score: The player score.
+        """
+        path =Path('data/scores/scores.json')
         path.parent.mkdir(parents=True, exist_ok=True)
 
         data = {}
@@ -115,6 +157,16 @@ class Dashboard():
             json.dump(data, f, indent=4)
 
     def check_dashboard_back_button(self, key_state, hover_state, event):
+        """Handle hover and click of the Back button of the scores window.
+
+        Args:
+            key_state: The current key state.
+            hover_state : The current hover state.
+            event : The pygame event.
+
+        Returns:
+            tuple: The updated (key_state, hover_state).
+        """
         x, y = pygame.mouse.get_pos()
         back_b = self.check_back_button(x, y)
         if event.type == pygame.MOUSEMOTION:
@@ -130,6 +182,15 @@ class Dashboard():
 
     @staticmethod
     def check_back_button(x, y):
+        """Check if the mouse is over the Back button.
+
+        Args:
+            x: The mouse X position.
+            y: The mouse Y position.
+
+        Returns:
+            bool: True if the mouse is over the button, False if not.
+        """
         x_size = 288
         y_size = 72
         back_x_end = 816 + x_size

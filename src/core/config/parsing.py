@@ -6,7 +6,18 @@ import json
 
 
 def check_int_validation(key, value, max, min, default):
-    """Check the value if its valid return it or return its default"""
+    """Check value of attributes and printing the config miss in case.
+
+    Args:
+        key: The name of the config key
+        value: The value number.
+        max: The max value.
+        min: The min value.
+        default: The default value if not valid.
+
+    Returns:
+        int: The valid value.
+    """
     if isinstance(value, bool) or not isinstance(value, int):
         print(f"[config] '{key}' value must be 'int', tok default: {default}")
         return default
@@ -19,6 +30,7 @@ def check_int_validation(key, value, max, min, default):
 
 
 class ValidConfig(BaseModel):
+    """Pars the config file using pydantic model."""
     model_config = ConfigDict(extra="ignore")
 
     points_per_pacgum: int = 100
@@ -30,40 +42,89 @@ class ValidConfig(BaseModel):
     @field_validator('points_per_pacgum', mode='before')
     @classmethod
     def validate_points_pacgum(cls, pacgum):
-        """Validate the Points_per_pacgum attribute and return valid or default value"""
+        """Check the value given of points_per_pacgum.
+
+        Args:
+            pacgum: points_per_pacgum attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('points_per_pacgum', pacgum, 200, 10, 100)
     
     @field_validator('points_per_super_pacgum', mode='before')
     @classmethod
     def validate_points_super(cls, super_pacgum):
-        """Validate the points_per_super_pacgum and return valid or default value"""
+        """Check the value given of points_per_super_pacgum.
+
+        Args:
+            super_pacgum: points_per_super_pacgum attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('points_per_super_pacgum', super_pacgum, 500, 200, 250)
 
     @field_validator('points_per_ghost', mode='before')
     @classmethod
     def validate_points_ghost(cls, ghost):
-        """Validate the Points_per_ghost attribute and return valid or default value"""
+        """Check the value given of points_per_ghost.
+
+        Args:
+            ghost: points_per_ghost attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('points_per_ghost', ghost, 800, 500, 500)
     
     @field_validator('seed', mode='before')
     @classmethod
     def validate_seed(cls, seed):
-        """Validate the seed attribute and return valid or default value"""
+        """Check the value given of seed.
+        
+        Args:
+            seed: seed attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('seed', seed, 10000, 0, 42)
 
     @field_validator('level_max_time', mode='before')
     @classmethod
     def validate_level_time(cls, level_max_time):
-        """Validate the level_max_time attribute and return valid or default value"""
+        """Check the value given of level_max_time.
+     
+        Args:
+            level_max_time: level_max_time attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('level_max_time', level_max_time, 300, 10, 60)
 
 
 class Parsing:
+    """Read the config file and turn a ValidConfig object."""
+
     def __init__(self, config):
+        """intialize the config file.
+
+        Args:
+            config: The path to the JSON config file.
+        """
         self.config = config
 
     def parse_config(self):
-        """Parse the config file using pydantic"""
+        """Parse the config file.
+
+        Returns:
+            ValidConfig: pydantic object.
+
+        Raises:
+            ParsingError: rais error if something went wrong.
+        """
         path = Path(self.config)
         if not path.exists() or path.suffix != '.json':
             raise ParsingError("Invalid config file!")

@@ -2,11 +2,19 @@ import pygame
 from typing import List
 
 from src.core import MazeCore, Cell
-from src.errors import MazeError
 
 
 class MazeUI(MazeCore):
+    """Draw the maze on the screen and build its grid of cells."""
+
     def __init__(self, width, height, screen:pygame.Surface):
+        """Initialize the maze UI.
+
+        Args:
+            width: Number of cells per row.
+            height: Number of rows.
+            screen: The surface used for drawing.
+        """
         super().__init__(width, height)
 
         self.screen = screen
@@ -20,12 +28,22 @@ class MazeUI(MazeCore):
         self.grid: List[List[Cell]] = []
 
     def run_maze(self, with_grid=False):
-        """The function who builds the maze"""
+        """Draw the game background and then the maze.
+
+        Args:
+            with_grid: If True, also rebuild the grid of
+                Cell objects. Defaults to False.
+        """
         self.screen.blit(self.background, (0, 0))
         self.draw_maze(with_grid)
 
     def draw_maze(self, with_grid):
-        """Draw the maze"""
+        """Draw the maze background and the walls of every cell.
+
+        Args:
+            with_grid: If True, rebuild self.grid with the
+                Cell objects of the maze.
+        """
         if with_grid:
             self.grid = []
 
@@ -45,7 +63,11 @@ class MazeUI(MazeCore):
                     self.grid.append(grid_row)
 
     def __draw_background(self, px):
-        """Draw the background of the maze only"""
+        """Draw the background of the maze only.
+
+        Args:
+            px: The pixel array of the screen.
+        """
         dark_background_color = (31, 18, 35)
         self.width, self.height = self._get_maze_size()
         self.px_x, self.px_y = self._get_start_maze_position(
@@ -58,7 +80,19 @@ class MazeUI(MazeCore):
         ] = dark_background_color
 
     def __draw_cell_walls(self, px, cell, x, y, with_grid):
-        """Draw walls of each Cell"""
+        """Draw the walls of one cell and create its Cell object.
+
+        Args:
+            px: The pixel array of the screen.
+            cell: The hex value of the cell (bits for each wall).
+            x: Column index of the cell.
+            y: Row index of the cell.
+            with_grid: If True, return the created Cell object.
+
+        Returns:
+            Cell or None: The Cell object if with_grid is True,
+            else None.
+        """
         cell_obj = Cell()
 
         thick = self.wall_size

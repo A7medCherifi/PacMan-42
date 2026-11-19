@@ -1,7 +1,28 @@
 from typing import Tuple
 
 class Cell:
+    """A single cell of the maze grid with its position and walls.
+
+    Attributes:
+        cell_size (int): Size of the whole cell in pixels.
+        cell_space (int): Size of the inside of the cell in pixels.
+        wall_size (int): Thickness of the wall in pixels.
+        start_x (int): Start X pixel of the cell on the screen.
+        start_y (int): Start Y pixel of the cell on the screen.
+        end_x (int): End X pixel of the cell on the screen.
+        end_y (int): End Y pixel of the cell on the screen.
+        x (int): Column index of the cell in the grid.
+        y (int): Row index of the cell in the grid.
+        direction (str): Direction associated with the cell.
+        coordinates (tuple): The (x, y) grid coordinates of the cell.
+        is_42 (bool): True if the cell is part of the "42" pattern.
+        has_gum (bool): True if the cell holds a pac-gum.
+        has_superpacgum (bool): True if the cell holds a super pac-gum.
+        walls (dict): Wall state per side (True = open, False = closed).
+    """
+
     def __init__(self) -> None:
+        """Initialize a cell with default sizes, position and open walls."""
         self.cell_size = 50      # size of the whole cell
         self.cell_space = 45     # Size of the inside cell
         self.wall_size = 5       # size of the wall
@@ -25,20 +46,33 @@ class Cell:
         }
 
     def center_item(self, item_size):
-        """
-        Give you the correct pixel where the item (Pac-man & Ghost)
-        should start at based on the size of your item and the cell
-        position
+        """Get the pixel where an item should be drawn to be centered.
+
+        Gives the correct pixel where the item (Pac-man & Ghost)
+        should start at based on the size of the item and the cell
+        position.
+
+        Args:
+            item_size (int): Size of the item in pixels.
+
+        Returns:
+            tuple: The (x, y) pixel position where the item starts.
         """
         item_position = self.wall_size + (self.cell_space - item_size) // 2
         return (self.start_x + item_position, self.start_y + item_position)
 
     def check_is_wall_open(self, wall: str):
-        """
-        Check if s specific wall is open or not (True=Open, False=Close)
+        """Check if a specific wall of the cell is open or not.
+
+        Args:
+            wall (str): The wall side ('top', 'right', 'bottom', 'left').
+
+        Returns:
+            bool: True if the wall is open, False if it is closed or
+            the wall name is invalid.
         """
         try:
             is_open = self.walls[wall]
             return is_open
-        except (KeyError, Exception):
+        except KeyError:
             return False

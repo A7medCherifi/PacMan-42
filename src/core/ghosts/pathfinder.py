@@ -1,12 +1,26 @@
-from collections import deque
 import random
 
 
 class PathFinder:
+    """Find the paths the ghosts follow inside the maze."""
+
     def __init__(self):
+        """Initialize the path finder with an empty grid."""
         self.grid = []
 
-    def get_random_path(self, ghost, target):
+    def get_random_path(self, ghost, target, grid):
+        """Get a random neighbor cell for the ghost to move to.
+
+        Args:
+            ghost: The ghost to move.
+            target: The cell where Pac-Man is.
+            grid: The 2D list of Cell objects of the maze.
+
+        Returns:
+            list: A list with one random neighbor Cell, or an empty list
+            if the ghost is already on the target.
+        """
+        self.grid = grid
         if ghost.id in [1, 3]:
             ghost.speed = 3
         else:
@@ -20,6 +34,19 @@ class PathFinder:
         return [next_position]
 
     def get_longest_path(self, ghost, pacman_cell, grid):
+        """Get the next cell that takes the ghost away from Pac-Man.
+
+        If the ghost is far enough (more than 5 cells) it moves randomly,
+        otherwise it picks the neighbor with the biggest distance.
+
+        Args:
+            ghost: The ghost that runs away.
+            pacman_cell: The cell where Pac-Man is.
+            grid: The 2D list of Cell objects of the maze.
+
+        Returns:
+            list: A list with the next Cell to move to.
+        """
         self.grid = grid
         ghost.speed = 2
 
@@ -39,6 +66,17 @@ class PathFinder:
         return [next_position]
 
     def get_shortest_path(self, ghost, target, grid):
+        """Get the shortest path from the ghost to the target using BFS.
+
+        Args:
+            ghost: The ghost that chases.
+            target: The cell where Pac-Man is.
+            grid: The 2D list of Cell objects of the maze.
+
+        Returns:
+            list: The cells of the path (without the start cell), or an
+            empty list if the ghost is on the target or no path exists.
+        """
         self.grid = grid
         current = ghost.current_position
         if ghost.id in [1, 3]:
@@ -47,13 +85,13 @@ class PathFinder:
             ghost.speed = 2
 
         visited = {current: None}
-        queue = deque([current])
+        queue = [current]
 
         if target.coordinates == current.coordinates:
             return []
 
         while queue:
-            current = queue.popleft()
+            current = queue.pop(0)
 
             neighbors = self.__get_neighbors(current)
             for neighbor in neighbors:
@@ -68,6 +106,16 @@ class PathFinder:
         return []
 
     def __get_valid_path(self, visited, target):
+        """Rebuild the path from the BFS parents dictionary.
+
+        Args:
+            visited: Maps each visited Cell to its parent Cell.
+            target: The last cell of the path.
+
+        Returns:
+            list: The cells from the start to the target, without the
+            start cell.
+        """
         path = []
         current = target
         while current:
@@ -78,6 +126,14 @@ class PathFinder:
         return path[1:]
 
     def __get_neighbors(self, current_cell):
+        """Get the neighbor cells that can be reached from a cell.
+
+        Args:
+            current_cell: The cell to get the neighbors of.
+
+        Returns:
+            list: The reachable neighbor Cells (no wall between them).
+        """
         x, y = current_cell.coordinates
 
         neighbors = []
@@ -104,11 +160,19 @@ class PathFinder:
         return neighbors
 
     def __get_pacman_distances(self, pacman_cell):
+        """Get the distance of every reachable cell from Pac-Man using BFS.
+
+        Args:
+            pacman_cell: The cell where Pac-Man is.
+
+        Returns:
+            dict: Maps each reachable Cell to its distance from Pac-Man.
+        """
         distances = {pacman_cell: 0}
-        queue = deque([pacman_cell])
+        queue = [pacman_cell]
 
         while queue:
-            current = queue.popleft()
+            current = queue.pop(0)
 
             neighbors = self.__get_neighbors(current)
             for neighbor in neighbors:

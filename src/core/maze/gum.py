@@ -2,7 +2,15 @@ import pygame
 import random
 
 class Gum:
+    """Place and draw the pac-gums and super pac-gums on the maze."""
+
     def __init__(self, screen: pygame.Surface, maze):
+        """Load the gum images and store the maze dimensions.
+
+        Args:
+            screen (pygame.Surface): The surface used for drawing.
+            maze: The maze object, used for its width (w) and height (h).
+        """
         self.gum_photo = pygame.image.load("assets/gum/pacgum_12.png")
         self.super_gum_photo = pygame.image.load("assets/gum/superpacgum_24.png")
         self.screen = screen
@@ -13,7 +21,15 @@ class Gum:
         self.how_many_gums = 80
         self.still_gums = False
 
-    def putting_gums(self, grid):
+    def putting_gums(self, grid): # GRID IS UNUSED !!!!
+        """Draw the remaining gums and super gums on the screen.
+
+        Also updates ``still_gums`` to tell whether any normal gum
+        is still left in the maze.
+
+        Args:
+            grid: The 2D list of Cell objects of the maze.
+        """
         self.still_gums = False
         for cell in self.selected_cells:
             if cell.has_gum:
@@ -33,6 +49,16 @@ class Gum:
                  
 
     def valid_cells(self, grid, count_gums):
+        """Choose the cells that will hold gums and super gums.
+
+        The four corner cells get a super gum, then ``count_gums`` random
+        cells (excluding the corners and the "42" cells) get a normal gum.
+        Every other cell is marked as having no gum.
+
+        Args:
+            grid: The 2D list of Cell objects of the maze.
+            count_gums (int): The number of normal gums to place.
+        """
         self.how_many_gums = count_gums
         valid_cells = []
         corner_cells = []

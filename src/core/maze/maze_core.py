@@ -2,12 +2,19 @@ from pathlib import Path
 import pygame
 
 from mazegenerator import MazeGenerator
-from src.errors import MazeError
 from src.core.maze.cell import Cell
 
 
 class MazeCore(Cell):
+    """Core maze logic: generation, size and position of the maze."""
+
     def __init__(self, width, height):
+        """Generate a new maze with the given size.
+
+        Args:
+            width (int): Number of cells per row.
+            height (int): Number of rows.
+        """
         super().__init__()
 
         self.h = height
@@ -16,28 +23,47 @@ class MazeCore(Cell):
         self.maze = MazeGenerator(size=(width, height)).maze
 
     def maze_resize(self, width, height, seed=0):
+        """Regenerate the maze with a new size and seed.
+
+        Args:
+            width (int): Number of cells per row.
+            height (int): Number of rows.
+            seed (int, optional): Seed for the maze generator. Defaults to 0.
+        """
         self.h = height
         self.w = width
         self.maze = MazeGenerator(size=(width, height), seed=seed).maze
 
     def _get_maze_size(self):
-        """Get the maze size in pixels"""
+        """Get the maze size in pixels.
+
+        Returns:
+            tuple: The (width, height) of the whole maze in pixels.
+        """
         width = self.w * self.cell_size    # Width of the whole maze in pixels
         height = self.h * self.cell_size   # Height of the whole maze in pixels
         return (width, height)
 
     def _get_start_maze_position(self, width, height):
-        """Get the start pixel of the maze"""
+        """Get the start pixel of the maze so it is centered on screen.
+
+        Args:
+            width (int): Width of the maze in pixels.
+            height (int): Height of the maze in pixels.
+
+        Returns:
+            tuple: The (x, y) pixel where the maze starts.
+        """
         px_x = (1920 // 2) - width // 2            # Start of the maze (Prosition X)
         px_y = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
 
         return (px_x, px_y)
 
     def _load_game_background(self):
-        """Load the game background of the maze"""
-        path = Path(self.background_img)
-        if path.exists():
-            background = pygame.image.load(path)
-        else:
-            raise MazeError('Invalid path of the Maze Background!')
+        """Load the game background image of the maze.
+
+        Returns:
+            pygame.Surface: The loaded background image.
+        """
+        background = pygame.image.load(self.background_img)
         return background

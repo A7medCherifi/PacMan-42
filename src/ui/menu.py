@@ -5,11 +5,10 @@ from src.states import HoverState, ScreenState
 
 
 class MainMenu:
-    def __init__(self):
-        """
-        loading image's to be stored as MainMenu object attribut
+    """The main menu of the game with its buttons and windows."""
 
-        """
+    def __init__(self):
+        """Load the menu images and store them as attributes."""
         self.screen = None
         self.buttons = Buttons()
         self.background = pygame.image.load("assets/menu/background.png")
@@ -19,6 +18,12 @@ class MainMenu:
         self.scores_bg = pygame.image.load("assets/popups/scores_bg.png")
 
     def display_main_menu(self, hover_state, screen: pygame.Surface):
+        """Draw the menu background and the title and the buttons.
+
+        Args:
+            hover_state: The current hover state.
+            screen : The surface used for drawing.
+        """
         self.screen = screen
         background_x = 1920
         title_x = 600
@@ -28,6 +33,15 @@ class MainMenu:
         self.buttons.blitting_buttoms(hover_state, self.screen)
 
     def check_menu_buttons(self, hover_state, event):
+        """Get which menu button the mouse is hovering.
+
+        Args:
+            hover_state: The current hover state.
+            event: The pygame event.
+
+        Returns:
+            HoverState: The updated hover state.
+        """
         if event.type == pygame.MOUSEMOTION:
             x, y = pygame.mouse.get_pos()
             size_x = 288
@@ -52,6 +66,19 @@ class MainMenu:
         return hover_state
 
     def check_clicked_buttons(self, hover_state, screenstate, event):
+        """Change the screen state when a menu button is clicked.
+
+        Also draws the scores or instructions background when those
+        buttons are clicked.
+
+        Args:
+            hover_state: The current hover state.
+            screenstate: The current screen state.
+            event: The pygame event.
+
+        Returns:
+            ScreenState: The updated screen state.
+        """
         if event.type == pygame.MOUSEBUTTONDOWN:
             if hover_state == HoverState.START_HOVER:
                 screenstate = ScreenState.MAZE_WINDOW

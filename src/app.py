@@ -1,10 +1,9 @@
-import re
 import pygame
 
 from src.ui import Popups, MainMenu, Buttons, Dashboard
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game
-from src.errors import ParsingError, MazeError
+from src.errors import ParsingError
 
 
 class GameEngine:
@@ -17,7 +16,6 @@ class GameEngine:
             screen: The pygame surface used for drawing.
             config_file: Path to the game configuration file.
         """
-        # pygame.init()
         self.screen = screen
         self.running = True
 
@@ -135,7 +133,7 @@ class GameEngine:
 
         return (score, is_win)
 
-    def __save_user_name__(self, user_name, score, is_win):
+    def __save_user_name(self, user_name, score, is_win):
         """Save the player name and score, then return to the menu.
 
         Args:
@@ -159,6 +157,15 @@ class GameEngine:
             print(f"ERROR, Could not save the score: {e}")
 
     def __key_to_char(self, key):
+        """Convert a pygame key code into a character for the name input.
+
+        Args:
+            key: The pygame key code of the pressed key.
+
+        Returns:
+            str: The uppercase letter/digit/space or an empty
+            string if the key is not supported.
+        """
         if pygame.K_a <= key <= pygame.K_z:
             return chr(key).upper()
         if pygame.K_0 <= key <= pygame.K_9:
@@ -182,7 +189,7 @@ class GameEngine:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_RETURN:
                 if user_name:
-                    self.__save_user_name__(user_name, score, is_win)
+                    self.__save_user_name(user_name, score, is_win)
                     user_name = ''
 
             elif event.key == pygame.K_BACKSPACE:
@@ -217,7 +224,7 @@ class GameEngine:
 
         if self.key_state == KeyState.CONTINUE:
             if user_name:
-                self.__save_user_name__(user_name, score, is_win)
+                self.__save_user_name(user_name, score, is_win)
                 user_name = ''
             self.key_state = KeyState.NOTHING
         else:
@@ -368,8 +375,9 @@ class GameEngine:
         except KeyboardInterrupt:
             print("\nGame stopped.")
 
-        except MazeError as e:
-            print(f"Maze Error: {e}")
+        except pygame.error as e:
+            print(f"Error: {e}")
+            pygame.quit()
             exit(1)
 
         finally:
