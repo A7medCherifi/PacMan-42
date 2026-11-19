@@ -13,11 +13,12 @@ class MainMenu:
         self.screen = None
         self.buttons = Buttons()
         self.background = pygame.image.load("assets/menu/background.png")
+        self.instructions = pygame.image.load("assets/menu/instructions.png")
+        self.instructions_bg = pygame.image.load("assets/popups/popup_bg.jpg")
         self.title = pygame.image.load("assets/menu/title.png")
         self.scores_bg = pygame.image.load("assets/popups/scores_bg.png")
 
     def display_main_menu(self, hover_state, screen: pygame.Surface):
-        # background_x , background_y = self.background.get_size()
         self.screen = screen
         background_x = 1920
         title_x = 600
@@ -61,6 +62,9 @@ class MainMenu:
 
             elif hover_state == HoverState.HELP_HOVER:
                 screenstate = ScreenState.HELP_WINDOW
-                self.screen.blit(self.background, (0 ,0))
+                self.screen.blit(self.instructions_bg, (0 ,0))
+                start_x = (1920 - 1280) // 2
+                start_y = (1080 - 719) // 2
+                self.screen.blit(self.instructions, (start_x ,start_y))
 
         return screenstate

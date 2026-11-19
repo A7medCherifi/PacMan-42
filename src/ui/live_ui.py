@@ -153,7 +153,7 @@ class GameStats:
             self.screen.blit(self.stats_images.heart_death, (self.live_px_x + 70 , self.live_px_y + 30))
             self.screen.blit(self.stats_images.heart_death, (self.live_px_x + 110 , self.live_px_y + 30))
         else:
-            self.screen.blit(self.infinity, (self.live_px_x + 65 , self.live_px_y + 50))
+            self.screen.blit(self.stats_images.infinity, (self.live_px_x + 65 , self.live_px_y + 50))
 
     def timer(self, key_state):
         if key_state == KeyState.PAUSE:

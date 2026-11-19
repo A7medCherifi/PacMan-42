@@ -201,7 +201,7 @@ class Player():
                 if self.is_pacman_death:
                     self.direction = None
                     self.__death_animation() 
-                    self.flag = True
+                    #self.flag = True
                     ghost.freeze = True
                     if not self.is_pacman_death:
                         self.direction = None
@@ -213,7 +213,7 @@ class Player():
                         self.pacman_x = self.maze.w // 2
                         self.target = 0
                         self.key = KeyState.NOTHING
-                    
+                        self.flag = True
                         self.current_photo = self.photos.player_up_close
 
     def __adding_gums_score(self, ghosts, current_cell):
@@ -237,26 +237,19 @@ class Player():
     def __moving_pacmun(self, current_cell):
 
         self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
-    
-        if not self.is_pacman_death:
-            if self.target == 0 :
-                if self.flag == True:
-                    self.direction = None
-                    self.flag = False
-                    self.key = None
-                    
-                else:
+        if not self.flag:
+            if not self.is_pacman_death:
+                if self.target == 0 :
                     self.direction =  self.key
+                if self.direction == KeyState.UP_KEY:
 
-            if self.direction == KeyState.UP_KEY:
-
-                self.__moving_up(current_cell)
-            elif self.direction == KeyState.DOWN_KEY:
-                self.__moving_down(current_cell)
-            elif self.direction == KeyState.LEFT_KEY:
-                self.__moving_left(current_cell)
-            elif self.direction == KeyState.RIGHT_KEY:
-                self.__moving_right(current_cell)
+                    self.__moving_up(current_cell)
+                elif self.direction == KeyState.DOWN_KEY:
+                    self.__moving_down(current_cell)
+                elif self.direction == KeyState.LEFT_KEY:
+                    self.__moving_left(current_cell)
+                elif self.direction == KeyState.RIGHT_KEY:
+                    self.__moving_right(current_cell)
         self.maze.screen.blit(self.current_photo, (self.pacman_px_x, self.pacman_px_y))
 
     def play_pac_man(self, key_state, ghosts):
@@ -264,3 +257,4 @@ class Player():
         self.__checking_deaths_superpacgum_events(key_state, ghosts)
         self.__adding_gums_score(ghosts, current_cell)
         self.__moving_pacmun(current_cell)
+        # print(self.flag)
