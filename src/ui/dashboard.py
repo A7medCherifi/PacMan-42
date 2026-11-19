@@ -1,5 +1,6 @@
 import pygame
 import json
+from typing import Any, Dict, Tuple, Optional, List
 
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
@@ -23,7 +24,7 @@ class ValidateJSON(BaseModel):
     score: int = Field(ge=0, le=1000000000000000000)
 
 
-def validate_json(data):
+def validate_json(data: Any) -> Dict[str, int]:
     """Keep only the valid username/score entries of the scores data.
 
     Args:
@@ -39,7 +40,7 @@ def validate_json(data):
         print("Invalid JSON file, should be dict, Try again!")
         return {}
 
-    results = {}
+    results: Dict[str, int] = {}
     for username, score in data.items():
         try:
             ValidateJSON(username=username, score=score)
@@ -53,30 +54,30 @@ def validate_json(data):
 class Dashboard:
     """Load, save and display the best scores of the players."""
 
-    def __init__(self, screen):
+    def __init__(self, screen: pygame.Surface) -> None:
         """Initialize the dashboard.
 
         Args:
             screen: The surface used for drawing.
         """
-        self.screen = screen
-        self.buttons = Buttons()
-        self.font = Fonts().chars_input
-        self.data = {}
+        self.screen: pygame.Surface = screen
+        self.buttons: Buttons = Buttons()
+        self.font: Dict[str, pygame.Surface] = Fonts().chars_input
+        self.data: Optional[Dict[str, int]] = {}
 
-    def add_scores_users(self):
+    def add_scores_users(self) -> None:
         """Load and validate the scores from the scores JSON file.
 
         Sets self.data to the valid scores, or to None if no valid
         score was found.
         """
-        path =Path('data/scores/scores.json')
+        path: Path = Path('data/scores/scores.json')
         if not path.exists():
             return
 
         try:
             with open(path, 'r') as f:
-                data = json.load(f)
+                data: Any = json.load(f)
 
             data = validate_json(data)
             if not data:
@@ -86,7 +87,7 @@ class Dashboard:
         except json.JSONDecodeError:
             return
 
-    def display_users_dashboard(self):
+    def display_users_dashboard(self) -> None:
         """Draw the top 10 players and their scores on the screen."""
         if not self.data and self.data is not None:
             self.add_scores_users()
@@ -94,24 +95,24 @@ class Dashboard:
         if self.data is None:
             return
 
-        users = sorted(self.data, key=lambda item: self.data[item], reverse=True)
-        score_start_x = 1425
-        start_y = 293
-        user_y = 56
+        users: List[str] = sorted(self.data, key=lambda item: self.data[item], reverse=True)
+        score_start_x: int = 1425
+        start_y: int = 293
+        user_y: int = 56
 
         for user in users[:10]:
-            name_start_x = 585
+            name_start_x: int = 585
             for char in user.upper():
-                img = self.font.get(char)
+                img: Optional[pygame.Surface] = self.font.get(char)
                 if not img:
                     continue
                 self.screen.blit(img, (name_start_x, start_y))
                 name_start_x += 25
 
-            number = str(self.data.get(user, 0))
-            start_x = score_start_x - (len(number) * 25)
+            number: str = str(self.data.get(user, 0))
+            start_x: int = score_start_x - (len(number) * 25)
             for num in number:
-                digit = self.font.get(num)
+                digit: Optional[pygame.Surface] = self.font.get(num)
                 if not digit:
                     continue
                 self.screen.blit(digit, (start_x, start_y))
@@ -119,7 +120,7 @@ class Dashboard:
 
             start_y += user_y
 
-    def save_json(self, user_name, score):
+    def save_json(self, user_name: str, score: int) -> None:
         """Save the player score in the scores JSON file.
 
         The score is saved only if it is valid, and only the best score
@@ -129,10 +130,10 @@ class Dashboard:
             user_name: The player name.
             score: The player score.
         """
-        path =Path('data/scores/scores.json')
+        path: Path =Path('data/scores/scores.json')
         path.parent.mkdir(parents=True, exist_ok=True)
 
-        data = {}
+        data: Dict[str, int] = {}
         if path.exists():
             try:
                 with open(path, 'r') as f:
@@ -142,12 +143,12 @@ class Dashboard:
             except json.JSONDecodeError:
                 data = {}
 
-        user = {user_name: score}
-        is_valid = validate_json(user)
+        user: Dict[str, int] = {user_name: score}
+        is_valid: Dict[str, int] = validate_json(user)
         if not is_valid:
             return
 
-        previous = data.get(user_name, 0)
+        previous: int = data.get(user_name, 0)
         if previous > score:
             score = previous
             user = {user_name: score}
@@ -156,7 +157,7 @@ class Dashboard:
         with open(path, 'w') as f:
             json.dump(data, f, indent=4)
 
-    def check_dashboard_back_button(self, key_state, hover_state, event):
+    def check_dashboard_back_button(self, key_state: KeyState, hover_state: HoverState, event: pygame.event.Event) -> Tuple[KeyState, HoverState]:
         """Handle hover and click of the Back button of the scores window.
 
         Args:
@@ -168,7 +169,7 @@ class Dashboard:
             tuple: The updated (key_state, hover_state).
         """
         x, y = pygame.mouse.get_pos()
-        back_b = self.check_back_button(x, y)
+        back_b: bool = self.check_back_button(x, y)
         if event.type == pygame.MOUSEMOTION:
             if back_b:
                 hover_state = HoverState.BACK_HOVER
@@ -181,7 +182,7 @@ class Dashboard:
         return (key_state, hover_state)
 
     @staticmethod
-    def check_back_button(x, y):
+    def check_back_button(x: int, y: int) -> bool:
         """Check if the mouse is over the Back button.
 
         Args:
@@ -191,9 +192,9 @@ class Dashboard:
         Returns:
             bool: True if the mouse is over the button, False if not.
         """
-        x_size = 288
-        y_size = 72
-        back_x_end = 816 + x_size
-        back_y_end = 897 + y_size
-        back = 816 <= x <= back_x_end and 897 <= y <= back_y_end
+        x_size: int = 288
+        y_size: int = 72
+        back_x_end: int = 816 + x_size
+        back_y_end: int = 897 + y_size
+        back: bool = 816 <= x <= back_x_end and 897 <= y <= back_y_end
         return back

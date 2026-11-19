@@ -3,9 +3,10 @@ from src.errors import ParsingError
 from pydantic import BaseModel, field_validator, ConfigDict
 from pathlib import Path
 import json
+from typing import Any, List
 
 
-def check_int_validation(key, value, max, min, default):
+def check_int_validation(key: str, value: Any, max: int, min: int, default: int) -> int:
     """Check value of attributes and printing the config miss in case.
 
     Args:
@@ -41,7 +42,7 @@ class ValidConfig(BaseModel):
 
     @field_validator('points_per_pacgum', mode='before')
     @classmethod
-    def validate_points_pacgum(cls, pacgum):
+    def validate_points_pacgum(cls, pacgum: Any) -> int:
         """Check the value given of points_per_pacgum.
 
         Args:
@@ -54,7 +55,7 @@ class ValidConfig(BaseModel):
     
     @field_validator('points_per_super_pacgum', mode='before')
     @classmethod
-    def validate_points_super(cls, super_pacgum):
+    def validate_points_super(cls, super_pacgum: Any) -> int:
         """Check the value given of points_per_super_pacgum.
 
         Args:
@@ -67,7 +68,7 @@ class ValidConfig(BaseModel):
 
     @field_validator('points_per_ghost', mode='before')
     @classmethod
-    def validate_points_ghost(cls, ghost):
+    def validate_points_ghost(cls, ghost: Any) -> int:
         """Check the value given of points_per_ghost.
 
         Args:
@@ -80,7 +81,7 @@ class ValidConfig(BaseModel):
     
     @field_validator('seed', mode='before')
     @classmethod
-    def validate_seed(cls, seed):
+    def validate_seed(cls, seed: Any) -> int:
         """Check the value given of seed.
         
         Args:
@@ -93,7 +94,7 @@ class ValidConfig(BaseModel):
 
     @field_validator('level_max_time', mode='before')
     @classmethod
-    def validate_level_time(cls, level_max_time):
+    def validate_level_time(cls, level_max_time: Any) -> int:
         """Check the value given of level_max_time.
      
         Args:
@@ -108,15 +109,15 @@ class ValidConfig(BaseModel):
 class Parsing:
     """Read the config file and turn a ValidConfig object."""
 
-    def __init__(self, config):
+    def __init__(self, config: str) -> None:
         """intialize the config file.
 
         Args:
             config: The path to the JSON config file.
         """
-        self.config = config
+        self.config: str = config
 
-    def parse_config(self):
+    def parse_config(self) -> ValidConfig:
         """Parse the config file.
 
         Returns:
@@ -125,24 +126,24 @@ class Parsing:
         Raises:
             ParsingError: rais error if something went wrong.
         """
-        path = Path(self.config)
+        path: Path = Path(self.config)
         if not path.exists() or path.suffix != '.json':
             raise ParsingError("Invalid config file!")
 
         try:
             with open(path, 'r') as file:
-                data = file.read()
+                data: str = file.read()
         except OSError:
             raise ParsingError("Cant read config.json")
 
-        config_input = []
+        config_input: List[str] = []
         for line in data.splitlines():
             if line.strip().startswith('#'):
                 continue
             config_input.append(line)
 
         try:
-            config_dict = json.loads('\n'.join(config_input)) 
+            config_dict: Any = json.loads('\n'.join(config_input)) 
         except json.JSONDecodeError:
             raise ParsingError("Invalid Json config!")
 
@@ -154,7 +155,7 @@ class Parsing:
                 print(f"[config] '{name}' missing, tok default")
 
         try:
-            parsing = ValidConfig(**config_dict)
+            parsing: ValidConfig = ValidConfig(**config_dict)
         except ValueError:
             raise ParsingError("Invalid Parsing!")
 

@@ -1,33 +1,35 @@
 import pygame
+from typing import Tuple, Any, List
 
 from src.ui import Popups, MainMenu, Buttons, Dashboard
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game
 from src.errors import ParsingError
+from src.core import Ghost
 
 
 class GameEngine:
     """Main engine that runs the game loop and manages screen states."""
 
-    def __init__(self, screen, config_file):
+    def __init__(self, screen: pygame.Surface, config_file: str) -> None:
         """Initialize the game engine.
 
         Args:
             screen: The pygame surface used for drawing.
             config_file: Path to the game configuration file.
         """
-        self.screen = screen
-        self.running = True
+        self.screen: pygame.Surface = screen
+        self.running: bool = True
 
-        self.hover_state = HoverState.NO_HOVER
-        self.screenstate = ScreenState.MENU_WINDOW
-        self.key_state = KeyState.NOTHING
+        self.hover_state: HoverState = HoverState.NO_HOVER
+        self.screenstate: ScreenState = ScreenState.MENU_WINDOW
+        self.key_state: KeyState = KeyState.NOTHING
         try:
-            self.main_menu = MainMenu()
-            self.buttons = Buttons()
-            self.game = Game(self.screen, config_file)
-            self.popups = Popups(self.screen)
-            self.dashboard = Dashboard(self.screen)
+            self.main_menu: MainMenu = MainMenu()
+            self.buttons: Buttons = Buttons()
+            self.game: Game = Game(self.screen, config_file)
+            self.popups: Popups = Popups(self.screen)
+            self.dashboard: Dashboard = Dashboard(self.screen)
 
         except pygame.error as e:
             print(f"Error: {e}")
@@ -44,7 +46,7 @@ class GameEngine:
             pygame.quit()
             exit(1)
 
-    def __check_exit_window(self, event):
+    def __check_exit_window(self, event: pygame.event.Event) -> None:
         """Stop the game when the window is closed or Exit is clicked.
 
         Args:
@@ -58,7 +60,7 @@ class GameEngine:
                 if self.hover_state == HoverState.EXIT_HOVER:
                     self.running = False
 
-    def __check_if_esc_clicked(self, event):
+    def __check_if_esc_clicked(self, event: pygame.event.Event) -> None:
         """Return to the main menu when Escape is pressed.
 
         Args:
@@ -73,7 +75,7 @@ class GameEngine:
                 self.hover_state = HoverState.NO_HOVER
                 self.screenstate = ScreenState.MENU_WINDOW
 
-    def __check_menu_window_buttons(self, event):
+    def __check_menu_window_buttons(self, event: pygame.event.Event) -> None:
         """Check the main menu and handle its buttons. and display
             Scores window and Instructions Window
 
@@ -88,13 +90,13 @@ class GameEngine:
             self.hover_state, self.screenstate, event
         )
 
-    def __display_score_window_buttons(self, event):
+    def __display_score_window_buttons(self, event: pygame.event.Event) -> None:
         """Display and handle the scores window  buttons.
 
         Args:
             event: The pygame event.
         """
-        results = self.dashboard.check_dashboard_back_button(
+        results: Tuple[KeyState, HoverState] = self.dashboard.check_dashboard_back_button(
             self.key_state,
             self.hover_state,
             event
@@ -105,7 +107,7 @@ class GameEngine:
             self.screenstate = ScreenState.MENU_WINDOW
             self.key_state = KeyState.NOTHING
 
-    def __display_maze_window(self, score, is_win):
+    def __display_maze_window(self, score: int, is_win: int) -> Tuple[int, int]:
         """Display the maze window and draw the pause button and popup.
 
         Args:
@@ -133,7 +135,7 @@ class GameEngine:
 
         return (score, is_win)
 
-    def __save_user_name(self, user_name, score, is_win):
+    def __save_user_name(self, user_name: str, score: int, is_win: int) -> None:
         """Save the player name and score, then return to the menu.
 
         Args:
@@ -156,7 +158,7 @@ class GameEngine:
         except OSError as e:
             print(f"ERROR, Could not save the score: {e}")
 
-    def __key_to_char(self, key):
+    def __key_to_char(self, key: int) -> str:
         """Convert a pygame key code into a character for the name input.
 
         Args:
@@ -174,7 +176,7 @@ class GameEngine:
             return " "
         return ""
 
-    def __take_input_from_user(self, event, user_name, score, is_win):
+    def __take_input_from_user(self, event: pygame.event.Event, user_name: str, score: int, is_win: int) -> str:
         """Handle keyboard input for typing the player name.
 
         Args:
@@ -199,12 +201,12 @@ class GameEngine:
                 return user_name
 
             else:
-                char = self.__key_to_char(event.key)
+                char: str = self.__key_to_char(event.key)
                 user_name += char
 
         return user_name
 
-    def __display_win_or_lose_popup(self, event, user_name, score, is_win):
+    def __display_win_or_lose_popup(self, event: pygame.event.Event, user_name: str, score: int, is_win: int) -> str:
         """Display the win/lose popup and handle its buttons and name input.
 
         Args:
@@ -216,8 +218,10 @@ class GameEngine:
         Returns:
             str: The updated user name.
         """
-        parameters = (self.key_state, self.hover_state, event)
-        results = self.popups.check_last_popup_buttons(*parameters)
+        parameters: Tuple[KeyState, HoverState, pygame.event.Event] = (
+            self.key_state, self.hover_state, event
+        )
+        results: Tuple[KeyState, HoverState] = self.popups.check_last_popup_buttons(*parameters)
         self.key_state, self.hover_state = results
         self.buttons.add_continue_button(self.hover_state, self.screen)
         self.popups.add_user_input(user_name, score)
@@ -232,15 +236,15 @@ class GameEngine:
 
         return user_name
 
-    def __display_pause_popup(self, event):
+    def __display_pause_popup(self, event: pygame.event.Event) -> None:
         """Display and handle the pause popup buttons.
 
         Args:
             event: The pygame event.
         """
-        parameters = (self.key_state, self.hover_state, event)
+        parameters: Tuple[KeyState, HoverState, pygame.event.Event] = (self.key_state, self.hover_state, event)
 
-        results = self.popups.check_pause_button(*parameters)
+        results: Any = self.popups.check_pause_button(*parameters)
         self.key_state, self.hover_state = results
 
         parameters = (self.key_state, self.hover_state, event)
@@ -253,7 +257,7 @@ class GameEngine:
             self.hover_state = HoverState.NO_HOVER
             # self.game.current_level = 1
 
-    def __player_movements(self, event):
+    def __player_movements(self, event: pygame.event.Event) -> None:
         """Set the movement direction from the key press.
 
         Args:
@@ -275,7 +279,7 @@ class GameEngine:
             self.key_state = KeyState.RIGHT_KEY
             self.game.player.flag = False
 
-    def __check_keydown(self, event):
+    def __check_keydown(self, event: pygame.event.Event) -> None:
         """Handle the key presses for (movement, pause, cheats).
 
         Args:
@@ -300,9 +304,9 @@ class GameEngine:
 
             elif event.key == pygame.K_r:
                 if not self.game.player.is_pacman_death:
-                    ghosts = self.game.ghosts.ghosts
-                    is_died = any(g.died_animation for g in ghosts)
-                    runaway = False if ghosts[0].runaway else True
+                    ghosts: List[Ghost] = self.game.ghosts.ghosts
+                    is_died: bool = any(g.died_animation for g in ghosts)
+                    runaway: bool = False if ghosts[0].runaway else True
                     if is_died:
                         runaway = True
                     for ghost in ghosts:
@@ -316,13 +320,13 @@ class GameEngine:
                 self.key_state = KeyState.NOTHING
                 self.hover_state = HoverState.NO_HOVER
 
-    def game_loop(self):
+    def game_loop(self) -> None:
         """Run the main game loop until the game is closed."""
-        clock = pygame.time.Clock()
+        clock: pygame.time.Clock = pygame.time.Clock()
 
-        user_name = ''
-        score = 0
-        is_win = 0
+        user_name: str = ''
+        score: int = 0
+        is_win: int = 0
 
         try:
             while self.running:

@@ -1,4 +1,6 @@
 import pygame
+from datetime import datetime
+from typing import Optional, Tuple, Dict, List
 
 from src.core.maze.cell import Cell
 
@@ -6,19 +8,19 @@ from src.core.maze.cell import Cell
 class GhostImages:
     """Container for all the images used to draw a ghost."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Load the ghost images for every direction and state."""
-        self.right0 = pygame.image.load('assets/ghosts/pinky/pinky_right_0.png')
-        self.right1 = pygame.image.load('assets/ghosts/pinky/pinky_right_1.png')
-        self.left0 = pygame.image.load('assets/ghosts/pinky/pinky_left_0.png')
-        self.left1 = pygame.image.load('assets/ghosts/pinky/pinky_left_1.png')
-        self.down0 = pygame.image.load('assets/ghosts/pinky/pinky_down_0.png')
-        self.down1 = pygame.image.load('assets/ghosts/pinky/pinky_down_1.png')
-        self.top0 = pygame.image.load('assets/ghosts/pinky/pinky_up_0.png')
-        self.top1 = pygame.image.load('assets/ghosts/pinky/pinky_up_1.png')
+        self.right0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_right_0.png')
+        self.right1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_right_1.png')
+        self.left0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_left_0.png')
+        self.left1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_left_1.png')
+        self.down0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_down_0.png')
+        self.down1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_down_1.png')
+        self.top0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_up_0.png')
+        self.top1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_up_1.png')
 
-        self.freeze = pygame.image.load('assets/ghosts/freeze/freezed.png')
-        self.died = pygame.image.load('assets/ghosts/died/died.png')
+        self.freeze: pygame.Surface = pygame.image.load('assets/ghosts/freeze/freezed.png')
+        self.died: pygame.Surface = pygame.image.load('assets/ghosts/died/died.png')
 
 
 class Ghost:
@@ -45,30 +47,30 @@ class Ghost:
         ghost_img: Animation frames for each direction.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize a ghost with default values and load its images."""
-        image = GhostImages()
-        self.id = int()
-        self.size = 36
-        self.speed = int()
-        self.start_position = Cell()
-        self.current_position = Cell()
-        self.next_position = Cell()
-        self.direction = ""
-        self.next_frame = tuple()
-        self.target_frame = tuple()
+        image: GhostImages = GhostImages()
+        self.id: int = int()
+        self.size: int = 36
+        self.speed: int = int()
+        self.start_position: Cell = Cell()
+        self.current_position: Cell = Cell()
+        self.next_position: Cell = Cell()
+        self.direction: Optional[str] = ""
+        self.next_frame: Tuple[int, ...] = tuple()
+        self.target_frame: Tuple[int, ...] = tuple()
 
-        self.died_time = None
-        self.died = False
-        self.died_animation = False
+        self.died_time: Optional[datetime] = None
+        self.died: bool = False
+        self.died_animation: bool = False
 
-        self.runaway = False
-        self.freeze = False
-        self.freeze_anm = False
+        self.runaway: bool = False
+        self.freeze: bool = False
+        self.freeze_anm: bool = False
         
-        self.died_img = image.died
-        self.freeze_img = image.freeze
-        self.ghost_img = {
+        self.died_img: pygame.Surface = image.died
+        self.freeze_img: pygame.Surface = image.freeze
+        self.ghost_img: Dict[str, List[pygame.Surface]] = {
             'top': [image.top0, image.top1],
             'right': [image.right0, image.right1],
             'bottom': [image.down0, image.down1],

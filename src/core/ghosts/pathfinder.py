@@ -1,14 +1,18 @@
 import random
+from typing import List, Dict, Optional
+
+from src.core.maze.cell import Cell
+from src.core.ghosts.ghost import Ghost
 
 
 class PathFinder:
     """Find the paths the ghosts follow inside the maze."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the path finder with an empty grid."""
-        self.grid = []
+        self.grid: List[List[Cell]] = []
 
-    def get_random_path(self, ghost, target, grid):
+    def get_random_path(self, ghost: Ghost, target: Cell, grid: List[List[Cell]]) -> List[Cell]:
         """Get a random neighbor cell for the ghost to move to.
 
         Args:
@@ -29,11 +33,11 @@ class PathFinder:
         if target.coordinates == ghost.current_position.coordinates:
             return []
 
-        neighbors = self.__get_neighbors(ghost.current_position)
-        next_position = random.choice(neighbors)
+        neighbors: List[Cell] = self.__get_neighbors(ghost.current_position)
+        next_position: Cell = random.choice(neighbors)
         return [next_position]
 
-    def get_longest_path(self, ghost, pacman_cell, grid):
+    def get_longest_path(self, ghost: Ghost, pacman_cell: Cell, grid: List[List[Cell]]) -> List[Cell]:
         """Get the next cell that takes the ghost away from Pac-Man.
 
         If the ghost is far enough (more than 5 cells) it moves randomly,
@@ -50,12 +54,12 @@ class PathFinder:
         self.grid = grid
         ghost.speed = 2
 
-        distances_from_pac = self.__get_pacman_distances(pacman_cell)
-        ghost_neighbors = self.__get_neighbors(ghost.current_position)
+        distances_from_pac: Dict[Cell, int] = self.__get_pacman_distances(pacman_cell)
+        ghost_neighbors: List[Cell] = self.__get_neighbors(ghost.current_position)
 
-        ghost_cell = ghost.current_position
+        ghost_cell: Cell = ghost.current_position
         if distances_from_pac[ghost_cell] > 5:
-            next_position = random.choice(ghost_neighbors)
+            next_position: Cell = random.choice(ghost_neighbors)
             return [next_position]
 
         next_position = ghost_neighbors[0]
@@ -65,7 +69,7 @@ class PathFinder:
 
         return [next_position]
 
-    def get_shortest_path(self, ghost, target, grid):
+    def get_shortest_path(self, ghost: Ghost, target: Cell, grid: List[List[Cell]]) -> List[Cell]:
         """Get the shortest path from the ghost to the target using BFS.
 
         Args:
@@ -78,14 +82,14 @@ class PathFinder:
             empty list if the ghost is on the target or no path exists.
         """
         self.grid = grid
-        current = ghost.current_position
+        current: Cell = ghost.current_position
         if ghost.id in [1, 3]:
             ghost.speed = 3
         else:
             ghost.speed = 2
 
-        visited = {current: None}
-        queue = [current]
+        visited: Dict[Cell, Optional[Cell]] = {current: None}
+        queue: List[Cell] = [current]
 
         if target.coordinates == current.coordinates:
             return []
@@ -93,7 +97,7 @@ class PathFinder:
         while queue:
             current = queue.pop(0)
 
-            neighbors = self.__get_neighbors(current)
+            neighbors: List[Cell] = self.__get_neighbors(current)
             for neighbor in neighbors:
                 if neighbor in visited:
                     continue
@@ -105,7 +109,7 @@ class PathFinder:
                 queue.append(neighbor)
         return []
 
-    def __get_valid_path(self, visited, target):
+    def __get_valid_path(self, visited: Dict[Cell, Optional[Cell]], target: Cell) -> List[Cell]:
         """Rebuild the path from the BFS parents dictionary.
 
         Args:
@@ -116,8 +120,8 @@ class PathFinder:
             list: The cells from the start to the target, without the
             start cell.
         """
-        path = []
-        current = target
+        path: List[Cell] = []
+        current: Optional[Cell] = target
         while current:
             path.append(current)
             current = visited[current]
@@ -125,7 +129,7 @@ class PathFinder:
         path.reverse()
         return path[1:]
 
-    def __get_neighbors(self, current_cell):
+    def __get_neighbors(self, current_cell: Cell) -> List[Cell]:
         """Get the neighbor cells that can be reached from a cell.
 
         Args:
@@ -136,9 +140,9 @@ class PathFinder:
         """
         x, y = current_cell.coordinates
 
-        neighbors = []
+        neighbors: List[Cell] = []
         if y + 1 < len(self.grid):
-            cell = self.grid[y+1][x]
+            cell: Cell = self.grid[y+1][x]
             if cell.walls['top']:
                 neighbors.append(cell)
 
@@ -159,7 +163,7 @@ class PathFinder:
 
         return neighbors
 
-    def __get_pacman_distances(self, pacman_cell):
+    def __get_pacman_distances(self, pacman_cell: Cell) -> Dict[Cell, int]:
         """Get the distance of every reachable cell from Pac-Man using BFS.
 
         Args:
@@ -168,13 +172,13 @@ class PathFinder:
         Returns:
             dict: Maps each reachable Cell to its distance from Pac-Man.
         """
-        distances = {pacman_cell: 0}
-        queue = [pacman_cell]
+        distances: Dict[Cell, int] = {pacman_cell: 0}
+        queue: List[Cell] = [pacman_cell]
 
         while queue:
-            current = queue.pop(0)
+            current: Cell = queue.pop(0)
 
-            neighbors = self.__get_neighbors(current)
+            neighbors: List[Cell] = self.__get_neighbors(current)
             for neighbor in neighbors:
                 if neighbor in distances:
                     continue

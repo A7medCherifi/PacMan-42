@@ -1,5 +1,6 @@
 from pathlib import Path
 import pygame
+from typing import Tuple, List
 
 from mazegenerator import MazeGenerator
 from src.core.maze.cell import Cell
@@ -8,7 +9,7 @@ from src.core.maze.cell import Cell
 class MazeCore(Cell):
     """Core maze logic: generation, size and position of the maze."""
 
-    def __init__(self, width, height):
+    def __init__(self, width: int, height: int) -> None:
         """Generate a new maze with the given size.
 
         Args:
@@ -17,12 +18,12 @@ class MazeCore(Cell):
         """
         super().__init__()
 
-        self.h = height
-        self.w = width
-        self.background_img = 'assets/maze/maze_background.png'
-        self.maze = MazeGenerator(size=(width, height)).maze
+        self.h: int = height
+        self.w: int = width
+        self.background_img: str = 'assets/maze/maze_background.png'
+        self.maze: List[List[int]] = MazeGenerator(size=(width, height)).maze
 
-    def maze_resize(self, width, height, seed=0):
+    def maze_resize(self, width: int, height: int, seed: int = 0) -> None:
         """Regenerate the maze with a new size and seed.
 
         Args:
@@ -34,17 +35,17 @@ class MazeCore(Cell):
         self.w = width
         self.maze = MazeGenerator(size=(width, height), seed=seed).maze
 
-    def _get_maze_size(self):
+    def _get_maze_size(self) -> Tuple[int, int]:
         """Get the maze size in pixels.
 
         Returns:
             tuple: The (width, height) of the whole maze in pixels.
         """
-        width = self.w * self.cell_size    # Width of the whole maze in pixels
-        height = self.h * self.cell_size   # Height of the whole maze in pixels
+        width: int = self.w * self.cell_size    # Width of the whole maze in pixels
+        height: int = self.h * self.cell_size   # Height of the whole maze in pixels
         return (width, height)
 
-    def _get_start_maze_position(self, width, height):
+    def _get_start_maze_position(self, width: int, height: int) -> Tuple[int, int]:
         """Get the start pixel of the maze so it is centered on screen.
 
         Args:
@@ -54,16 +55,16 @@ class MazeCore(Cell):
         Returns:
             tuple: The (x, y) pixel where the maze starts.
         """
-        px_x = (1920 // 2) - width // 2            # Start of the maze (Prosition X)
-        px_y = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
+        px_x: int = (1920 // 2) - width // 2            # Start of the maze (Prosition X)
+        px_y: int = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
 
         return (px_x, px_y)
 
-    def _load_game_background(self):
+    def _load_game_background(self) -> pygame.Surface:
         """Load the game background image of the maze.
 
         Returns:
             pygame.Surface: The loaded background image.
         """
-        background = pygame.image.load(self.background_img)
+        background: pygame.Surface = pygame.image.load(self.background_img)
         return background
