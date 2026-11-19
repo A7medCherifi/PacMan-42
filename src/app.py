@@ -36,7 +36,7 @@ class GameEngine:
             pygame.quit()
             exit(1)
 
-        except FileNotFoundError as e:
+        except OSError as e:
             print(f"Error loading game files: {e}")
             pygame.quit()
             exit(1)
@@ -59,28 +59,30 @@ class GameEngine:
             if self.screenstate == ScreenState.MENU_WINDOW:
                 if self.hover_state == HoverState.EXIT_HOVER:
                     self.running = False
-    
+
     def __check_if_esc_clicked(self, event):
         """Return to the main menu when Escape is pressed.
 
         Args:
             event: The pygame event.
         """
-        if self.screenstate != ScreenState.MENU_WINDOW:
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    self.key_state = KeyState.NOTHING
-                    self.hover_state = HoverState.NO_HOVER
-                    self.screenstate = ScreenState.MENU_WINDOW
+        if self.screenstate == ScreenState.MENU_WINDOW:
+            return
 
-    def __display_menu_window(self, event):
-        """Display the main menu and handle its buttons.
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                self.key_state = KeyState.NOTHING
+                self.hover_state = HoverState.NO_HOVER
+                self.screenstate = ScreenState.MENU_WINDOW
+
+    def __check_menu_window_buttons(self, event):
+        """Check the main menu and handle its buttons. and display
+            Scores window and Instructions Window
 
         Args:
             event: The pygame event.
         """
-        self.game.lives = 3
-        #scor = 1000
+        # self.game.lives = 3
         self.hover_state = self.main_menu.check_menu_buttons(
             self.hover_state, event
         )
@@ -88,8 +90,8 @@ class GameEngine:
             self.hover_state, self.screenstate, event
         )
 
-    def __display_score_window(self, event):
-        """Display and handle the scores window with its buttons.
+    def __display_score_window_buttons(self, event):
+        """Display and handle the scores window  buttons.
 
         Args:
             event: The pygame event.
@@ -124,11 +126,11 @@ class GameEngine:
         if is_win:
             score = self.game.score
             self.screenstate = ScreenState.WIN_OR_LOSE
-            self.game.score = 0
-            self.game.live_score = 0
+            # self.game.score = 0
+            # self.game.live_score = 0
             return (score, is_win)
 
-        self.buttons.add_pause_button(self.hover_state, self.screen)        # Draw the pause button of the corner
+        self.buttons.add_pause_button(self.hover_state, self.screen)    # Draw the pause button of the corner
         self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
 
         return (score, is_win)
@@ -143,8 +145,8 @@ class GameEngine:
         """
         self.hover_state = HoverState.CONTINUE_HOVER
         self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
-        self.game.current_level = 1
-        self.game.lives = 3
+        # self.game.current_level = 1
+        # self.game.lives = 3
 
         self.key_state = KeyState.NOTHING
         self.hover_state = HoverState.NO_HOVER
@@ -191,8 +193,7 @@ class GameEngine:
 
             else:
                 char = self.__key_to_char(event.key)
-                if re.fullmatch(r"[a-zA-Z0-9 ]", char):
-                    user_name += char
+                user_name += char
 
         return user_name
 
@@ -219,8 +220,8 @@ class GameEngine:
                 self.__save_user_name__(user_name, score, is_win)
                 user_name = ''
             self.key_state = KeyState.NOTHING
-
-        user_name = self.__take_input_from_user(event, user_name, score, is_win)
+        else:
+            user_name = self.__take_input_from_user(event, user_name, score, is_win)
 
         return user_name
 
@@ -237,13 +238,13 @@ class GameEngine:
 
         parameters = (self.key_state, self.hover_state, event)
         results = self.popups.check_pause_popup_buttons(*parameters)
-        self.key_state, self.hover_state, is_exit = results 
+        self.key_state, self.hover_state, is_exit = results
 
         if is_exit:
             self.screenstate = ScreenState.MENU_WINDOW
             self.key_state = KeyState.NOTHING
             self.hover_state = HoverState.NO_HOVER
-            self.game.current_level = 1
+            # self.game.current_level = 1
 
     def __player_movements(self, event):
         """Set the movement direction from the key press.
@@ -322,10 +323,10 @@ class GameEngine:
                     self.__check_exit_window(event)
                     self.__check_if_esc_clicked(event)
                     if self.screenstate == ScreenState.MENU_WINDOW:
-                        self.__display_menu_window(event)
+                        self.__check_menu_window_buttons(event)
 
                     if self.screenstate == ScreenState.SCORES_WINDOW:
-                        self.__display_score_window(event)
+                        self.__display_score_window_buttons(event)
 
                     if self.screenstate == ScreenState.MAZE_ON:
                         self.__display_pause_popup(event)
@@ -346,6 +347,7 @@ class GameEngine:
                     score = 0
                     is_win = 0
                     self.game.score = 0
+                    self.game.lives = 3
                     self.game.live_score = 0
                     self.game.current_level = 1
                     self.game.build_maze()

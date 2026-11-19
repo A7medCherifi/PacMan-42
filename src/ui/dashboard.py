@@ -101,8 +101,8 @@ class Dashboard():
                 data = {}
 
         user = {user_name: score}
-        valid_user = validate_json(user)
-        if not valid_user:
+        is_valid = validate_json(user)
+        if not is_valid:
             return
 
         previous = data.get(user_name, 0)
@@ -122,11 +122,12 @@ class Dashboard():
                 hover_state = HoverState.BACK_HOVER
             else:
                 hover_state = HoverState.NO_HOVER
+
         elif event.type == pygame.MOUSEBUTTONDOWN and back_b:
             key_state = KeyState.BACK
 
         return (key_state, hover_state)
-    
+
     @staticmethod
     def check_back_button(x, y):
         x_size = 288

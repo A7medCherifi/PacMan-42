@@ -12,7 +12,7 @@ class MazeUI(MazeCore):
         self.screen = screen
         self.width, self.height = self._get_maze_size()
         self.background = self._load_game_background()
-        self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel
+        self.px_x, self.px_y = self._get_start_maze_position(
             self.width,
             self.height
         )
@@ -48,7 +48,7 @@ class MazeUI(MazeCore):
         """Draw the background of the maze only"""
         dark_background_color = (31, 18, 35)
         self.width, self.height = self._get_maze_size()
-        self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel
+        self.px_x, self.px_y = self._get_start_maze_position(
             self.width,
             self.height
         )

@@ -100,9 +100,9 @@ class GhostCore(Ghost):
         touch_y = pacman_y - hit < current_y < pacman_y + hit
 
         if touch_x and touch_y:
-            return 1
+            return True
 
-        return 0
+        return False
 
     def respown_ghost(self, ghost: Ghost):
         """If ghost died, it goes back the start position"""
