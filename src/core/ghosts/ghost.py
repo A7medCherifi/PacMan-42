@@ -10,17 +10,37 @@ class GhostImages:
 
     def __init__(self) -> None:
         """Load the ghost images for every direction and state."""
-        self.right0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_right_0.png')
-        self.right1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_right_1.png')
-        self.left0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_left_0.png')
-        self.left1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_left_1.png')
-        self.down0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_down_0.png')
-        self.down1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_down_1.png')
-        self.top0: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_up_0.png')
-        self.top1: pygame.Surface = pygame.image.load('assets/ghosts/pinky/pinky_up_1.png')
+        self.right0: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_right_0.png"
+        )
+        self.right1: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_right_1.png"
+        )
+        self.left0: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_left_0.png"
+        )
+        self.left1: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_left_1.png"
+        )
+        self.down0: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_down_0.png"
+        )
+        self.down1: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_down_1.png"
+        )
+        self.top0: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_up_0.png"
+        )
+        self.top1: pygame.Surface = pygame.image.load(
+            "assets/ghosts/pinky/pinky_up_1.png"
+        )
 
-        self.freeze: pygame.Surface = pygame.image.load('assets/ghosts/freeze/freezed.png')
-        self.died: pygame.Surface = pygame.image.load('assets/ghosts/died/died.png')
+        self.freeze: pygame.Surface = pygame.image.load(
+            "assets/ghosts/freeze/freezed.png"
+        )
+        self.died: pygame.Surface = pygame.image.load(
+            "assets/ghosts/died/died.png"
+        )
 
 
 class Ghost:
@@ -67,12 +87,12 @@ class Ghost:
         self.runaway: bool = False
         self.freeze: bool = False
         self.freeze_anm: bool = False
-        
+
         self.died_img: pygame.Surface = image.died
         self.freeze_img: pygame.Surface = image.freeze
         self.ghost_img: Dict[str, List[pygame.Surface]] = {
-            'top': [image.top0, image.top1],
-            'right': [image.right0, image.right1],
-            'bottom': [image.down0, image.down1],
-            'left': [image.left0, image.left1]
+            "top": [image.top0, image.top1],
+            "right": [image.right0, image.right1],
+            "bottom": [image.down0, image.down1],
+            "left": [image.left0, image.left1],
         }

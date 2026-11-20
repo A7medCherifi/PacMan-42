@@ -71,12 +71,12 @@ class Dashboard:
         Sets self.data to the valid scores, or to None if no valid
         score was found.
         """
-        path: Path = Path('data/scores/scores.json')
+        path: Path = Path("data/scores/scores.json")
         if not path.exists():
             return
 
         try:
-            with open(path, 'r') as f:
+            with open(path, "r") as f:
                 data: Any = json.load(f)
 
             data = validate_json(data)
@@ -95,7 +95,9 @@ class Dashboard:
         if self.data is None:
             return
 
-        users: List[str] = sorted(self.data, key=lambda item: self.data[item], reverse=True)
+        users: List[str] = sorted(
+            self.data, key=lambda item: self.data[item], reverse=True
+        )
         score_start_x: int = 1425
         start_y: int = 293
         user_y: int = 56
@@ -130,13 +132,13 @@ class Dashboard:
             user_name: The player name.
             score: The player score.
         """
-        path: Path =Path('data/scores/scores.json')
+        path: Path = Path("data/scores/scores.json")
         path.parent.mkdir(parents=True, exist_ok=True)
 
         data: Dict[str, int] = {}
         if path.exists():
             try:
-                with open(path, 'r') as f:
+                with open(path, "r") as f:
                     data = json.load(f)
 
                 data = validate_json(data)
@@ -154,10 +156,15 @@ class Dashboard:
             user = {user_name: score}
 
         data.update(user)
-        with open(path, 'w') as f:
+        with open(path, "w") as f:
             json.dump(data, f, indent=4)
 
-    def check_dashboard_back_button(self, key_state: KeyState, hover_state: HoverState, event: pygame.event.Event) -> Tuple[KeyState, HoverState]:
+    def check_dashboard_back_button(
+        self,
+        key_state: KeyState,
+        hover_state: HoverState,
+        event: pygame.event.Event,
+    ) -> Tuple[KeyState, HoverState]:
         """Handle hover and click of the Back button of the scores window.
 
         Args:

@@ -90,16 +90,16 @@ class GameEngine:
             self.hover_state, self.screenstate, event
         )
 
-    def __display_score_window_buttons(self, event: pygame.event.Event) -> None:
+    def __display_score_window_button(self, event: pygame.event.Event) -> None:
         """Display and handle the scores window  buttons.
 
         Args:
             event: The pygame event.
         """
-        results: Tuple[KeyState, HoverState] = self.dashboard.check_dashboard_back_button(
-            self.key_state,
-            self.hover_state,
-            event
+        results: Tuple[
+            KeyState, HoverState
+        ] = self.dashboard.check_dashboard_back_button(
+            self.key_state, self.hover_state, event
         )
         self.key_state, self.hover_state = results
         self.buttons.add_back_button(self.hover_state, self.screen)
@@ -107,7 +107,9 @@ class GameEngine:
             self.screenstate = ScreenState.MENU_WINDOW
             self.key_state = KeyState.NOTHING
 
-    def __display_maze_window(self, score: int, is_win: int) -> Tuple[int, int]:
+    def __display_maze_window(
+        self, score: int, is_win: int
+    ) -> Tuple[int, int]:
         """Display the maze window and draw the pause button and popup.
 
         Args:
@@ -117,7 +119,7 @@ class GameEngine:
         Returns:
             tuple: The updated (score, is_win) values.
         """
-       # if self.key_state != KeyState.PAUSE:
+        # if self.key_state != KeyState.PAUSE:
 
         is_win = self.game.pac_man(self.key_state)
         if self.key_state == KeyState.LEVEL_UP:
@@ -130,12 +132,16 @@ class GameEngine:
             # self.game.live_score = 0
             return (score, is_win)
 
-        self.buttons.add_pause_button(self.hover_state, self.screen)    # Draw the pause button of the corner
-        self.popups.draw_pause_popup(self.key_state, self.hover_state)  # Draw Pause popup
+        # Draw the pause button of the corner
+        self.buttons.add_pause_button(self.hover_state, self.screen)
+        # Draw Pause popup
+        self.popups.draw_pause_popup(self.key_state, self.hover_state)
 
         return (score, is_win)
 
-    def __save_user_name(self, user_name: str, score: int, is_win: int) -> None:
+    def __save_user_name(
+        self, user_name: str, score: int, is_win: int
+    ) -> None:
         """Save the player name and score, then return to the menu.
 
         Args:
@@ -176,7 +182,13 @@ class GameEngine:
             return " "
         return ""
 
-    def __take_input_from_user(self, event: pygame.event.Event, user_name: str, score: int, is_win: int) -> str:
+    def __take_input_from_user(
+        self,
+        event: pygame.event.Event,
+        user_name: str,
+        score: int,
+        is_win: int,
+    ) -> str:
         """Handle keyboard input for typing the player name.
 
         Args:
@@ -192,7 +204,7 @@ class GameEngine:
             if event.key == pygame.K_RETURN:
                 if user_name:
                     self.__save_user_name(user_name, score, is_win)
-                    user_name = ''
+                    user_name = ""
 
             elif event.key == pygame.K_BACKSPACE:
                 user_name = user_name[:-1]
@@ -206,7 +218,13 @@ class GameEngine:
 
         return user_name
 
-    def __display_win_or_lose_popup(self, event: pygame.event.Event, user_name: str, score: int, is_win: int) -> str:
+    def __display_win_or_lose_popup(
+        self,
+        event: pygame.event.Event,
+        user_name: str,
+        score: int,
+        is_win: int,
+    ) -> str:
         """Display the win/lose popup and handle its buttons and name input.
 
         Args:
@@ -219,9 +237,13 @@ class GameEngine:
             str: The updated user name.
         """
         parameters: Tuple[KeyState, HoverState, pygame.event.Event] = (
-            self.key_state, self.hover_state, event
+            self.key_state,
+            self.hover_state,
+            event,
         )
-        results: Tuple[KeyState, HoverState] = self.popups.check_last_popup_buttons(*parameters)
+        results: Tuple[
+            KeyState, HoverState
+        ] = self.popups.check_last_popup_buttons(*parameters)
         self.key_state, self.hover_state = results
         self.buttons.add_continue_button(self.hover_state, self.screen)
         self.popups.add_user_input(user_name, score)
@@ -229,10 +251,12 @@ class GameEngine:
         if self.key_state == KeyState.CONTINUE:
             if user_name:
                 self.__save_user_name(user_name, score, is_win)
-                user_name = ''
+                user_name = ""
             self.key_state = KeyState.NOTHING
         else:
-            user_name = self.__take_input_from_user(event, user_name, score, is_win)
+            user_name = self.__take_input_from_user(
+                event, user_name, score, is_win
+            )
 
         return user_name
 
@@ -242,9 +266,11 @@ class GameEngine:
         Args:
             event: The pygame event.
         """
-        parameters: Tuple[KeyState, HoverState, pygame.event.Event] = (self.key_state, self.hover_state, event)
-
-        results: Any = self.popups.check_pause_button(*parameters)
+        results: Any = self.popups.check_pause_button(
+            self.key_state,
+            self.hover_state,
+            event,
+        )
         self.key_state, self.hover_state = results
 
         parameters = (self.key_state, self.hover_state, event)
@@ -268,7 +294,7 @@ class GameEngine:
             self.game.player.flag = False
 
         elif event.key == pygame.K_DOWN:
-            self.key_state =  KeyState.DOWN_KEY
+            self.key_state = KeyState.DOWN_KEY
             self.game.player.flag = False
 
         elif event.key == pygame.K_LEFT:
@@ -293,7 +319,7 @@ class GameEngine:
             if event.key == pygame.K_g:
                 self.key_state = KeyState.LEVEL_UP
 
-            elif event.key == pygame.K_p:  
+            elif event.key == pygame.K_p:
                 self.key_state = KeyState.PAUSE
                 self.hover_state = HoverState.PAUSE_HOVER
 
@@ -314,7 +340,6 @@ class GameEngine:
 
             elif event.key == pygame.K_i:
                 self.game.lives = float("+inf")
-
         else:
             if event.key == pygame.K_p:
                 self.key_state = KeyState.NOTHING
@@ -323,11 +348,9 @@ class GameEngine:
     def game_loop(self) -> None:
         """Run the main game loop until the game is closed."""
         clock: pygame.time.Clock = pygame.time.Clock()
-
-        user_name: str = ''
+        user_name: str = ""
         score: int = 0
         is_win: int = 0
-
         try:
             while self.running:
                 for event in pygame.event.get():
@@ -335,26 +358,21 @@ class GameEngine:
                     self.__check_if_esc_clicked(event)
                     if self.screenstate == ScreenState.MENU_WINDOW:
                         self.__check_menu_window_buttons(event)
-
                     if self.screenstate == ScreenState.SCORES_WINDOW:
-                        self.__display_score_window_buttons(event)
-
+                        self.__display_score_window_button(event)
                     if self.screenstate == ScreenState.MAZE_ON:
                         self.__display_pause_popup(event)
                         self.__check_keydown(event)
-
                     if self.screenstate == ScreenState.WIN_OR_LOSE:
                         user_name = self.__display_win_or_lose_popup(
                             event, user_name, score, is_win
                         )
-
                 if self.screenstate == ScreenState.MENU_WINDOW:
                     self.main_menu.display_main_menu(
                         self.hover_state, self.screen
                     )
-
                 if self.screenstate == ScreenState.MAZE_WINDOW:
-                    user_name = ''
+                    user_name = ""
                     score = 0
                     is_win = 0
                     self.game.score = 0
@@ -363,26 +381,19 @@ class GameEngine:
                     self.game.current_level = 1
                     self.game.build_maze()
                     self.screenstate = ScreenState.MAZE_ON
-
                 if self.screenstate == ScreenState.SCORES_WINDOW:
                     self.dashboard.display_users_dashboard()
-
                 if self.screenstate == ScreenState.MAZE_ON:
                     score, is_win = self.__display_maze_window(score, is_win)
-
                 if self.screenstate == ScreenState.WIN_OR_LOSE:
-                    self.popups.draw_last_popup(self.hover_state, user_name, score, is_win)
-
+                    self.popups.draw_last_popup(
+                        self.hover_state, user_name, score, is_win
+                    )
                 pygame.display.flip()
                 clock.tick(60)
-
         except KeyboardInterrupt:
             print("\nGame stopped.")
-
         except pygame.error as e:
             print(f"Error: {e}")
             pygame.quit()
             exit(1)
-
-        finally:
-            pygame.quit()

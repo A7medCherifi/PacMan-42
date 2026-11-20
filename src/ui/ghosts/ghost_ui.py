@@ -30,7 +30,9 @@ class GhostUI(GhostCore):
             return 0
         return 1
 
-    def add_ghosts(self, screen: pygame.Surface, grid: List[List[Cell]]) -> None:
+    def add_ghosts(
+        self, screen: pygame.Surface, grid: List[List[Cell]]
+    ) -> None:
         """Create the ghosts and add them to the corners of the maze.
         Called only once when the maze is built.
 
@@ -48,9 +50,13 @@ class GhostUI(GhostCore):
         for ghost in self.ghosts:
             position_x, position_y = ghost.current_position.center_item(36)
             ghost.next_frame = (position_x, position_y)
-            self.screen.blit(ghost.ghost_img['bottom'][0], (position_x, position_y))
+            self.screen.blit(
+                ghost.ghost_img["bottom"][0], (position_x, position_y)
+            )
 
-    def move_ghosts(self, pacman_position: Cell, pacman_pixels: Tuple[int, int]) -> None:
+    def move_ghosts(
+        self, pacman_position: Cell, pacman_pixels: Tuple[int, int]
+    ) -> None:
         """Draw every ghost with its current image and move it.
 
         Args:
@@ -69,6 +75,8 @@ class GhostUI(GhostCore):
 
             else:
                 if direction:
-                    self.screen.blit(ghost.ghost_img[direction][image_id], ghost.next_frame)
+                    self.screen.blit(
+                        ghost.ghost_img[direction][image_id], ghost.next_frame
+                    )
 
         self.assign_move(self.ghosts, pacman_position, pacman_pixels)

@@ -20,10 +20,4 @@ from src.core.config.parsing import Parsing
 from src.core.ghosts.ghost_core import GhostCore
 from src.core.ghosts.ghost import Ghost
 
-__all__ = [
-    'Parsing',
-    'Cell',
-    'MazeCore',
-    'GhostCore',
-    'Ghost'
-]
+__all__ = ["Parsing", "Cell", "MazeCore", "GhostCore", "Ghost"]
