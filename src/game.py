@@ -3,7 +3,7 @@ from src.ui.maze.maze_ui import MazeUI
 from src.ui.ghosts.ghost_ui import GhostUI
 from src.core.maze.gum import Gum
 from src.states import KeyState
-from src.ui.live_ui import GameStats
+from src.core.gamestats.gamestats import GameStats
 from src.core import Parsing
 import time
 
