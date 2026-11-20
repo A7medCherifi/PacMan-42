@@ -1,4 +1,4 @@
-from src.ui.player.player_ui import Player
+from src.core.player.player import Player
 from src.ui.maze.maze_ui import MazeUI
 from src.ui.ghosts.ghost_ui import GhostUI
 from src.core.maze.gum import Gum
