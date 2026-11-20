@@ -3,10 +3,22 @@ from src.errors import ParsingError
 from pydantic import BaseModel, field_validator, ConfigDict
 from pathlib import Path
 import json
+from typing import Any, List
 
 
-def check_int_validation(key, value, max, min, default):
-    """Check the value if its valid return it or return its default"""
+def check_int_validation(key: str, value: Any, max: int, min: int, default: int) -> int:
+    """Check value of attributes and printing the config miss in case.
+
+    Args:
+        key: The name of the config key
+        value: The value number.
+        max: The max value.
+        min: The min value.
+        default: The default value if not valid.
+
+    Returns:
+        int: The valid value.
+    """
     if isinstance(value, bool) or not isinstance(value, int):
         print(f"[config] '{key}' value must be 'int', tok default: {default}")
         return default
@@ -19,6 +31,7 @@ def check_int_validation(key, value, max, min, default):
 
 
 class ValidConfig(BaseModel):
+    """Pars the config file using pydantic model."""
     model_config = ConfigDict(extra="ignore")
 
     points_per_pacgum: int = 100
@@ -29,59 +42,108 @@ class ValidConfig(BaseModel):
 
     @field_validator('points_per_pacgum', mode='before')
     @classmethod
-    def validate_points_pacgum(cls, pacgum):
-        """Validate the Points_per_pacgum attribute and return valid or default value"""
+    def validate_points_pacgum(cls, pacgum: Any) -> int:
+        """Check the value given of points_per_pacgum.
+
+        Args:
+            pacgum: points_per_pacgum attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('points_per_pacgum', pacgum, 200, 10, 100)
     
     @field_validator('points_per_super_pacgum', mode='before')
     @classmethod
-    def validate_points_super(cls, super_pacgum):
-        """Validate the points_per_super_pacgum and return valid or default value"""
+    def validate_points_super(cls, super_pacgum: Any) -> int:
+        """Check the value given of points_per_super_pacgum.
+
+        Args:
+            super_pacgum: points_per_super_pacgum attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('points_per_super_pacgum', super_pacgum, 500, 200, 250)
 
     @field_validator('points_per_ghost', mode='before')
     @classmethod
-    def validate_points_ghost(cls, ghost):
-        """Validate the Points_per_ghost attribute and return valid or default value"""
+    def validate_points_ghost(cls, ghost: Any) -> int:
+        """Check the value given of points_per_ghost.
+
+        Args:
+            ghost: points_per_ghost attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('points_per_ghost', ghost, 800, 500, 500)
     
     @field_validator('seed', mode='before')
     @classmethod
-    def validate_seed(cls, seed):
-        """Validate the seed attribute and return valid or default value"""
+    def validate_seed(cls, seed: Any) -> int:
+        """Check the value given of seed.
+        
+        Args:
+            seed: seed attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('seed', seed, 10000, 0, 42)
 
     @field_validator('level_max_time', mode='before')
     @classmethod
-    def validate_level_time(cls, level_max_time):
-        """Validate the level_max_time attribute and return valid or default value"""
+    def validate_level_time(cls, level_max_time: Any) -> int:
+        """Check the value given of level_max_time.
+     
+        Args:
+            level_max_time: level_max_time attribute.
+
+        Returns:
+            int: valid value.
+        """
         return check_int_validation('level_max_time', level_max_time, 300, 10, 60)
 
 
 class Parsing:
-    def __init__(self, config):
-        self.config = config
+    """Read the config file and turn a ValidConfig object."""
 
-    def parse_config(self):
-        """Parse the config file using pydantic"""
-        path = Path(self.config)
+    def __init__(self, config: str) -> None:
+        """intialize the config file.
+
+        Args:
+            config: The path to the JSON config file.
+        """
+        self.config: str = config
+
+    def parse_config(self) -> ValidConfig:
+        """Parse the config file.
+
+        Returns:
+            ValidConfig: pydantic object.
+
+        Raises:
+            ParsingError: rais error if something went wrong.
+        """
+        path: Path = Path(self.config)
         if not path.exists() or path.suffix != '.json':
             raise ParsingError("Invalid config file!")
 
         try:
             with open(path, 'r') as file:
-                data = file.read()
+                data: str = file.read()
         except OSError:
             raise ParsingError("Cant read config.json")
 
-        config_input = []
+        config_input: List[str] = []
         for line in data.splitlines():
             if line.strip().startswith('#'):
                 continue
             config_input.append(line)
 
         try:
-            config_dict = json.loads('\n'.join(config_input)) 
+            config_dict: Any = json.loads('\n'.join(config_input)) 
         except json.JSONDecodeError:
             raise ParsingError("Invalid Json config!")
 
@@ -93,8 +155,21 @@ class Parsing:
                 print(f"[config] '{name}' missing, tok default")
 
         try:
-            parsing = ValidConfig(**config_dict)
+            parsing: ValidConfig = ValidConfig(**config_dict)
         except ValueError:
             raise ParsingError("Invalid Parsing!")
 
         return parsing
+
+    # def check_for_duplicate(self, config_input):
+    #     try:
+    #         config_dict: Any = json.loads('\n'.join(config_input), object_pairs_hook=list)
+    #     except json.JSONDecodeError:
+    #         raise ParsingError("Invalid Json config!")
+
+    #     print(config_dict)
+    #     dup_variables = [key for key, _ in config_dict]
+    #     if len(dup_variables) != len(set(dup_variables)):
+    #         raise ParsingError("Config can't have duplicate variables!")
+
+    #     return dict(config_dict)

@@ -1,31 +1,49 @@
 import pygame
-from typing import List
+from typing import List, Optional, Any, Tuple
 
 from src.core import MazeCore, Cell
-from src.errors import MazeError
 
 
 class MazeUI(MazeCore):
-    def __init__(self, width, height, screen:pygame.Surface):
+    """Draw the maze on the screen and build its grid of cells."""
+
+    def __init__(self, width: int, height: int, screen:pygame.Surface) -> None:
+        """Initialize the maze UI.
+
+        Args:
+            width: Number of cells per row.
+            height: Number of rows.
+            screen: The surface used for drawing.
+        """
         super().__init__(width, height)
 
-        self.screen = screen
+        self.screen: pygame.Surface = screen
         self.width, self.height = self._get_maze_size()
-        self.background = self._load_game_background()
-        self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel
+        self.background: pygame.Surface = self._load_game_background()
+        self.px_x, self.px_y = self._get_start_maze_position(
             self.width,
             self.height
         )
-        self.wall_color = (108, 76, 113)
+        self.wall_color: Tuple[int, int, int] = (108, 76, 113)
         self.grid: List[List[Cell]] = []
 
-    def run_maze(self, with_grid=False):
-        """The function who builds the maze"""
+    def run_maze(self, with_grid: bool = False) -> None:
+        """Draw the game background and then the maze.
+
+        Args:
+            with_grid: If True, also rebuild the grid of
+                Cell objects. Defaults to False.
+        """
         self.screen.blit(self.background, (0, 0))
         self.draw_maze(with_grid)
 
-    def draw_maze(self, with_grid):
-        """Draw the maze"""
+    def draw_maze(self, with_grid: bool) -> None:
+        """Draw the maze background and the walls of every cell.
+
+        Args:
+            with_grid: If True, rebuild self.grid with the
+                Cell objects of the maze.
+        """
         if with_grid:
             self.grid = []
 
@@ -33,22 +51,26 @@ class MazeUI(MazeCore):
             self.__draw_background(px)   # Color the background of the maze
 
             for y in range(len(self.maze)):
-                row = self.maze[y]
-                grid_row = []
+                row: List[int] = self.maze[y]
+                grid_row: List[Cell] = []
                 for x in range(len(row)):
-                    cell_hex = self.maze[y][x]
-                    cell_obj = self.__draw_cell_walls(px, cell_hex, x, y, with_grid)
+                    cell_hex: int = self.maze[y][x]
+                    cell_obj: Optional[Cell] = self.__draw_cell_walls(px, cell_hex, x, y, with_grid)
                     if cell_obj:
                         grid_row.append(cell_obj)
 
                 if with_grid:
                     self.grid.append(grid_row)
 
-    def __draw_background(self, px):
-        """Draw the background of the maze only"""
-        dark_background_color = (31, 18, 35)
+    def __draw_background(self, px: Any) -> None:
+        """Draw the background of the maze only.
+
+        Args:
+            px: The pixel array of the screen.
+        """
+        dark_background_color: Tuple[int, int, int] = (31, 18, 35)
         self.width, self.height = self._get_maze_size()
-        self.px_x, self.px_y = self._get_start_maze_position(      #px = pixel
+        self.px_x, self.px_y = self._get_start_maze_position(
             self.width,
             self.height
         )
@@ -57,15 +79,27 @@ class MazeUI(MazeCore):
             self.px_y:self.height + self.px_y
         ] = dark_background_color
 
-    def __draw_cell_walls(self, px, cell, x, y, with_grid):
-        """Draw walls of each Cell"""
-        cell_obj = Cell()
+    def __draw_cell_walls(self, px: Any, cell: int, x: int, y: int, with_grid: bool) -> Optional[Cell]:
+        """Draw the walls of one cell and create its Cell object.
 
-        thick = self.wall_size
-        x_start = (x * self.cell_size) + self.px_x    # Start X position of Wall
-        y_start = (y * self.cell_size) + self.px_y    # Start Y position of Wall
-        x_end = x_start + self.cell_size              # End X position of Wall
-        y_end = y_start + self.cell_size              # End y position of Wall
+        Args:
+            px: The pixel array of the screen.
+            cell: The hex value of the cell (bits for each wall).
+            x: Column index of the cell.
+            y: Row index of the cell.
+            with_grid: If True, return the created Cell object.
+
+        Returns:
+            Cell or None: The Cell object if with_grid is True,
+            else None.
+        """
+        cell_obj: Cell = Cell()
+
+        thick: int = self.wall_size
+        x_start: int = (x * self.cell_size) + self.px_x    # Start X position of Wall
+        y_start: int = (y * self.cell_size) + self.px_y    # Start Y position of Wall
+        x_end: int = x_start + self.cell_size              # End X position of Wall
+        y_end: int = y_start + self.cell_size              # End y position of Wall
 
         cell_obj.y = y
         cell_obj.x = x
