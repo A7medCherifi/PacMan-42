@@ -160,3 +160,16 @@ class Parsing:
             raise ParsingError("Invalid Parsing!")
 
         return parsing
+
+    # def check_for_duplicate(self, config_input):
+    #     try:
+    #         config_dict: Any = json.loads('\n'.join(config_input), object_pairs_hook=list)
+    #     except json.JSONDecodeError:
+    #         raise ParsingError("Invalid Json config!")
+
+    #     print(config_dict)
+    #     dup_variables = [key for key, _ in config_dict]
+    #     if len(dup_variables) != len(set(dup_variables)):
+    #         raise ParsingError("Config can't have duplicate variables!")
+
+    #     return dict(config_dict)

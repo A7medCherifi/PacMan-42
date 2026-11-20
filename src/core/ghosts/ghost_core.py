@@ -169,13 +169,13 @@ class GhostCore(Ghost):
         start_x, start_y = current_position.coordinates
         next_x, next_y = next_position.coordinates
 
-        if start_x >= next_x:
+        if start_x > next_x:
             return 'left'
         if start_x < next_x:
             return 'right'
         if start_y > next_y:
             return 'top'
-        if start_y <= next_y:
+        if start_y < next_y:
             return 'bottom'
         return 'bottom'
 
