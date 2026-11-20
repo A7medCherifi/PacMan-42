@@ -8,11 +8,11 @@ from src.ui.dashboard import Dashboard
 
 
 __all__ = [
-    'MazeUI', 
-    'GhostUI', 
-    'Player', 
-    'Popups',
-    'MainMenu',
-    'Buttons',
-    'Dashboard'
+    "MazeUI",
+    "GhostUI",
+    "Player",
+    "Popups",
+    "MainMenu",
+    "Buttons",
+    "Dashboard",
 ]

@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class HoverState(Enum):
     NO_HOVER = "nothing_hovered"
     START_HOVER = "start_hover"
@@ -10,6 +11,7 @@ class HoverState(Enum):
     RESUME_HOVER = "resume_hover"
     CONTINUE_HOVER = "continue"
     BACK_HOVER = "back"
+
 
 class ScreenState(Enum):
     MENU_WINDOW = "main_menu"
@@ -30,4 +32,3 @@ class KeyState(Enum):
     PAUSE = "pause"
     CONTINUE = "continue"
     BACK = "back"
-

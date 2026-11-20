@@ -1,5 +1,6 @@
 from typing import Tuple, Dict
 
+
 class Cell:
     """A single cell of the maze grid with its position and walls.
 
@@ -23,15 +24,15 @@ class Cell:
 
     def __init__(self) -> None:
         """Initialize a cell with default sizes, position and open walls."""
-        self.cell_size: int = 50      # size of the whole cell
-        self.cell_space: int = 45     # Size of the inside cell
-        self.wall_size: int = 5       # size of the wall
+        self.cell_size: int = 50  # size of the whole cell
+        self.cell_space: int = 45  # Size of the inside cell
+        self.wall_size: int = 5  # size of the wall
         self.start_x: int = int()
         self.start_y: int = int()
         self.end_x: int = int()
         self.end_y: int = int()
-        self.x: int = int()           # THe numerb or the cell in the original row
-        self.y: int = int()           # The number of the row in the original grid
+        self.x: int = int()  # THe numerb or the cell in the original row
+        self.y: int = int()  # The number of the row in the original grid
 
         self.direction: str = ""
         self.coordinates: Tuple[int, ...] = tuple()
@@ -39,10 +40,10 @@ class Cell:
         self.has_gum: bool = True
         self.has_superpacgum: bool = False
         self.walls: Dict[str, bool] = {
-            'top': True,      # True = M7lola
-            'right': True,
-            'bottom': True,
-            'left': True
+            "top": True,  # True = M7lola
+            "right": True,
+            "bottom": True,
+            "left": True,
         }
 
     def center_item(self, item_size: int) -> Tuple[int, int]:
@@ -58,7 +59,9 @@ class Cell:
         Returns:
             tuple: The (x, y) pixel position where the item starts.
         """
-        item_position: int = self.wall_size + (self.cell_space - item_size) // 2
+        item_position: int = (
+            self.wall_size + (self.cell_space - item_size) // 2
+        )
         return (self.start_x + item_position, self.start_y + item_position)
 
     def check_is_wall_open(self, wall: str) -> bool:

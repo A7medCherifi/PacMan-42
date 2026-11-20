@@ -1,4 +1,3 @@
-from pathlib import Path
 import pygame
 from typing import Tuple, List
 
@@ -20,7 +19,7 @@ class MazeCore(Cell):
 
         self.h: int = height
         self.w: int = width
-        self.background_img: str = 'assets/maze/maze_background.png'
+        self.background_img: str = "assets/maze/maze_background.png"
         self.maze: List[List[int]] = MazeGenerator(size=(width, height)).maze
 
     def maze_resize(self, width: int, height: int, seed: int = 0) -> None:
@@ -41,11 +40,17 @@ class MazeCore(Cell):
         Returns:
             tuple: The (width, height) of the whole maze in pixels.
         """
-        width: int = self.w * self.cell_size    # Width of the whole maze in pixels
-        height: int = self.h * self.cell_size   # Height of the whole maze in pixels
+        width: int = (
+            self.w * self.cell_size
+        )  # Width of the whole maze in pixels
+        height: int = (
+            self.h * self.cell_size
+        )  # Height of the whole maze in pixels
         return (width, height)
 
-    def _get_start_maze_position(self, width: int, height: int) -> Tuple[int, int]:
+    def _get_start_maze_position(
+        self, width: int, height: int
+    ) -> Tuple[int, int]:
         """Get the start pixel of the maze so it is centered on screen.
 
         Args:
@@ -55,8 +60,10 @@ class MazeCore(Cell):
         Returns:
             tuple: The (x, y) pixel where the maze starts.
         """
-        px_x: int = (1920 // 2) - width // 2            # Start of the maze (Prosition X)
-        px_y: int = (1080 // 2) - height // 2           # Start of the maze (Prosition Y)
+        px_x: int = (1920 // 2) - width // 2  # Start of the maze (Prosition X)
+        px_y: int = (
+            1080 // 2
+        ) - height // 2  # Start of the maze (Prosition Y)
 
         return (px_x, px_y)
 

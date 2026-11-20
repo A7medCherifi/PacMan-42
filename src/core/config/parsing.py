@@ -6,7 +6,9 @@ import json
 from typing import Any, List
 
 
-def check_int_validation(key: str, value: Any, max: int, min: int, default: int) -> int:
+def check_int_validation(
+    key: str, value: Any, max: int, min: int, default: int
+) -> int:
     """Check value of attributes and printing the config miss in case.
 
     Args:
@@ -24,7 +26,10 @@ def check_int_validation(key: str, value: Any, max: int, min: int, default: int)
         return default
 
     if value > max or value < min:
-        print(f"[config] '{key}' must be between {min} and {max}, tok default: {default}")
+        print(
+            f"[config] '{key}' must be between {min} and "
+            f"{max}, tok default: {default}"
+        )
         return default
 
     return value
@@ -32,6 +37,7 @@ def check_int_validation(key: str, value: Any, max: int, min: int, default: int)
 
 class ValidConfig(BaseModel):
     """Pars the config file using pydantic model."""
+
     model_config = ConfigDict(extra="ignore")
 
     points_per_pacgum: int = 100
@@ -40,7 +46,7 @@ class ValidConfig(BaseModel):
     seed: int = 42
     level_max_time: int = 60
 
-    @field_validator('points_per_pacgum', mode='before')
+    @field_validator("points_per_pacgum", mode="before")
     @classmethod
     def validate_points_pacgum(cls, pacgum: Any) -> int:
         """Check the value given of points_per_pacgum.
@@ -51,9 +57,9 @@ class ValidConfig(BaseModel):
         Returns:
             int: valid value.
         """
-        return check_int_validation('points_per_pacgum', pacgum, 200, 10, 100)
-    
-    @field_validator('points_per_super_pacgum', mode='before')
+        return check_int_validation("points_per_pacgum", pacgum, 200, 10, 100)
+
+    @field_validator("points_per_super_pacgum", mode="before")
     @classmethod
     def validate_points_super(cls, super_pacgum: Any) -> int:
         """Check the value given of points_per_super_pacgum.
@@ -64,9 +70,11 @@ class ValidConfig(BaseModel):
         Returns:
             int: valid value.
         """
-        return check_int_validation('points_per_super_pacgum', super_pacgum, 500, 200, 250)
+        return check_int_validation(
+            "points_per_super_pacgum", super_pacgum, 500, 200, 250
+        )
 
-    @field_validator('points_per_ghost', mode='before')
+    @field_validator("points_per_ghost", mode="before")
     @classmethod
     def validate_points_ghost(cls, ghost: Any) -> int:
         """Check the value given of points_per_ghost.
@@ -77,33 +85,35 @@ class ValidConfig(BaseModel):
         Returns:
             int: valid value.
         """
-        return check_int_validation('points_per_ghost', ghost, 800, 500, 500)
-    
-    @field_validator('seed', mode='before')
+        return check_int_validation("points_per_ghost", ghost, 800, 500, 500)
+
+    @field_validator("seed", mode="before")
     @classmethod
     def validate_seed(cls, seed: Any) -> int:
         """Check the value given of seed.
-        
+
         Args:
             seed: seed attribute.
 
         Returns:
             int: valid value.
         """
-        return check_int_validation('seed', seed, 10000, 0, 42)
+        return check_int_validation("seed", seed, 10000, 0, 42)
 
-    @field_validator('level_max_time', mode='before')
+    @field_validator("level_max_time", mode="before")
     @classmethod
     def validate_level_time(cls, level_max_time: Any) -> int:
         """Check the value given of level_max_time.
-     
+
         Args:
             level_max_time: level_max_time attribute.
 
         Returns:
             int: valid value.
         """
-        return check_int_validation('level_max_time', level_max_time, 300, 10, 60)
+        return check_int_validation(
+            "level_max_time", level_max_time, 300, 10, 60
+        )
 
 
 class Parsing:
@@ -127,30 +137,34 @@ class Parsing:
             ParsingError: rais error if something went wrong.
         """
         path: Path = Path(self.config)
-        if not path.exists() or path.suffix != '.json':
+        if not path.exists() or path.suffix != ".json":
             raise ParsingError("Invalid config file!")
 
         try:
-            with open(path, 'r') as file:
+            with open(path, "r") as file:
                 data: str = file.read()
         except OSError:
             raise ParsingError("Cant read config.json")
 
         config_input: List[str] = []
         for line in data.splitlines():
-            if line.strip().startswith('#'):
+            if line.strip().startswith("#"):
                 continue
             config_input.append(line)
 
         try:
-            config_dict: Any = json.loads('\n'.join(config_input)) 
+            config_dict: Any = json.loads("\n".join(config_input))
         except json.JSONDecodeError:
             raise ParsingError("Invalid Json config!")
 
         if not isinstance(config_dict, dict):
             raise ParsingError("Config must be a JSON object { ... }!")
 
-        for name in ValidConfig.model_fields:  # Get all the model attributes and see if all of them exist
+        for (
+            name
+        ) in (
+            ValidConfig.model_fields
+        ):  # Get all the model attributes and see if all of them exist
             if name not in config_dict:
                 print(f"[config] '{name}' missing, tok default")
 
@@ -160,16 +174,3 @@ class Parsing:
             raise ParsingError("Invalid Parsing!")
 
         return parsing
-
-    # def check_for_duplicate(self, config_input):
-    #     try:
-    #         config_dict: Any = json.loads('\n'.join(config_input), object_pairs_hook=list)
-    #     except json.JSONDecodeError:
-    #         raise ParsingError("Invalid Json config!")
-
-    #     print(config_dict)
-    #     dup_variables = [key for key, _ in config_dict]
-    #     if len(dup_variables) != len(set(dup_variables)):
-    #         raise ParsingError("Config can't have duplicate variables!")
-
-    #     return dict(config_dict)

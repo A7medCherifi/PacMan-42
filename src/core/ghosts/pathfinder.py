@@ -12,7 +12,9 @@ class PathFinder:
         """Initialize the path finder with an empty grid."""
         self.grid: List[List[Cell]] = []
 
-    def get_random_path(self, ghost: Ghost, target: Cell, grid: List[List[Cell]]) -> List[Cell]:
+    def get_random_path(
+        self, ghost: Ghost, target: Cell, grid: List[List[Cell]]
+    ) -> List[Cell]:
         """Get a random neighbor cell for the ghost to move to.
 
         Args:
@@ -37,7 +39,9 @@ class PathFinder:
         next_position: Cell = random.choice(neighbors)
         return [next_position]
 
-    def get_longest_path(self, ghost: Ghost, pacman_cell: Cell, grid: List[List[Cell]]) -> List[Cell]:
+    def get_longest_path(
+        self, ghost: Ghost, pacman_cell: Cell, grid: List[List[Cell]]
+    ) -> List[Cell]:
         """Get the next cell that takes the ghost away from Pac-Man.
 
         If the ghost is far enough (more than 5 cells) it moves randomly,
@@ -54,8 +58,12 @@ class PathFinder:
         self.grid = grid
         ghost.speed = 2
 
-        distances_from_pac: Dict[Cell, int] = self.__get_pacman_distances(pacman_cell)
-        ghost_neighbors: List[Cell] = self.__get_neighbors(ghost.current_position)
+        distances_from_pac: Dict[Cell, int] = self.__get_pacman_distances(
+            pacman_cell
+        )
+        ghost_neighbors: List[Cell] = self.__get_neighbors(
+            ghost.current_position
+        )
 
         ghost_cell: Cell = ghost.current_position
         if distances_from_pac[ghost_cell] > 5:
@@ -64,12 +72,17 @@ class PathFinder:
 
         next_position = ghost_neighbors[0]
         for neighbor in ghost_neighbors:
-            if distances_from_pac[neighbor] > distances_from_pac[next_position]:
+            if (
+                distances_from_pac[neighbor]
+                > distances_from_pac[next_position]
+            ):
                 next_position = neighbor
 
         return [next_position]
 
-    def get_shortest_path(self, ghost: Ghost, target: Cell, grid: List[List[Cell]]) -> List[Cell]:
+    def get_shortest_path(
+        self, ghost: Ghost, target: Cell, grid: List[List[Cell]]
+    ) -> List[Cell]:
         """Get the shortest path from the ghost to the target using BFS.
 
         Args:
@@ -109,7 +122,9 @@ class PathFinder:
                 queue.append(neighbor)
         return []
 
-    def __get_valid_path(self, visited: Dict[Cell, Optional[Cell]], target: Cell) -> List[Cell]:
+    def __get_valid_path(
+        self, visited: Dict[Cell, Optional[Cell]], target: Cell
+    ) -> List[Cell]:
         """Rebuild the path from the BFS parents dictionary.
 
         Args:
@@ -142,23 +157,23 @@ class PathFinder:
 
         neighbors: List[Cell] = []
         if y + 1 < len(self.grid):
-            cell: Cell = self.grid[y+1][x]
-            if cell.walls['top']:
+            cell: Cell = self.grid[y + 1][x]
+            if cell.walls["top"]:
                 neighbors.append(cell)
 
         if x + 1 < len(self.grid[y]):
-            cell = self.grid[y][x+1]
-            if cell.walls['left']:
+            cell = self.grid[y][x + 1]
+            if cell.walls["left"]:
                 neighbors.append(cell)
 
         if x - 1 >= 0:
-            cell = self.grid[y][x-1]
-            if cell.walls['right']:
+            cell = self.grid[y][x - 1]
+            if cell.walls["right"]:
                 neighbors.append(cell)
 
         if y - 1 >= 0:
-            cell = self.grid[y-1][x]
-            if cell.walls['bottom']:
+            cell = self.grid[y - 1][x]
+            if cell.walls["bottom"]:
                 neighbors.append(cell)
 
         return neighbors

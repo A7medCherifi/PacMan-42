@@ -33,11 +33,17 @@ class GhostCore(Ghost):
         now: datetime = datetime.now()
         died_time: Optional[datetime] = ghost.died_time
 
-        if (now - died_time).total_seconds() >= 1:
+        if died_time is not None and \
+           (now - died_time).total_seconds() >= 1:
             return 1
         return 0
 
-    def assign_move(self, ghosts: List[Ghost], pacman_position: Cell, pacman_pixels: Tuple[int, int]) -> None:
+    def assign_move(
+        self,
+        ghosts: List[Ghost],
+        pacman_position: Cell,
+        pacman_pixels: Tuple[int, int],
+    ) -> None:
         """Assign the next cell or the next frame to each ghost.
 
         Handles frozen ghosts, the died animation and respawn, the
@@ -67,21 +73,29 @@ class GhostCore(Ghost):
                     ghost.died_time = datetime.now()
                     continue
 
-            if not ghost.target_frame :
+            if not ghost.target_frame:
                 if ghost.runaway:
-                    path: List[Cell] = self.path_finder.get_longest_path(ghost, pacman_position, self.grid)
+                    path: List[Cell] = self.path_finder.get_longest_path(
+                        ghost, pacman_position, self.grid
+                    )
 
                 elif ghost.id in [1, 4]:
-                    path = self.path_finder.get_shortest_path(ghost, pacman_position, self.grid)
+                    path = self.path_finder.get_shortest_path(
+                        ghost, pacman_position, self.grid
+                    )
 
                 elif ghost.id in [2, 3]:
-                    path = self.path_finder.get_random_path(ghost, pacman_position, self.grid)
+                    path = self.path_finder.get_random_path(
+                        ghost, pacman_position, self.grid
+                    )
 
                 if not path:
                     continue
 
                 next_cell: Cell = path[0]
-                ghost.direction = self._get_direction(ghost.current_position, next_cell)
+                ghost.direction = self._get_direction(
+                    ghost.current_position, next_cell
+                )
                 ghost.current_position = next_cell
                 ghost.target_frame = self.__get_target_frame(next_cell)
 
@@ -89,7 +103,7 @@ class GhostCore(Ghost):
                 ghost.target_frame = tuple()
                 continue
 
-            # This so the ghost can move by frames, Adds animation 
+            # This so the ghost can move by frames, Adds animation
             ghost.next_frame = self.__get_next_frame(ghost)
 
     def create_ghosts(self, grid: List[List[Cell]]) -> List[Ghost]:
@@ -122,7 +136,9 @@ class GhostCore(Ghost):
 
         return [ghost1, ghost2, ghost3, ghost4]
 
-    def check_if_died(self, ghost: Ghost, pacman_pixels: Tuple[int, int]) -> bool:
+    def check_if_died(
+        self, ghost: Ghost, pacman_pixels: Tuple[int, int]
+    ) -> bool:
         """Check if the ghost touches Pac-Man.
 
         Args:
@@ -134,7 +150,7 @@ class GhostCore(Ghost):
         """
         current_x, current_y = ghost.next_frame
         pacman_x, pacman_y = pacman_pixels
-        hit: int = 36 - 10 
+        hit: int = 36 - 10
 
         touch_x: bool = pacman_x - hit < current_x < pacman_x + hit
         touch_y: bool = pacman_y - hit < current_y < pacman_y + hit
@@ -154,9 +170,11 @@ class GhostCore(Ghost):
         ghost.current_position = ghost.start_position
         ghost.next_frame = ghost.start_position.center_item(36)
         ghost.target_frame = tuple()
-        ghost.direction = 'bottom'
+        ghost.direction = "bottom"
 
-    def _get_direction(self, current_position: Cell, next_position: Cell) -> Optional[str]:
+    def _get_direction(
+        self, current_position: Cell, next_position: Cell
+    ) -> Optional[str]:
         """Get the direction of the next move of the ghost.
 
         Args:
@@ -170,14 +188,14 @@ class GhostCore(Ghost):
         next_x, next_y = next_position.coordinates
 
         if start_x > next_x:
-            return 'left'
+            return "left"
         if start_x < next_x:
-            return 'right'
+            return "right"
         if start_y > next_y:
-            return 'top'
+            return "top"
         if start_y < next_y:
-            return 'bottom'
-        return 'bottom'
+            return "bottom"
+        return "bottom"
 
     def __get_target_frame(self, cell: Cell) -> Tuple[int, int]:
         """Get the target cell position on the maze in pixels.
@@ -206,21 +224,31 @@ class GhostCore(Ghost):
         position_x, position_y = ghost.next_frame
         target_x, target_y = ghost.target_frame
 
-        if ghost.direction == 'top':
-            position_y = self.__move_negative_frames(ghost, position_y, target_y)
+        if ghost.direction == "top":
+            position_y = self.__move_negative_frames(
+                ghost, position_y, target_y
+            )
 
-        elif ghost.direction == 'right':
-            position_x = self.__move_positive_frames(ghost, position_x, target_x)
+        elif ghost.direction == "right":
+            position_x = self.__move_positive_frames(
+                ghost, position_x, target_x
+            )
 
-        elif ghost.direction == 'bottom':
-            position_y = self.__move_positive_frames(ghost, position_y, target_y)
+        elif ghost.direction == "bottom":
+            position_y = self.__move_positive_frames(
+                ghost, position_y, target_y
+            )
 
-        elif ghost.direction == 'left':
-            position_x = self.__move_negative_frames(ghost, position_x, target_x)
-        
+        elif ghost.direction == "left":
+            position_x = self.__move_negative_frames(
+                ghost, position_x, target_x
+            )
+
         return (position_x, position_y)
 
-    def __move_positive_frames(self, ghost: Ghost, position: int, target: int) -> int:
+    def __move_positive_frames(
+        self, ghost: Ghost, position: int, target: int
+    ) -> int:
         """Move forward by adding (speed frames) without passing the target.
 
         Args:
@@ -237,7 +265,9 @@ class GhostCore(Ghost):
             position += ghost.speed
         return position
 
-    def __move_negative_frames(self, ghost: Ghost, position: int, target: int) -> int:
+    def __move_negative_frames(
+        self, ghost: Ghost, position: int, target: int
+    ) -> int:
         """Moving backward (speed frames) without passing the target.
 
         Args:

@@ -20,12 +20,16 @@ class Fonts:
         __digits: str = "0123456789"
 
         self.chars_input: Dict[str, pygame.Surface] = {}
-        self.chars_input[' '] = pygame.image.load('assets/fonts/space.png')
+        self.chars_input[" "] = pygame.image.load("assets/fonts/space.png")
         for char in __upper_chars:
-            self.chars_input[char] = pygame.image.load(f'assets/fonts/upper/{char}.png')
+            self.chars_input[char] = pygame.image.load(
+                f"assets/fonts/upper/{char}.png"
+            )
 
         for num in __digits:
-            self.chars_input[num] = pygame.image.load(f'assets/fonts/digits/{num}.png')
+            self.chars_input[num] = pygame.image.load(
+                f"assets/fonts/digits/{num}.png"
+            )
 
 
 class Popups(PausePOP):
@@ -41,11 +45,17 @@ class Popups(PausePOP):
         self.screen = screen
         self.buttons = Buttons()
         self.font: Dict[str, pygame.Surface] = Fonts().chars_input
-        self.backgrounnd = pygame.image.load('assets/popups/popup_bg.jpg')
-        self.popup_win: pygame.Surface = pygame.image.load('assets/popups/popup_win.png')
-        self.popup_lose: pygame.Surface = pygame.image.load('assets/popups/popup_lose.png')
+        self.backgrounnd = pygame.image.load("assets/popups/popup_bg.jpg")
+        self.popup_win: pygame.Surface = pygame.image.load(
+            "assets/popups/popup_win.png"
+        )
+        self.popup_lose: pygame.Surface = pygame.image.load(
+            "assets/popups/popup_lose.png"
+        )
 
-    def draw_last_popup(self, state: HoverState, user_text: str, score: int, is_win: int) -> None:
+    def draw_last_popup(
+        self, state: HoverState, user_text: str, score: int, is_win: int
+    ) -> None:
         """Draw the win or lose popup at the end of the game.
 
         Args:
@@ -89,7 +99,12 @@ class Popups(PausePOP):
             self.screen.blit(number, (start_x, 492))
             start_x += 25
 
-    def check_last_popup_buttons(self, key_state: KeyState, hover_state: HoverState, event: pygame.event.Event) -> Tuple[KeyState, HoverState]:
+    def check_last_popup_buttons(
+        self,
+        key_state: KeyState,
+        hover_state: HoverState,
+        event: pygame.event.Event,
+    ) -> Tuple[KeyState, HoverState]:
         """Handle hover and click of the Continue button.
 
         Args:
@@ -130,5 +145,7 @@ class Popups(PausePOP):
 
         continue_x_end: int = 784 + x_size
         continue_y_end: int = 772 + y_size
-        continu: bool = 784 <= x <= continue_x_end and 772 <= y <= continue_y_end
+        continu: bool = (
+            784 <= x <= continue_x_end and 772 <= y <= continue_y_end
+        )
         return continu

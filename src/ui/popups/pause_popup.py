@@ -16,10 +16,16 @@ class PausePOP:
         """
         self.screen: pygame.Surface = screen
         self.buttons: Buttons = Buttons()
-        self.backgrounnd: pygame.Surface = pygame.image.load('assets/popups/popup_bg.jpg')
-        self.popup_pause: pygame.Surface = pygame.image.load('assets/popups/popup_pause.png')
+        self.backgrounnd: pygame.Surface = pygame.image.load(
+            "assets/popups/popup_bg.jpg"
+        )
+        self.popup_pause: pygame.Surface = pygame.image.load(
+            "assets/popups/popup_pause.png"
+        )
 
-    def draw_pause_popup(self, key_state: KeyState, hover_state: HoverState) -> None:
+    def draw_pause_popup(
+        self, key_state: KeyState, hover_state: HoverState
+    ) -> None:
         """Draw the pause popup if the game is paused.
 
         Args:
@@ -36,7 +42,12 @@ class PausePOP:
         self.screen.blit(self.popup_pause, (start_x, start_y))
         self.buttons.add_pause_popup_buttons(hover_state, self.screen)
 
-    def check_pause_popup_buttons(self, key_state: KeyState, hover_state: HoverState, event: pygame.event.Event) -> Tuple[KeyState, HoverState, bool]:
+    def check_pause_popup_buttons(
+        self,
+        key_state: KeyState,
+        hover_state: HoverState,
+        event: pygame.event.Event,
+    ) -> Tuple[KeyState, HoverState, bool]:
         """Handle hover and click of the Resume and Exit buttons.
 
         Args:
@@ -73,7 +84,9 @@ class PausePOP:
         return (key_state, hover_state, is_exit)
 
     @staticmethod
-    def check_pause_button(key_state: KeyState, hover_state: HoverState, event: pygame.event.Event) -> Tuple[KeyState, HoverState]:
+    def check_pause_button(
+        key_state: KeyState, hover_state: HoverState, event: pygame.event.Event
+    ) -> Tuple[KeyState, HoverState]:
         """Handle hover and click of the pause button in the corner.
 
         Args:
@@ -97,7 +110,7 @@ class PausePOP:
 
         elif event.type == pygame.MOUSEBUTTONDOWN and over:
             if key_state == KeyState.PAUSE:
-                key_state = KeyState.NOTHING 
+                key_state = KeyState.NOTHING
             else:
                 key_state = KeyState.PAUSE
 
