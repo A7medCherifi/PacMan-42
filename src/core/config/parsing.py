@@ -116,6 +116,7 @@ class Parsing:
             config: The path to the JSON config file.
         """
         self.config: str = config
+        self.keys = []
 
     def parse_config(self) -> ValidConfig:
         """Parse the config file.
@@ -140,10 +141,12 @@ class Parsing:
         for line in data.splitlines():
             if line.strip().startswith('#'):
                 continue
+            
+            # self.check_for_duplicate(line)
             config_input.append(line)
 
         try:
-            config_dict: Any = json.loads('\n'.join(config_input)) 
+            config_dict: Any = json.loads('\n'.join(config_input), object_pairs_hook=self.reject_duplicates) 
         except json.JSONDecodeError:
             raise ParsingError("Invalid Json config!")
 
@@ -161,15 +164,33 @@ class Parsing:
 
         return parsing
 
-    # def check_for_duplicate(self, config_input):
-    #     try:
-    #         config_dict: Any = json.loads('\n'.join(config_input), object_pairs_hook=list)
-    #     except json.JSONDecodeError:
-    #         raise ParsingError("Invalid Json config!")
+    def reject_duplicates(self, items: List[tuple[str, Any]]) -> dict[str, Any]:
+        keys = [key for key, _ in items]
+        if len(keys) != len(set(keys)):
+            raise ParsingError("Config can't have duplicate variables!")
+        return dict(items)
 
-    #     print(config_dict)
-    #     dup_variables = [key for key, _ in config_dict]
-    #     if len(dup_variables) != len(set(dup_variables)):
-    #         raise ParsingError("Config can't have duplicate variables!")
+    # def check_for_duplicate(self, line):
+    #     if not ':' in line:
+    #         return 
 
-    #     return dict(config_dict)
+    #     string = line
+    #     keys = []
+
+    #     while True:
+    #         items = string.partition(':')
+    #         key = items[0]
+    #         if ',' in items[0]:
+    #             key = items[0].split(',')[-1]
+            
+    #         keys.append(key.strip().strip('"'))
+    #         if not ':' in items[2]:
+    #             break
+
+    #         string = items[2].strip()
+
+    #     for key in keys:
+    #         if key in self.keys:
+    #             raise ParsingError(f"{key} is duplicated in config file !")
+    #         else:
+    #             self.keys.append(key)
