@@ -1,14 +1,15 @@
+import pygame
+import time
+
 from src.ui.player.player_ui import PlayerImages
 from src.ui.maze.maze_ui import MazeUI
 from src.core.maze.gum import Gum
-from src.ui.ghosts.ghost_ui import Ghost
+from src.core.ghosts.ghost import Ghost
 from src.core.ghosts.ghost_core import GhostCore
 from src.states import KeyState
 from src.core.config.parsing import ValidConfig
 from typing import List
 from src.core.maze.cell import Cell
-import pygame
-import time
 
 
 class Player:

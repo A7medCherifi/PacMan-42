@@ -3,30 +3,60 @@ from src.states import HoverState
 
 
 class Buttons:
+    """All the buttons of the game with their normal and hover images."""
+
     def __init__(self) -> None:
-        self.background_x = 1920
-        self.start = pygame.image.load("assets/menu/start.png")
-        self.start_hover = pygame.image.load("assets/menu/start_hover.png")
-        self.help = pygame.image.load("assets/menu/help.png")
-        self.help_hover = pygame.image.load("assets/menu/help_hover.png")
-        self.scores = pygame.image.load("assets/menu/scores.png")
-        self.scores_hover = pygame.image.load("assets/menu/scores_hover.png")
-        self.exit = pygame.image.load("assets/menu/exit.png")
-        self.exit_hover = pygame.image.load("assets/menu/exit_hover.png")
-        self.pause = pygame.image.load("assets/menu/pause.png")
-        self.pause_hover = pygame.image.load("assets/menu/pause_hover.png")
-        self.resume = pygame.image.load("assets/menu/resume.png")
-        self.resume_hover = pygame.image.load("assets/menu/resume_hover.png")
-        self.continu = pygame.image.load("assets/menu/continue.png")
-        self.continue_hover = pygame.image.load(
+        """Load the buttons images and store them as attributes."""
+        self.background_x: int = 1920
+        self.start: pygame.Surface = pygame.image.load("assets/menu/start.png")
+        self.start_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/start_hover.png"
+        )
+        self.help: pygame.Surface = pygame.image.load("assets/menu/help.png")
+        self.help_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/help_hover.png"
+        )
+        self.scores: pygame.Surface = pygame.image.load(
+            "assets/menu/scores.png"
+        )
+        self.scores_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/scores_hover.png"
+        )
+        self.exit: pygame.Surface = pygame.image.load("assets/menu/exit.png")
+        self.exit_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/exit_hover.png"
+        )
+        self.pause: pygame.Surface = pygame.image.load("assets/menu/pause.png")
+        self.pause_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/pause_hover.png"
+        )
+        self.resume: pygame.Surface = pygame.image.load(
+            "assets/menu/resume.png"
+        )
+        self.resume_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/resume_hover.png"
+        )
+        self.continu: pygame.Surface = pygame.image.load(
+            "assets/menu/continue.png"
+        )
+        self.continue_hover: pygame.Surface = pygame.image.load(
             "assets/menu/continue_hover.png"
         )
-        self.back = pygame.image.load("assets/menu/back.png")
-        self.back_hover = pygame.image.load("assets/menu/back_hover.png")
+        self.back: pygame.Surface = pygame.image.load("assets/menu/back.png")
+        self.back_hover: pygame.Surface = pygame.image.load(
+            "assets/menu/back_hover.png"
+        )
 
     def __start_buttoms(self, state: HoverState, screen: pygame.Surface,
                         start_x: int) -> None:
-        center_x = (self.background_x / 2) - (start_x / 2)
+        """Draw the start button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+            start_x: The width of the button image.
+        """
+        center_x: float = (self.background_x / 2) - (start_x / 2)
         if state != HoverState.START_HOVER:
             screen.blit(self.start, (center_x, 400))
         else:
@@ -34,7 +64,14 @@ class Buttons:
 
     def __score_buttoms(self, state: HoverState,
                         screen: pygame.Surface, start_x: int) -> None:
-        center_x = (self.background_x / 2) - (start_x / 2)
+        """Draw the scores button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+            start_x: The width of the button image.
+        """
+        center_x: float = (self.background_x / 2) - (start_x / 2)
         if state != HoverState.SCORES_HOVER:
             screen.blit(self.scores, (center_x, 493))
         else:
@@ -42,7 +79,14 @@ class Buttons:
 
     def __help_buttoms(self, state: HoverState,
                        screen: pygame.Surface, start_x: int) -> None:
-        center_x = (self.background_x / 2) - (start_x / 2)
+        """Draw the help button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+            start_x: The width of the button image.
+        """
+        center_x: float = (self.background_x / 2) - (start_x / 2)
         if state != HoverState.HELP_HOVER:
             screen.blit(self.help, (center_x, 583))
         else:
@@ -50,7 +94,14 @@ class Buttons:
 
     def __exit_buttoms(self, state: HoverState,
                        screen: pygame.Surface, start_x: int) -> None:
-        center_x = (self.background_x / 2) - (start_x / 2)
+        """Draw the exit button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+            start_x: The width of the button image.
+        """
+        center_x: float = (self.background_x / 2) - (start_x / 2)
         if state != HoverState.EXIT_HOVER:
             screen.blit(self.exit, (center_x, 673))
         else:
@@ -58,6 +109,12 @@ class Buttons:
 
     def blitting_buttoms(self, state: HoverState,
                          screen: pygame.Surface) -> None:
+        """Draw all the main menu buttons.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+        """
         self.__start_buttoms(state, screen, 288)
         self.__score_buttoms(state, screen, 288)
         self.__help_buttoms(state, screen, 288)
@@ -65,6 +122,12 @@ class Buttons:
 
     def add_pause_button(self, state: HoverState,
                          screen: pygame.Surface) -> None:
+        """Draw the pause button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+        """
         if state == HoverState.PAUSE_HOVER:
             screen.blit(self.pause_hover, (56, 56))
         else:
@@ -72,9 +135,15 @@ class Buttons:
 
     def add_pause_popup_buttons(self, state: HoverState,
                                 screen: pygame.Surface) -> None:
-        start_x = 816
-        start_y_resume = 572
-        start_y_exit = 676
+        """Draw the resume and exit buttons of the pause popup.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+        """
+        start_x: int = 816
+        start_y_resume: int = 572
+        start_y_exit: int = 676
         if state == HoverState.RESUME_HOVER:
             screen.blit(self.resume_hover, (start_x, start_y_resume))
         else:
@@ -87,8 +156,14 @@ class Buttons:
 
     def add_continue_button(self, state: HoverState,
                             screen: pygame.Surface) -> None:
-        start_x = 784
-        start_y = 772
+        """Draw the continue button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+        """
+        start_x: int = 784
+        start_y: int = 772
         if state == HoverState.CONTINUE_HOVER:
             screen.blit(self.continue_hover, (start_x, start_y))
         else:
@@ -96,8 +171,14 @@ class Buttons:
 
     def add_back_button(self, state: HoverState,
                         screen: pygame.Surface) -> None:
-        start_x = 816
-        start_y = 897
+        """Draw the back button.
+
+        Args:
+            state: The current hover state.
+            screen: The surface used for drawing.
+        """
+        start_x: int = 816
+        start_y: int = 897
         if state == HoverState.BACK_HOVER:
             screen.blit(self.back_hover, (start_x, start_y))
         else:

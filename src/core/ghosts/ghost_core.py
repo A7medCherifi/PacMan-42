@@ -209,7 +209,7 @@ class GhostCore(Ghost):
         position_x, position_y = cell.center_item(36)
         return (position_x, position_y)
 
-    def __get_next_frame(self, ghost: Ghost) -> Optional[Tuple[int, int]]:
+    def __get_next_frame(self, ghost: Ghost) -> Tuple[int, int]:
         """Get the next pixel position of the ghost to its target.
 
         To add the animation, the ghost moves (speed frames) each time

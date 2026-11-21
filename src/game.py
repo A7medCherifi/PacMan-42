@@ -15,7 +15,7 @@ class Game:
     def __init__(self, screen: pygame.Surface, config: Any) -> None:
         self.screen = screen
         self.maze = MazeUI(15, 15, screen)
-        self.ghosts = GhostUI(self.maze.cell_space)
+        self.ghosts = GhostUI(screen, self.maze.cell_space)
         self.grid: List[List[Cell]] = []
         self.gum = Gum(screen, self.maze)
         self.parsing = Parsing(config).parse_config()
@@ -78,7 +78,7 @@ class Game:
 
         self.maze.run_maze(with_grid=True)
         self.grid = self.maze.grid
-        self.ghosts.add_ghosts(self.screen, self.maze.grid)
+        self.ghosts.add_ghosts(self.maze.grid)
         self.gum.valid_cells(self.grid, count_gums)
 
     def pac_man(self, key_state: KeyState) -> int:

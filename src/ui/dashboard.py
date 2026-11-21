@@ -95,8 +95,9 @@ class Dashboard:
         if self.data is None:
             return
 
+        data: Dict[str, int] = self.data
         users: List[str] = sorted(
-            self.data, key=lambda item: self.data[item], reverse=True
+            data, key=lambda item: data[item], reverse=True
         )
         score_start_x: int = 1425
         start_y: int = 293

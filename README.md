@@ -113,11 +113,6 @@ The work was split between the two team members: acherifi focused on the maze, g
 ## Resources
 
 - [pygame documentation](https://www.pygame.org/docs/)
-- [pydantic documentation](https://docs.pydantic.dev/)
-- [uv documentation](https://docs.astral.sh/uv/)
-- [Breadth-first search – Wikipedia](https://en.wikipedia.org/wiki/Breadth-first_search)
-- [The Pac-Man Dossier](https://www.gamedeveloper.com/design/the-pac-man-dossier) – ghost behaviour in maze-chase games
-- [mypy documentation](https://mypy.readthedocs.io/)
 
 ### AI Usage
 

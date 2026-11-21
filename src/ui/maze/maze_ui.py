@@ -1,7 +1,8 @@
 import pygame
 from typing import List, Optional, Any, Tuple
 
-from src.core import MazeCore, Cell
+from src.core.maze.maze_core import MazeCore
+from src.core.maze.cell import Cell
 
 
 class MazeUI(MazeCore):

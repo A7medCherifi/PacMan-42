@@ -103,16 +103,13 @@ class PausePOP:
         x, y = pygame.mouse.get_pos()
         over: bool = 56 <= x <= 112 and 56 <= y <= 112
         if event.type == pygame.MOUSEMOTION:
-            if over or key_state == KeyState.PAUSE:
+            if over:
                 hover_state = HoverState.PAUSE_HOVER
             else:
                 hover_state = HoverState.NO_HOVER
 
         elif event.type == pygame.MOUSEBUTTONDOWN and over:
-            if key_state == KeyState.PAUSE:
-                key_state = KeyState.NOTHING
-            else:
-                key_state = KeyState.PAUSE
+            key_state = KeyState.PAUSE
 
         return (key_state, hover_state)
 

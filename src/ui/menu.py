@@ -1,5 +1,4 @@
 import pygame
-from typing import Optional
 
 from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState
@@ -8,9 +7,9 @@ from src.states import HoverState, ScreenState
 class MainMenu:
     """The main menu of the game with its buttons and windows."""
 
-    def __init__(self) -> None:
+    def __init__(self, screen: pygame.Surface) -> None:
         """Load the menu images and store them as attributes."""
-        self.screen: Optional[pygame.Surface] = None
+        self.screen: pygame.Surface = screen
         self.buttons: Buttons = Buttons()
         self.background: pygame.Surface = pygame.image.load(
             "assets/menu/background.png"
@@ -26,16 +25,13 @@ class MainMenu:
             "assets/popups/scores_bg.png"
         )
 
-    def display_main_menu(
-        self, hover_state: HoverState, screen: pygame.Surface
-    ) -> None:
+    def display_main_menu(self, hover_state: HoverState) -> None:
         """Draw the menu background and the title and the buttons.
 
         Args:
             hover_state: The current hover state.
             screen : The surface used for drawing.
         """
-        self.screen = screen
         background_x: int = 1920
         title_x: int = 600
         center_x: int = (background_x // 2) - (title_x // 2)

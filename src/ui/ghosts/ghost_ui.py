@@ -1,14 +1,16 @@
 import pygame
 from typing import List, Tuple, Optional
 
-from src.core import GhostCore, Cell, Ghost
+from src.core.ghosts.ghost import Ghost
+from src.core.ghosts.ghost_core import GhostCore
+from src.core.maze.cell import Cell
 from datetime import datetime
 
 
 class GhostUI(GhostCore):
     """Draw the ghosts on the screen and animate them."""
 
-    def __init__(self, cell_spcae: int) -> None:
+    def __init__(self, screen: pygame.Surface, cell_spcae: int) -> None:
         """Initialize the ghosts UI.
 
         Args:
@@ -16,7 +18,7 @@ class GhostUI(GhostCore):
         """
         super().__init__(cell_spcae)
         self.ghosts: List[Ghost] = []
-        self.screen: Optional[pygame.Surface] = None
+        self.screen: pygame.Surface = screen
 
     def __get_ghost_image_id(self) -> int:
         """Get the ghost animation frame based on the current second.
@@ -30,9 +32,7 @@ class GhostUI(GhostCore):
             return 0
         return 1
 
-    def add_ghosts(
-        self, screen: pygame.Surface, grid: List[List[Cell]]
-    ) -> None:
+    def add_ghosts(self, grid: List[List[Cell]]) -> None:
         """Create the ghosts and add them to the corners of the maze.
         Called only once when the maze is built.
 
@@ -40,7 +40,6 @@ class GhostUI(GhostCore):
             screen: The surface used for drawing.
             grid: The 2D list of Cell objects of the maze.
         """
-        self.screen = screen
         self.ghosts = self.create_ghosts(grid)
         self.add_ghosts_to_maze()
         # self.assign_move(self.ghosts, pacman_position)
