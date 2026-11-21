@@ -20,7 +20,6 @@ class GameEngine:
         """
         self.screen: pygame.Surface = screen
         self.running: bool = True
-        self.cheat_mode = False
 
         self.hover_state: HoverState = HoverState.NO_HOVER
         self.screenstate: ScreenState = ScreenState.MENU_WINDOW
@@ -120,7 +119,7 @@ class GameEngine:
         Returns:
             tuple: The updated (score, is_win) values.
         """
-        is_win = self.game.pac_man(self.key_state, self.cheat_mode)
+        is_win = self.game.pac_man(self.key_state)
         if self.key_state == KeyState.LEVEL_UP:
             self.key_state = KeyState.NOTHING
 
@@ -328,9 +327,10 @@ class GameEngine:
                     is_died: bool = any(g.died_animation for g in ghosts)
                     runaway: bool = False if ghosts[0].runaway else True
                     if runaway is True:
-                        self.cheat_mode = True
+                        self.game.cheat_mode = True
                     else:
-                        self.cheat_mode = False
+                        self.game.cheat_mode = False
+
                     if is_died:
                         runaway = True
 

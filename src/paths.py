@@ -5,7 +5,7 @@ def asset(file_path: str) -> Path:
     """Get the path of a file inside the assets folder.
 
     Args:
-        file_path: The path of the file inside of assets folder,
+        file_path: The path of the file inside of assets folder
 
     Returns:
         The path to the asset file.
