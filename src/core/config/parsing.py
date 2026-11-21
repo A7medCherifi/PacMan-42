@@ -126,7 +126,6 @@ class Parsing:
             config: The path to the JSON config file.
         """
         self.config: str = config
-        self.keys: List[str] = []
 
     def parse_config(self) -> ValidConfig:
         """Parse the config file.

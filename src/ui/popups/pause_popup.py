@@ -3,6 +3,7 @@ from typing import Tuple
 
 from src.ui.buttons import Buttons
 from src.states import KeyState, HoverState
+from src.paths import asset
 
 
 class PausePOP:
@@ -17,10 +18,10 @@ class PausePOP:
         self.screen: pygame.Surface = screen
         self.buttons: Buttons = Buttons()
         self.backgrounnd: pygame.Surface = pygame.image.load(
-            "assets/popups/popup_bg.jpg"
+            asset("popups/popup_bg.jpg")
         )
         self.popup_pause: pygame.Surface = pygame.image.load(
-            "assets/popups/popup_pause.png"
+            asset("popups/popup_pause.png")
         )
 
     def draw_pause_popup(

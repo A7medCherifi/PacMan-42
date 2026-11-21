@@ -1,5 +1,6 @@
 import pygame
 from src.states import HoverState
+from src.paths import asset
 
 
 class Buttons:
@@ -8,43 +9,43 @@ class Buttons:
     def __init__(self) -> None:
         """Load the buttons images and store them as attributes."""
         self.background_x: int = 1920
-        self.start: pygame.Surface = pygame.image.load("assets/menu/start.png")
+        self.start: pygame.Surface = pygame.image.load(asset("menu/start.png"))
         self.start_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/start_hover.png"
+            asset("menu/start_hover.png")
         )
-        self.help: pygame.Surface = pygame.image.load("assets/menu/help.png")
+        self.help: pygame.Surface = pygame.image.load(asset("menu/help.png"))
         self.help_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/help_hover.png"
+            asset("menu/help_hover.png")
         )
         self.scores: pygame.Surface = pygame.image.load(
-            "assets/menu/scores.png"
+            asset("menu/scores.png")
         )
         self.scores_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/scores_hover.png"
+            asset("menu/scores_hover.png")
         )
-        self.exit: pygame.Surface = pygame.image.load("assets/menu/exit.png")
+        self.exit: pygame.Surface = pygame.image.load(asset("menu/exit.png"))
         self.exit_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/exit_hover.png"
+            asset("menu/exit_hover.png")
         )
-        self.pause: pygame.Surface = pygame.image.load("assets/menu/pause.png")
+        self.pause: pygame.Surface = pygame.image.load(asset("menu/pause.png"))
         self.pause_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/pause_hover.png"
+            asset("menu/pause_hover.png")
         )
         self.resume: pygame.Surface = pygame.image.load(
-            "assets/menu/resume.png"
+            asset("menu/resume.png")
         )
         self.resume_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/resume_hover.png"
+            asset("menu/resume_hover.png")
         )
         self.continu: pygame.Surface = pygame.image.load(
-            "assets/menu/continue.png"
+            asset("menu/continue.png")
         )
         self.continue_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/continue_hover.png"
+            asset("menu/continue_hover.png")
         )
-        self.back: pygame.Surface = pygame.image.load("assets/menu/back.png")
+        self.back: pygame.Surface = pygame.image.load(asset("menu/back.png"))
         self.back_hover: pygame.Surface = pygame.image.load(
-            "assets/menu/back_hover.png"
+            asset("menu/back_hover.png")
         )
 
     def __start_buttoms(self, state: HoverState, screen: pygame.Surface,

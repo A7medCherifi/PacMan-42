@@ -4,6 +4,7 @@ from typing import Tuple, Dict, Optional
 from src.ui.popups.pause_popup import PausePOP
 from src.ui.buttons import Buttons
 from src.states import KeyState, HoverState
+from src.paths import asset
 
 
 class Fonts:
@@ -20,15 +21,15 @@ class Fonts:
         __digits: str = "0123456789"
 
         self.chars_input: Dict[str, pygame.Surface] = {}
-        self.chars_input[" "] = pygame.image.load("assets/fonts/space.png")
+        self.chars_input[" "] = pygame.image.load(asset("fonts/space.png"))
         for char in __upper_chars:
             self.chars_input[char] = pygame.image.load(
-                f"assets/fonts/upper/{char}.png"
+                asset(f"fonts/upper/{char}.png")
             )
 
         for num in __digits:
             self.chars_input[num] = pygame.image.load(
-                f"assets/fonts/digits/{num}.png"
+                asset(f"fonts/digits/{num}.png")
             )
 
 
@@ -45,12 +46,12 @@ class Popups(PausePOP):
         self.screen = screen
         self.buttons = Buttons()
         self.font: Dict[str, pygame.Surface] = Fonts().chars_input
-        self.backgrounnd = pygame.image.load("assets/popups/popup_bg.jpg")
+        self.backgrounnd = pygame.image.load(asset("popups/popup_bg.jpg"))
         self.popup_win: pygame.Surface = pygame.image.load(
-            "assets/popups/popup_win.png"
+            asset("popups/popup_win.png")
         )
         self.popup_lose: pygame.Surface = pygame.image.load(
-            "assets/popups/popup_lose.png"
+            asset("popups/popup_lose.png")
         )
 
     def draw_last_popup(

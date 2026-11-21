@@ -2,6 +2,7 @@ import pygame
 
 from src.ui.buttons import Buttons
 from src.states import HoverState, ScreenState
+from src.paths import asset
 
 
 class MainMenu:
@@ -12,17 +13,17 @@ class MainMenu:
         self.screen: pygame.Surface = screen
         self.buttons: Buttons = Buttons()
         self.background: pygame.Surface = pygame.image.load(
-            "assets/menu/background.png"
+            asset("menu/background.png")
         )
         self.instructions: pygame.Surface = pygame.image.load(
-            "assets/menu/instructions.png"
+            asset("menu/instructions.png")
         )
         self.instructions_bg: pygame.Surface = pygame.image.load(
-            "assets/popups/popup_bg.jpg"
+            asset("popups/popup_bg.jpg")
         )
-        self.title: pygame.Surface = pygame.image.load("assets/menu/title.png")
+        self.title: pygame.Surface = pygame.image.load(asset("menu/title.png"))
         self.scores_bg: pygame.Surface = pygame.image.load(
-            "assets/popups/scores_bg.png"
+            asset("popups/scores_bg.png")
         )
 
     def display_main_menu(self, hover_state: HoverState) -> None:

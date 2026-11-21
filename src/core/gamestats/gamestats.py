@@ -2,6 +2,7 @@ import pygame
 from src.ui.maze.maze_ui import MazeUI
 from src.ui.gamestats.gamestats_ui import StatsImages
 
+from src.paths import asset
 from src.core.config.parsing import ValidConfig
 import time
 
@@ -13,7 +14,7 @@ class GameStats:
         self.stats_images = StatsImages()
         self.screen = screen
         self.numbe_width = pygame.image.load(
-            "assets/hud/hud_text/big/0.png"
+            asset("hud/hud_text/big/0.png")
         ).get_width()
         self.panel_lives_width_height = (190, 118)
         self.panel_scores_width_height = (190, 250)

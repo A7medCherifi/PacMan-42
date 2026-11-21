@@ -2,6 +2,7 @@ import pygame
 from datetime import datetime
 from typing import Optional, Tuple, Dict, List
 
+from src.paths import asset
 from src.core.maze.cell import Cell
 
 
@@ -11,35 +12,35 @@ class GhostImages:
     def __init__(self) -> None:
         """Load the ghost images for every direction and state."""
         self.right0: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_right_0.png"
+            asset("ghosts/pinky/pinky_right_0.png")
         )
         self.right1: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_right_1.png"
+            asset("ghosts/pinky/pinky_right_1.png")
         )
         self.left0: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_left_0.png"
+            asset("ghosts/pinky/pinky_left_0.png")
         )
         self.left1: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_left_1.png"
+            asset("ghosts/pinky/pinky_left_1.png")
         )
         self.down0: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_down_0.png"
+            asset("ghosts/pinky/pinky_down_0.png")
         )
         self.down1: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_down_1.png"
+            asset("ghosts/pinky/pinky_down_1.png")
         )
         self.top0: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_up_0.png"
+            asset("ghosts/pinky/pinky_up_0.png")
         )
         self.top1: pygame.Surface = pygame.image.load(
-            "assets/ghosts/pinky/pinky_up_1.png"
+            asset("ghosts/pinky/pinky_up_1.png")
         )
 
         self.freeze: pygame.Surface = pygame.image.load(
-            "assets/ghosts/freeze/freezed.png"
+            asset("ghosts/freeze/freezed.png")
         )
         self.died: pygame.Surface = pygame.image.load(
-            "assets/ghosts/died/died.png"
+            asset("ghosts/died/died.png")
         )
 
 

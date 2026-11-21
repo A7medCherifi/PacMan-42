@@ -1,8 +1,10 @@
 import pygame
 from typing import Tuple, List
+from pathlib import Path
 
 from mazegenerator import MazeGenerator
 from src.core.maze.cell import Cell
+from src.paths import asset
 
 
 class MazeCore(Cell):
@@ -19,7 +21,7 @@ class MazeCore(Cell):
 
         self.h: int = height
         self.w: int = width
-        self.background_img: str = "assets/maze/maze_background.png"
+        self.background_img: Path = asset("maze/maze_background.png")
         self.maze: List[List[int]] = MazeGenerator(size=(width, height)).maze
 
     def maze_resize(self, width: int, height: int, seed: int = 0) -> None:

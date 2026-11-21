@@ -275,7 +275,6 @@ class GameEngine:
             self.screenstate = ScreenState.MENU_WINDOW
             self.key_state = KeyState.NOTHING
             self.hover_state = HoverState.NO_HOVER
-            # self.game.current_level = 1
 
     def __player_movements(self, event: pygame.event.Event) -> None:
         """Set the movement direction from the key press.

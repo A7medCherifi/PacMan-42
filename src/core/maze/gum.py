@@ -4,6 +4,7 @@ from typing import List
 
 from src.core.maze.cell import Cell
 from src.core.maze.maze_core import MazeCore
+from src.paths import asset
 
 
 class Gum:
@@ -17,10 +18,10 @@ class Gum:
             maze: The maze object, used for its width (w) and height (h).
         """
         self.gum_photo: pygame.Surface = pygame.image.load(
-            "assets/gum/pacgum_12.png"
+            asset("gum/pacgum_12.png")
         )
         self.super_gum_photo: pygame.Surface = pygame.image.load(
-            "assets/gum/superpacgum_24.png"
+            asset("gum/superpacgum_24.png")
         )
         self.screen: pygame.Surface = screen
         self.rows: int = maze.h
