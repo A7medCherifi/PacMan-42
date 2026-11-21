@@ -120,7 +120,6 @@ class Game:
                 self.score += self.player.score
                 if self.current_level < self.max_level:
                     self.game_stats.start_time = time.time()
-                    # print("j")
                     self.current_level += 1
                     self.build_maze()
 
