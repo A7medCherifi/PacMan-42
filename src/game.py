@@ -81,7 +81,7 @@ class Game:
         self.ghosts.add_ghosts(self.maze.grid)
         self.gum.valid_cells(self.grid, count_gums)
 
-    def pac_man(self, key_state: KeyState) -> int:
+    def pac_man(self, key_state: KeyState, cheat_mode: bool) -> int:
         if key_state == KeyState.PAUSE:
             if self.pause_start == 0:
                 self.pause_start = time.time()
@@ -99,7 +99,7 @@ class Game:
             self.lives = self.player.check_if_pacman_died(
                 self.ghosts.ghosts, self.lives
             )
-            self.player.play_pac_man(key_state, self.ghosts.ghosts)
+            self.player.play_pac_man(key_state, self.ghosts.ghosts, cheat_mode)
             self.game_stats.blitting_score_live(
                 self.lives,
                 self.current_level,
