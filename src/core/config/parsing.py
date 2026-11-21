@@ -177,18 +177,18 @@ class Parsing:
 
     @staticmethod
     def reject_duplicates(items: List[tuple[str, Any]]) -> dict[str, Any]:
-        """Check if there is a duplicate key and raise error.
+        """Check if there is a duplicate key and print warnning.
 
         Args:
             items: list of tuples that has key and value of user input.
 
         Returns:
             items: items as a dictionary .
-
-        Raises:
-            ParsingError: rais error if there is duplicate
         """
         keys: List[str] = [key for key, _ in items]
-        if len(keys) != len(set(keys)):
-            raise ParsingError("Config can't have duplicate variables!")
+        saved_keys = set()
+        for key in keys:
+            if key in saved_keys:
+                print(f"'{key}' is duplicated, took the last value!")
+            saved_keys.add(key)
         return dict(items)
