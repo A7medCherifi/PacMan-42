@@ -34,7 +34,6 @@ class Player:
         self.key = KeyState.NOTHING
         self.pacgum_time = 0.0
         self.death_time = 0.0
-        self.already_running = False
         self.game_data = parsing
         self.flag = False
 
@@ -189,7 +188,8 @@ class Player:
             self.is_pacman_death = False
 
     def __checking_deaths_superpacgum_events(self, key_state: KeyState,
-                                             ghosts: List[Ghost]) -> None:
+                                             ghosts: List[Ghost],
+                                             is_cheat_mode: bool) -> None:
 
         self.key = key_state
 
@@ -204,7 +204,7 @@ class Player:
                 end_time = time.time()
             if end_time - self.pacgum_time >= 10:
                 self.pacman_has_supergum = False
-                if not self.already_running:
+                if not is_cheat_mode:
                     ghost.runaway = False
                 self.pacgum_time = 0.0
 
@@ -240,10 +240,8 @@ class Player:
             self.pacgum_time = time.time()
             if not ghosts[0].runaway:
                 self.pacman_has_supergum = True
-                self.already_running = False
             else:
                 self.pacman_has_supergum = True
-                self.already_running = True
         return current_cell
 
     def __moving_pacmun(self, current_cell: Cell) -> None:
@@ -266,8 +264,10 @@ class Player:
             self.current_photo, (self.pacman_px_x, self.pacman_px_y)
         )
 
-    def play_pac_man(self, key_state: KeyState, ghosts: List[Ghost]) -> None:
+    def play_pac_man(self, key_state: KeyState, ghosts: List[Ghost],
+                     is_cheat_mode: bool) -> None:
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
-        self.__checking_deaths_superpacgum_events(key_state, ghosts)
+        self.__checking_deaths_superpacgum_events(key_state, ghosts,
+                                                  is_cheat_mode)
         self.__adding_gums_score(ghosts, current_cell)
         self.__moving_pacmun(current_cell)
