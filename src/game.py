@@ -12,14 +12,25 @@ import pygame
 
 
 class Game:
+    """Hold the game state and run one frame of play.
+
+    Owns the maze, ghosts, gums, player and HUD, and decides when a level
+    is won, the game is won, or the game is lost.
+    """
     def __init__(self, screen: pygame.Surface, config: Any) -> None:
+        """Create the game objects and load the configuration.
+
+        Args:
+            screen: The pygame surface used for drawing.
+            config: Path to the game configuration file.
+        """
         self.screen = screen
         self.maze = MazeUI(15, 15, screen)
         self.ghosts = GhostUI(screen, self.maze.cell_space)
         self.grid: List[List[Cell]] = []
         self.gum = Gum(screen, self.maze)
         self.parsing = Parsing(config).parse_config()
-        self.player = Player(self.maze, self.gum, self.parsing)
+        self.player = Player(self.maze, self.parsing)
         self.max_level = 10
         self.current_level = 1
         self.game_stats = GameStats(self.maze, screen, self.parsing)
@@ -30,11 +41,16 @@ class Game:
         self.cheat_mode: bool = False
 
     def build_maze(self) -> None:
+        """Build the maze, player, gums and ghosts for the current level.
+
+        Resets the level timer, creates a new player (keeping the score of
+        the previous levels in live_score) and places the gums.
+        """
         if self.current_level == 1:
             self.game_stats.start_time = time.time()
             self.maze.maze_resize(15, 15, seed=self.parsing.seed)
             self.gum = Gum(self.screen, self.maze)
-            self.player = Player(self.maze, self.gum, self.parsing)
+            self.player = Player(self.maze, self.parsing)
             count_gums = 70
 
         elif self.current_level == 2:
@@ -42,7 +58,7 @@ class Game:
             self.maze.maze_resize(17, 17)
             self.gum = Gum(self.screen, self.maze)
             self.live_score += self.player.score
-            self.player = Player(self.maze, self.gum, self.parsing)
+            self.player = Player(self.maze, self.parsing)
             count_gums = 80
 
         elif self.current_level >= 3:
@@ -50,7 +66,7 @@ class Game:
             self.maze.maze_resize(17, 19)
             self.gum = Gum(self.screen, self.maze)
             self.live_score += self.player.score
-            self.player = Player(self.maze, self.gum, self.parsing)
+            self.player = Player(self.maze, self.parsing)
 
             if self.current_level == 3:
                 self.game_stats.start_time = time.time()
@@ -83,6 +99,18 @@ class Game:
         self.gum.valid_cells(self.grid, count_gums)
 
     def pac_man(self, key_state: KeyState) -> int:
+        """Run one frame of the game.
+
+        While paused, the clock is frozen. On the first frame after the
+        pause, the pause duration is added to the level, power and death
+        timers so they continue where they stopped.
+
+        Args:
+            key_state: The current key state from the engine.
+
+        Returns:
+            int: 0 while playing, -1 when the game is lost, 1 when it is won.
+        """
         if key_state == KeyState.PAUSE:
             if self.pause_start == 0:
                 self.pause_start = time.time()

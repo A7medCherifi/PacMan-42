@@ -3,7 +3,6 @@ import time
 
 from src.ui.player.player_ui import PlayerImages
 from src.ui.maze.maze_ui import MazeUI
-from src.core.maze.gum import Gum
 from src.core.ghosts.ghost import Ghost
 from src.core.ghosts.ghost_core import GhostCore
 from src.states import KeyState
@@ -13,12 +12,24 @@ from src.core.maze.cell import Cell
 
 
 class Player:
-    def __init__(self, maze: MazeUI, gum: Gum, parsing: ValidConfig) -> None:
+    """Pac-Man's logic and drawing: movement, score, power and death.
+
+    Position is kept as a cell (pacman_x, pacman_y) and as pixels
+    (pacman_px_x, pacman_px_y). While moving between two cells, target
+    counts the progress from 0 to 50.
+    """
+    def __init__(self, maze: MazeUI, parsing: ValidConfig) -> None:
+        """Place Pac-Man in the middle of the maze with a clean state.
+
+        Args:
+            maze: The maze, used for the grid and the screen.
+            parsing: The validated configuration (points per item).
+        """
 
         self.photos = PlayerImages()
 
         self.maze = maze
-        self.gum = gum
+
         self.ghost_core = GhostCore(45)
         self.pacman_x = self.maze.w // 2
         self.pacman_y = self.maze.h // 2
@@ -39,6 +50,17 @@ class Player:
 
     def __checking_target(self, position: int, x_or_y: str,
                           photos: List[pygame.Surface]) -> None:
+        """Advance the movement to the next cell by one step.
+
+        Each call moves Pac-Man a few pixels and picks the mouth frame
+        from the progress in target. When target reaches 50, the cell
+        changes and the progress goes back to 0.
+
+        Args:
+            position: 1 to move forward, -1 to move backward.
+            x_or_y: "x" for a horizontal move, "y" for a vertical one.
+            photos: The four mouth frames for the current direction.
+        """
         if self.target == 0:
             self.current_photo = photos[0]
             self.target += 4
@@ -76,6 +98,7 @@ class Player:
             self.target = 0
 
     def __changing_position(self) -> None:
+        """Take one movement step in the current direction."""
         if self.direction == KeyState.RIGHT_KEY:
             self.__checking_target(
                 1,
@@ -124,7 +147,11 @@ class Player:
             )
 
     def __moving_up(self, current_cell: Cell) -> None:
+        """Move up one step if the top wall is open, otherwise stay.
 
+        Args:
+            current_cell: The cell Pac-Man is standing in.
+        """
         if current_cell.check_is_wall_open("top"):
             self.__changing_position()
         else:
@@ -132,6 +159,11 @@ class Player:
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
     def __moving_down(self, current_cell: Cell) -> None:
+        """Move down one step if the bottom wall is open, otherwise stay.
+
+        Args:
+            current_cell: The cell Pac-Man is standing in.
+        """
         if current_cell.check_is_wall_open("bottom"):
             self.__changing_position()
         else:
@@ -139,6 +171,11 @@ class Player:
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
     def __moving_left(self, current_cell: Cell) -> None:
+        """Move left one step if the left wall is open, otherwise stay.
+
+        Args:
+            current_cell: The cell Pac-Man is standing in.
+        """
         if current_cell.check_is_wall_open("left"):
             self.__changing_position()
         else:
@@ -146,6 +183,11 @@ class Player:
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
     def __moving_right(self, current_cell: Cell) -> None:
+        """Move right one step if the top wall is open, otherwise stay.
+
+        Args:
+            current_cell: The cell Pac-Man is standing in.
+        """
         if current_cell.check_is_wall_open("right"):
             self.__changing_position()
         else:
@@ -153,11 +195,24 @@ class Player:
             self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
 
     def get_pacman_position(self) -> Cell:
+        """Return the cell Pac-Man is in."""
         position = self.maze.grid[self.pacman_y][self.pacman_x]
         return position
 
     def check_if_pacman_died(self, ghosts: List[Ghost],
                              lives: int | float) -> int | float:
+        """Start the death sequence if a dangerous ghost touches Pac-Man.
+
+        Ignores frozen ghosts, scared ghosts, and ghosts touching him
+        while he is already dying.
+
+        Args:
+            ghosts: All the ghosts of the level.
+            lives: The number of lives before this check.
+
+        Returns:
+            int | float: The lives left, one less if Pac-Man was hit.
+        """
         for ghost in ghosts:
             pacman_pixels = self.pacman_px_x, self.pacman_px_y
             if ghost.freeze:
@@ -172,6 +227,10 @@ class Player:
         return lives
 
     def __death_animation(self) -> None:
+        """Show the death frame that matches the time since the hit.
+
+        The animation lasts 2 seconds. After that, the death state ends.
+        """
         if self.is_pacman_death:
             if time.time() - self.death_time <= 0.4:
                 self.current_photo = self.photos.player_death1
@@ -190,6 +249,19 @@ class Player:
     def __checking_deaths_superpacgum_events(self, key_state: KeyState,
                                              ghosts: List[Ghost],
                                              is_cheat_mode: bool) -> None:
+        """Handle the ghost score, the 10 s power and the death sequence.
+
+        Adds points for eaten ghosts, keeps the ghosts scared while the
+        power lasts, and ends it after 10 seconds. While Pac-Man is
+        dying, the ghosts freeze. When the animation ends, the ghosts go
+        back to their corners and Pac-Man returns to the center.
+
+        Args:
+            key_state: The current key state from the engine.
+            ghosts: All the ghosts of the level.
+            is_cheat_mode: If True, the ghosts stay scared when the power
+                ends (the cheat key is on).
+        """
 
         self.key = key_state
 
@@ -212,10 +284,8 @@ class Player:
                 if self.is_pacman_death:
                     self.direction = KeyState.NOTHING
                     self.__death_animation()
-                    # self.flag = True
                     ghost.freeze = True
                     if not self.is_pacman_death:
-                        self.direction = KeyState.NOTHING
                         for g in ghosts:
                             g.freeze = False
                             self.ghost_core.respown_ghost(g)
@@ -227,8 +297,11 @@ class Player:
                         self.flag = True
                         self.current_photo = self.photos.player_up_close
 
-    def __adding_gums_score(self, ghosts: List[Ghost],
-                            current_cell: Cell) -> Cell:
+    def __adding_gums_score(self) -> None:
+        """Eat the gum or super gum in Pac-Man's cell and add the points.
+
+        Eating a super gum starts the power timer.
+        """
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         if current_cell.has_gum:
             current_cell.has_gum = False
@@ -238,13 +311,17 @@ class Player:
             current_cell.has_superpacgum = False
             self.score += self.game_data.points_per_super_pacgum
             self.pacgum_time = time.time()
-            if not ghosts[0].runaway:
-                self.pacman_has_supergum = True
-            else:
-                self.pacman_has_supergum = True
-        return current_cell
+            self.pacman_has_supergum = True
 
     def __moving_pacmun(self, current_cell: Cell) -> None:
+        """Move Pac-Man and draw him for this frame.
+
+        He doesn't move while dying, or while waiting for a new key
+        press after a respawn.
+
+        Args:
+            current_cell: The cell Pac-Man is standing in.
+        """
 
         self.pacman_px_x, self.pacman_px_y = current_cell.center_item(36)
         if not self.flag:
@@ -266,8 +343,16 @@ class Player:
 
     def play_pac_man(self, key_state: KeyState, ghosts: List[Ghost],
                      is_cheat_mode: bool) -> None:
+        """Run one frame of Pac-Man: events, gums, then movement and draw.
+
+        Args:
+            key_state: The current key state from the engine.
+            ghosts: All the ghosts of the level.
+            is_cheat_mode: If True, the ghosts stay scared when the power
+                ends.
+        """
         current_cell = self.maze.grid[self.pacman_y][self.pacman_x]
         self.__checking_deaths_superpacgum_events(key_state, ghosts,
                                                   is_cheat_mode)
-        self.__adding_gums_score(ghosts, current_cell)
+        self.__adding_gums_score()
         self.__moving_pacmun(current_cell)

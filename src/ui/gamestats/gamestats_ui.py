@@ -4,8 +4,17 @@ from src.paths import asset
 
 
 class StatsImages:
-    def __init__(self) -> None:
+    """Load and store every image used to draw the game HUD.
 
+    Has the hearts, the three panels (score, lives, power), the text
+    labels, the big digits 0 to 9, and the dot and colon used by the timers.
+    """
+    def __init__(self) -> None:
+        """Load all HUD images from the assets folder.
+
+        File paths are built with asset(), so they work both when running
+        from source and from the packaged executable.
+        """
         self.heart = pygame.image.load(asset("maze/Heart1.png"))
         self.heart_death = pygame.image.load(asset("maze/Heart_death.png"))
 

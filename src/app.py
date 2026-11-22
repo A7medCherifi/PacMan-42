@@ -1,6 +1,6 @@
 import pygame
 from typing import Tuple, Any, List
-
+from sys import exit
 from src.ui import Popups, MainMenu, Buttons, Dashboard
 from src.states import HoverState, ScreenState, KeyState
 from src.game import Game

@@ -9,7 +9,11 @@ class MainMenu:
     """The main menu of the game with its buttons and windows."""
 
     def __init__(self, screen: pygame.Surface) -> None:
-        """Load the menu images and store them as attributes."""
+        """Load the menu images and store them as attributes.
+        Args:
+            screen : The surface used for drawing.
+
+        """
         self.screen: pygame.Surface = screen
         self.buttons: Buttons = Buttons()
         self.background: pygame.Surface = pygame.image.load(

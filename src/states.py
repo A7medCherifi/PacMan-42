@@ -2,6 +2,10 @@ from enum import Enum
 
 
 class HoverState(Enum):
+    """The button the mouse is currently over, if any.
+
+    Used by the menus and popups to draw the hover look of a button.
+    """
     NO_HOVER = "nothing_hovered"
     START_HOVER = "start_hover"
     HELP_HOVER = "help_hover"
@@ -14,6 +18,11 @@ class HoverState(Enum):
 
 
 class ScreenState(Enum):
+    """The screen the engine is showing.
+
+    MAZE_WINDOW builds a new game (one frame), then the engine switches
+    to MAZE_ON, which runs the game itself.
+    """
     MENU_WINDOW = "main_menu"
     MAZE_WINDOW = "maze_window"
     HELP_WINDOW = "help_window"
@@ -23,6 +32,11 @@ class ScreenState(Enum):
 
 
 class KeyState(Enum):
+    """The last action requested by the player.
+
+    Holds the movement keys (arrows), the pause and level-up keys, and
+    the results of the Continue and Back buttons.
+    """
     NOTHING = "nothing"
     UP_KEY = "up_key"
     LEFT_KEY = "left_key"

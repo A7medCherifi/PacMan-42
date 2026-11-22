@@ -4,7 +4,18 @@ from src.paths import asset
 
 
 class PlayerImages:
+    """Load and store every sprite used to draw Pac-Man.
+
+    Has the walking frames for each direction (up, down, left, right),
+    in four mouth states (closed, small, half, wide), and the five frames
+    of the death animation.
+    """
     def __init__(self) -> None:
+        """Load all player images from the assets folder.
+
+        File paths are built with asset(), so they work both when running
+        from source and from the packaged executable.
+        """
         self.player_up_close = pygame.image.load(
             asset("player/pacman_eyes_up_closed.png")
         )
