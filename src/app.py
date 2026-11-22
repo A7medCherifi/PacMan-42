@@ -363,6 +363,7 @@ class GameEngine:
                         self.__display_score_window_button(event)
 
                     if self.screenstate == ScreenState.MAZE_ON:
+
                         self.__display_pause_popup(event)
                         self.__check_keydown(event)
 
@@ -378,6 +379,7 @@ class GameEngine:
                     user_name = ""
                     score = 0
                     is_win = 0
+                    self.game.pause_start = 0.0
                     self.game.score = 0
                     self.game.lives = 3
                     self.game.live_score = 0

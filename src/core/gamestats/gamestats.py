@@ -296,7 +296,8 @@ class GameStats:
         that the time is up.
         """
         t = time.time() - self.start_time
-        self.tim = self.parsing.level_max_time - int(t)
+        self.tim = max(0, self.parsing.level_max_time - int(t))
+
         minute = self.tim // 60
         second = self.tim % 60
 
