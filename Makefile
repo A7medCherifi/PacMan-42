@@ -1,13 +1,15 @@
+CONFIG=config.json
+
 .PHONY: install run debug lint clean
 
 install:
 	uv sync
 
 run:
-	uv run python3 pac-man.py config.json
+	uv run python3 pac-man.py $(CONFIG)
 
 debug:
-	uv run python3 -m pdb pac-man.py config.json
+	uv run python3 -m pdb pac-man.py $(CONFIG)
 
 lint:
 	uv run flake8 pac-man.py src/
