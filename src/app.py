@@ -1,4 +1,5 @@
 import pygame
+import time
 from typing import Tuple, Any, List
 from sys import exit
 from src.ui import Popups, MainMenu, Buttons, Dashboard
@@ -347,7 +348,6 @@ class GameEngine:
 
     def game_loop(self) -> None:
         """Run the main game loop until the game is closed."""
-        clock: pygame.time.Clock = pygame.time.Clock()
         user_name: str = ""
         score: int = 0
         is_win: int = 0
@@ -399,7 +399,7 @@ class GameEngine:
                     )
 
                 pygame.display.flip()
-                clock.tick(60)
+                time.sleep(0.008)
 
         except KeyboardInterrupt:
             print("\nGame stopped.")
