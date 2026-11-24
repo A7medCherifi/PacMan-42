@@ -57,7 +57,8 @@ class GameStats:
             self.stats_images.panel_score, (self.score_px_x, self.score_px_y)
         )
         self.score_px_x = (
-            self.score_px_x + self.panel_scores_width_height[0] // 2 - 66 // 2
+            self.score_px_x + self.panel_scores_width_height[0] // 2 -
+            self.stats_images.scor_img.get_width() // 2
         )
 
         self.screen.blit(
@@ -137,7 +138,8 @@ class GameStats:
             self.panel_scores_width_height[1] // 2
         )
         lives_x = (
-            self.live_px_x + self.panel_lives_width_height[0] // 2 - 66 // 2
+            self.live_px_x + self.panel_lives_width_height[0] // 2 -
+            self.stats_images.lives_img.get_width() // 2
         )
 
         self.screen.blit(

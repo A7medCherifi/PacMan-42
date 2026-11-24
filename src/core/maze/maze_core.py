@@ -58,7 +58,7 @@ class MazeCore(Cell):
         Returns:
             tuple: The (x, y) pixel where the maze starts.
         """
-        px_x: int = (1920 // 2) - width // 2 
+        px_x: int = (1920 // 2) - width // 2
         px_y: int = (1080 // 2) - height // 2
 
         return (px_x, px_y)
