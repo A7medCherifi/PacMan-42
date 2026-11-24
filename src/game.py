@@ -144,7 +144,7 @@ class Game:
                 self.player.pacman_has_supergum,
             )
 
-            self.gum.putting_gums(self.grid)
+            self.gum.putting_gums()
 
             if self.lives == 0 or self.game_stats.tim == 0:
                 self.score += self.player.score
