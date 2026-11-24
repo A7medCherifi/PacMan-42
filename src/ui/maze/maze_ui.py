@@ -50,7 +50,7 @@ class MazeUI(MazeCore):
             self.grid = []
 
         with pygame.PixelArray(self.screen) as px:
-            self.__draw_background(px)  # Color the background of the maze
+            self.__draw_background(px)
 
             for y in range(len(self.maze)):
                 row: List[int] = self.maze[y]

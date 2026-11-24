@@ -47,8 +47,8 @@ class ValidConfig(BaseModel):
     level_max_time: int = 60
 
     @field_validator("points_per_pacgum", mode="before")
-    @classmethod
-    def validate_points_pacgum(cls, pacgum: Any) -> int:
+    @staticmethod
+    def validate_points_pacgum(pacgum: Any) -> int:
         """Check the value given of points_per_pacgum.
 
         Args:
@@ -60,8 +60,8 @@ class ValidConfig(BaseModel):
         return check_int_validation("points_per_pacgum", pacgum, 200, 10, 100)
 
     @field_validator("points_per_super_pacgum", mode="before")
-    @classmethod
-    def validate_points_super(cls, super_pacgum: Any) -> int:
+    @staticmethod
+    def validate_points_super(super_pacgum: Any) -> int:
         """Check the value given of points_per_super_pacgum.
 
         Args:
@@ -75,8 +75,8 @@ class ValidConfig(BaseModel):
         )
 
     @field_validator("points_per_ghost", mode="before")
-    @classmethod
-    def validate_points_ghost(cls, ghost: Any) -> int:
+    @staticmethod
+    def validate_points_ghost(ghost: Any) -> int:
         """Check the value given of points_per_ghost.
 
         Args:
@@ -88,8 +88,8 @@ class ValidConfig(BaseModel):
         return check_int_validation("points_per_ghost", ghost, 800, 500, 500)
 
     @field_validator("seed", mode="before")
-    @classmethod
-    def validate_seed(cls, seed: Any) -> int:
+    @staticmethod
+    def validate_seed(seed: Any) -> int:
         """Check the value given of seed.
 
         Args:
@@ -101,8 +101,8 @@ class ValidConfig(BaseModel):
         return check_int_validation("seed", seed, 10000, 0, 42)
 
     @field_validator("level_max_time", mode="before")
-    @classmethod
-    def validate_level_time(cls, level_max_time: Any) -> int:
+    @staticmethod
+    def validate_level_time(level_max_time: Any) -> int:
         """Check the value given of level_max_time.
 
         Args:
@@ -190,5 +190,7 @@ class Parsing:
         for key in keys:
             if key in saved_keys:
                 print(f"'{key}' is duplicated, took the last value!")
+                continue
+
             saved_keys.add(key)
         return dict(items)

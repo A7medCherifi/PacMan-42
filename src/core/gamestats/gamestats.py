@@ -42,9 +42,6 @@ class GameStats:
     def __draw_left_panel(self, levels: int, scores: int) -> None:
         """Draw the left panel with the score, the level and the TIME label.
 
-        Also saves the panel position, which timer() uses to place the
-        level time.
-
         Args:
             levels: The current level number (1 to 10).
             scores: The total score to display.
@@ -172,8 +169,6 @@ class GameStats:
                              has_superpacgum: bool) -> None:
         """Draw the seconds of power left, from 10.0 down to 0.0.
 
-        Shows 0.0 when no power is active.
-
         Args:
             start_superpacgum: Time (time.time()) when the power started.
             has_superpacgum: True while the power is active.
@@ -224,8 +219,6 @@ class GameStats:
 
     def __blitting_hearts(self, lives: int | float) -> None:
         """Draw the hearts for 3, 2, 1 or 0 lives.
-
-        Any other value (infinite lives cheat mode) draws the infinity symbol.
 
         Args:
             lives: The number of lives left.

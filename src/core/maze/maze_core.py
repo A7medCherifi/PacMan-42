@@ -14,8 +14,8 @@ class MazeCore(Cell):
         """Generate a new maze with the given size.
 
         Args:
-            width (int): Number of cells per row.
-            height (int): Number of rows.
+            width: Number of cells per row.
+            height: Number of rows.
         """
         super().__init__()
 
@@ -28,9 +28,9 @@ class MazeCore(Cell):
         """Regenerate the maze with a new size and seed.
 
         Args:
-            width (int): Number of cells per row.
-            height (int): Number of rows.
-            seed (int, optional): Seed for the maze generator. Defaults to 0.
+            width: Number of cells per row.
+            height: Number of rows.
+            seed: Seed for the maze generator.
         """
         self.h = height
         self.w = width
@@ -42,12 +42,8 @@ class MazeCore(Cell):
         Returns:
             tuple: The (width, height) of the whole maze in pixels.
         """
-        width: int = (
-            self.w * self.cell_size
-        )  # Width of the whole maze in pixels
-        height: int = (
-            self.h * self.cell_size
-        )  # Height of the whole maze in pixels
+        width: int = (self.w * self.cell_size)
+        height: int = (self.h * self.cell_size)
         return (width, height)
 
     def _get_start_maze_position(
@@ -56,16 +52,14 @@ class MazeCore(Cell):
         """Get the start pixel of the maze so it is centered on screen.
 
         Args:
-            width (int): Width of the maze in pixels.
-            height (int): Height of the maze in pixels.
+            width: Width of the maze in pixels.
+            height: Height of the maze in pixels.
 
         Returns:
             tuple: The (x, y) pixel where the maze starts.
         """
-        px_x: int = (1920 // 2) - width // 2  # Start of the maze (Prosition X)
-        px_y: int = (
-            1080 // 2
-        ) - height // 2  # Start of the maze (Prosition Y)
+        px_x: int = (1920 // 2) - width // 2 
+        px_y: int = (1080 // 2) - height // 2
 
         return (px_x, px_y)
 
@@ -73,7 +67,7 @@ class MazeCore(Cell):
         """Load the game background image of the maze.
 
         Returns:
-            pygame.Surface: The loaded background image.
+            background: The loaded background image.
         """
         background: pygame.Surface = pygame.image.load(self.background_img)
         return background

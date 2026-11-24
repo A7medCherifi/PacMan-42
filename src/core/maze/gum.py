@@ -14,7 +14,7 @@ class Gum:
         """Load the gum images and store the maze dimensions.
 
         Args:
-            screen (pygame.Surface): The surface used for drawing.
+            screen: The surface used for drawing.
             maze: The maze object, used for its width (w) and height (h).
         """
         self.gum_photo: pygame.Surface = pygame.image.load(
@@ -31,17 +31,8 @@ class Gum:
         self.how_many_gums: int = 80
         self.still_gums: bool = False
 
-    def putting_gums(
-        self, grid: List[List[Cell]]
-    ) -> None:  # GRID IS UNUSED !!!!
-        """Draw the remaining gums and super gums on the screen.
-
-        Also updates ``still_gums`` to tell whether any normal gum
-        is still left in the maze.
-
-        Args:
-            grid: The 2D list of Cell objects of the maze.
-        """
+    def putting_gums(self) -> None:
+        """Draw the remaining gums and super gums on the screen."""
         self.still_gums = False
         for cell in self.selected_cells:
             if cell.has_gum:
@@ -49,26 +40,17 @@ class Gum:
                 self.screen.blit(self.gum_photo, (px_x, px_y))
                 self.still_gums = True
 
-            # elif cell.has_superpacgum:
-            #     px_x, px_y = cell.center_item(24)
-            #     self.screen.blit(self.super_gum_photo, (px_x, px_y))
-            #     self.still_gums = True
         for ce in self.corner_cells:
             if ce.has_superpacgum:
                 px_x, px_y = ce.center_item(26)
                 self.screen.blit(self.super_gum_photo, (px_x, px_y))
-                # self.still_gums = True
 
     def valid_cells(self, grid: List[List[Cell]], count_gums: int) -> None:
         """Choose the cells that will hold gums and super gums.
 
-        The four corner cells get a super gum, then ``count_gums`` random
-        cells (excluding the corners and the "42" cells) get a normal gum.
-        Every other cell is marked as having no gum.
-
         Args:
             grid: The 2D list of Cell objects of the maze.
-            count_gums (int): The number of normal gums to place.
+            count_gums: The number of normal gums to place.
         """
         self.how_many_gums = count_gums
         valid_cells: List[Cell] = []
@@ -82,7 +64,6 @@ class Gum:
                     or (colomn == 0 and row == self.rows - 1)
                     or (colomn == self.colomns - 1 and row == self.rows - 1)
                 ):
-                    # print("c")
                     cell.has_superpacgum = True
                     corner_cells.append(cell)
                 elif cell.is_42:

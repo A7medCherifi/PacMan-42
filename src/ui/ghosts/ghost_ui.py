@@ -42,7 +42,6 @@ class GhostUI(GhostCore):
         """
         self.ghosts = self.create_ghosts(grid)
         self.add_ghosts_to_maze()
-        # self.assign_move(self.ghosts, pacman_position)
 
     def add_ghosts_to_maze(self) -> None:
         """Draw the ghosts at their start position on the maze corners."""

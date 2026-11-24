@@ -13,10 +13,9 @@ def asset(file_path: str) -> Path:
     Raises:
         FileNotFoundError: If the asset file does not exist.
     """
-    project_root: Path = Path(__file__).resolve().parents[1]
-    assets_dir: Path = project_root.joinpath("assets")
-    path: Path = assets_dir.joinpath(file_path)
+    project_root: Path = Path(__file__).parents[1]
+    assets_dir: Path = project_root.joinpath("assets", file_path)
 
-    if not path.exists():
-        raise FileNotFoundError(f"Missing asset: {path}")
-    return path
+    if not assets_dir.exists():
+        raise FileNotFoundError(f"Missing asset: {assets_dir}")
+    return assets_dir

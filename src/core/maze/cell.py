@@ -49,10 +49,6 @@ class Cell:
     def center_item(self, item_size: int) -> Tuple[int, int]:
         """Get the pixel where an item should be drawn to be centered.
 
-        Gives the correct pixel where the item (Pac-man & Ghost)
-        should start at based on the size of the item and the cell
-        position.
-
         Args:
             item_size (int): Size of the item in pixels.
 

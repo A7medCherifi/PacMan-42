@@ -1,6 +1,6 @@
 # Team organization, decisions and tests
  
-Back to the [README.MD](README.md).
+Back to the [README](README.md).
  
 ## 1. Team and roles
  

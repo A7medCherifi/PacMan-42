@@ -233,14 +233,13 @@ class GameEngine:
         Returns:
             str: The updated user name.
         """
-        parameters: Tuple[KeyState, HoverState, pygame.event.Event] = (
+        results: Tuple[
+            KeyState, HoverState
+        ] = self.popups.check_last_popup_buttons(
             self.key_state,
             self.hover_state,
             event,
         )
-        results: Tuple[
-            KeyState, HoverState
-        ] = self.popups.check_last_popup_buttons(*parameters)
         self.key_state, self.hover_state = results
         self.buttons.add_continue_button(self.hover_state, self.screen)
         self.popups.add_user_input(user_name, score)
@@ -365,7 +364,6 @@ class GameEngine:
                         self.__display_score_window_button(event)
 
                     if self.screenstate == ScreenState.MAZE_ON:
-
                         self.__display_pause_popup(event)
                         self.__check_keydown(event)
 

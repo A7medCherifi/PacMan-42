@@ -28,9 +28,9 @@ class PathFinder:
         """
         self.grid = grid
         if ghost.id in [1, 3]:
-            ghost.speed = 3
-        else:
             ghost.speed = 2
+        else:
+            ghost.speed = 1
 
         if target.coordinates == ghost.current_position.coordinates:
             return []
@@ -97,9 +97,9 @@ class PathFinder:
         self.grid = grid
         current: Cell = ghost.current_position
         if ghost.id in [1, 3]:
-            ghost.speed = 3
-        else:
             ghost.speed = 2
+        else:
+            ghost.speed = 1
 
         visited: Dict[Cell, Optional[Cell]] = {current: None}
         queue: List[Cell] = [current]

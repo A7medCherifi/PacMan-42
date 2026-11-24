@@ -114,6 +114,7 @@ class Game:
         if key_state == KeyState.PAUSE:
             if self.pause_start == 0:
                 self.pause_start = time.time()
+
         elif self.pause_start != 0:
             d = time.time() - self.pause_start
             self.pause_start = 0
@@ -122,6 +123,7 @@ class Game:
                 self.player.pacgum_time += d
             if self.player.is_pacman_death:
                 self.player.death_time += d
+
         else:
             self.maze.run_maze()
 
