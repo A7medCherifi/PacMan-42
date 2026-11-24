@@ -1,6 +1,6 @@
 # Project analysis and risks
  
-Back to the [README.MD](README.MD).
+Back to the [README.MD](README.md).
  
 ## 1. Project analysis and choices
  

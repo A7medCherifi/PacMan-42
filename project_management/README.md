@@ -1,13 +1,13 @@
 # Project management
  
-Pac-Man (42 project), built by abourach and acherifi o with Python and pygame.
+Pac-Man (42 project), built by abourach and acherifi  with Python.
  
 
  
 | Document | What it contains |
 |---|---|
 | **README.md** (this file) | Approach, tools, timeline, actual progress |
-| [RISKS.MD](RISKS.MD) | Project analysis, risk analysis, blocking points and conflicts |
+| [RISKS.md](RISKS.md) | Project analysis, risk analysis, blocking points and conflicts |
 | [team_and_tests.md](team_and_tests.md) | Team organization, decisions, acceptance test plan, bugs found and fixed |
  
 ## 1. Approach

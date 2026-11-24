@@ -13,7 +13,8 @@ The goal of the project is to build a complete, playable game around an existing
 **Requirements:** Python ≥ 3.10 and read toml file.
 
 ```bash
-make run      # installs dependencies and runs: uv run python3 pac-man.py config.json
+make instal # installs dependencies
+make run      # run the program: uv run python3 pac-man.py config.json
 make lint     # type-checks the code with mypy
 make clean    # removes cache directories
 ```

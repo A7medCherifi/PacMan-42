@@ -69,6 +69,8 @@ class GameEngine:
         """
         if self.screenstate == ScreenState.MENU_WINDOW:
             return
+        if self.screenstate == ScreenState.WIN_OR_LOSE:
+            return
 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
@@ -399,11 +401,10 @@ class GameEngine:
                     )
 
                 pygame.display.flip()
-                time.sleep(0.008)
+                time.sleep(0.01)
 
         except KeyboardInterrupt:
             print("\nGame stopped.")
-
         except pygame.error as e:
             print(f"Error: {e}")
             pygame.quit()

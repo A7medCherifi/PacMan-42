@@ -17,6 +17,9 @@ lint:
 	--warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs \
 	--check-untyped-defs
 
+deploy:
+	uv run  pyinstaller --onefile --name pac-man --add-data "assets:assets" pac-man.py
+
 clean:
 	rm -rf .mypy_cache .pytest_cache
 	find . -name "__pycache__" -exec rm -rf {} +
