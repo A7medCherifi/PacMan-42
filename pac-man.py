@@ -6,7 +6,9 @@ from src.app import GameEngine
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("\nYou should add config file as parameter! example: config.json")
+        print(
+            "\nYou should add config file as parameter! "
+            "example: config.json")
         sys.exit(1)
     try:
         pygame.init()
