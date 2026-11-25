@@ -22,13 +22,13 @@ def check_int_validation(
         int: The valid value.
     """
     if isinstance(value, bool) or not isinstance(value, int):
-        print(f"[config] '{key}' value must be 'int', tok default: {default}")
+        print(f"[config] '{key}' value must be 'int', took default: {default}")
         return default
 
     if value > max or value < min:
         print(
             f"[config] '{key}' must be between {min} and "
-            f"{max}, tok default: {default}"
+            f"{max}, took default: {default}"
         )
         return default
 
@@ -153,20 +153,23 @@ class Parsing:
 
             config_input.append(line)
 
-        try:
-            config_dict: Any = json.loads(
-                "\n".join(config_input),
-                object_pairs_hook=self.reject_duplicates
-            )
-        except json.JSONDecodeError:
-            raise ParsingError("Invalid Json config!")
+        if config_input:
+            try:
+                config_dict: Any = json.loads(
+                    "\n".join(config_input),
+                    object_pairs_hook=self.reject_duplicates
+                )
+            except json.JSONDecodeError:
+                raise ParsingError("Invalid Json config!")
 
-        if not isinstance(config_dict, dict):
-            raise ParsingError("Config must be a JSON object { ... }!")
+            if not isinstance(config_dict, dict):
+                raise ParsingError("Config must be a JSON object { ... }!")
+        else:
+            config_dict = {}
 
         for name in ValidConfig.model_fields:
             if name not in config_dict:
-                print(f"[config] '{name}' missing, tok default")
+                print(f"[config] '{name}' missing, took default")
 
         try:
             parsing: ValidConfig = ValidConfig(**config_dict)
