@@ -37,9 +37,6 @@ def check_int_validation(
 
 class ValidConfig(BaseModel):
     """Pars the config file using pydantic model."""
-
-    model_config = ConfigDict(extra="ignore")
-
     points_per_pacgum: int = 100
     points_per_super_pacgum: int = 250
     points_per_ghost: int = 500

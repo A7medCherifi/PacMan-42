@@ -18,7 +18,7 @@ lint:
 	--check-untyped-defs
 
 deploy:
-	uv run  pyinstaller --onefile --name ba9-man --add-data "assets:assets" pac-man.py
+	uv run  pyinstaller --onefile --name pac-man --add-data "assets:assets" pac-man.py
 
 clean:
 	rm -rf .mypy_cache .pytest_cache
